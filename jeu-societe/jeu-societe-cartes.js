@@ -258,7 +258,7 @@
   Q('dev', 'x', "Un bébé de 8 mois se réveille plusieurs fois par nuit. C'est…",
     "Fréquent : son sommeil se construit par cycles courts et la séparation peut l'inquiéter", "Le signe qu'il a faim à chaque réveil : il faut lui donner un biberon pour qu'il se rendorme", "La preuve qu'on le câline trop et qu'il faut le laisser pleurer pour qu'il apprenne",
     "Un rituel du coucher rassurant, des repères réguliers et une présence calme aident l'enfant à se rendormir.");
-  Q('dev', 'x', "Un enfant de 3 ans ne s'endort pas à la sieste. Que fait-on ?",
+  Q('pro', 'x', "Un enfant de 3 ans ne s'endort pas à la sieste. Que fait-on ?",
     "On ne le force pas : il se lève et joue au calme, et on le recouche s'il montre des signes de fatigue", "On l'oblige à rester allongé les yeux fermés jusqu'à la fin de la sieste des autres", "On le laisse pleurer dans sa chambre, porte fermée, jusqu'à ce qu'il finisse par s'endormir",
     "Un enfant qui n'a pas sommeil a besoin de bouger et de jouer. Un adulte patient, constant et qui lui fait confiance le rassure plus que tout.");
   Q('dev', 'x', "Quels signes montrent qu'un tout-petit est fatigué ?",
@@ -276,7 +276,7 @@
   Q('pro', 'x', "Des parents demandent de réveiller leur enfant plus tôt de sa sieste pour qu'il s'endorme mieux le soir. Que fait l'équipe ?",
     "Elle accepte, observe le rythme de l'enfant, en parle avec les parents et réveille toujours en douceur, entre deux cycles de sommeil", "Elle refuse : le sommeil d'un enfant ne se touche jamais", "Elle réveille brusquement tous les enfants à heure fixe",
     "Le sommeil de nuit est privilégié : une sieste trop tardive peut rendre le coucher du soir difficile. Si l'enfant doit se lever tôt, il doit pouvoir se coucher tôt.");
-  Q('ped', 'e', "Pour l'endormissement en collectivité, on propose…",
+  Q('pro', 'e', "Pour l'endormissement en collectivité, on propose…",
     "Un accompagnement individuel dès les signes de fatigue, avec son lit, son doudou et un rituel identique", "Un coucher collectif à heure fixe pour que tout le monde dorme en même temps", "Une salle très lumineuse avec de la musique forte pour les endormir ensemble",
     "Chaque enfant a ses propres signes de fatigue. Dès qu'ils se déplacent, les enfants dorment en lits bas et peuvent se coucher et se lever seuls. On respecte leurs positions et leurs rituels d'endormissement.");
   Q('pro', 'x', "À quel âge peut-on commencer la diversification alimentaire ?",
@@ -309,7 +309,7 @@
   Q('pro', 'e', "Avant de préparer ou de servir le repas des enfants, l'adulte…",
     "Se lave les mains au savon, surtout après un change", "Met simplement un tablier par-dessus sa tenue", "Passe un peu de gel sur des mains visiblement sales",
     "Un gel ne remplace pas le savon sur des mains souillées. L'hygiène des mains est la base de la sécurité des repas.");
-  Q('ped', 'e', "Lors d'un change où il n'y a que des urines, que fait-on ?",
+  Q('pro', 'e', "Lors d'un change où il n'y a que des urines, que fait-on ?",
     "On rince à l'eau : le savon n'est pas nécessaire à chaque change", "On lave systématiquement au savon pour être sûr que la peau est propre", "On n'essuie pas du tout, pour ne pas irriter la peau fragile du bébé",
     "Les savons utilisés sont sans produits chimiques. Les produits de soin comme le liniment protègent la peau mais ne nettoient pas, et ne s'appliquent pas en cas d'irritation.");
   D('x', "Quels rituels du coucher ou de la sieste fonctionnent bien pour vous (en famille ou en crèche) ?",
@@ -376,7 +376,7 @@
   Q('pro', 'e', "Un parent inconnu vient chercher un enfant. Vous…",
     "Ne le lui remettez que s'il est autorisé par les parents et que son identité est vérifiée", "Le lui remettez s'il connaît le prénom de l'enfant", "Le lui remettez s'il apporte le doudou",
     "On suit la liste des personnes autorisées. En cas de doute, on contacte les parents ou la direction avant toute remise.");
-  Q('ped', 'e', "Comment reconnaît-on une couche bien ajustée ?",
+  Q('pro', 'e', "Comment reconnaît-on une couche bien ajustée ?",
     "On passe deux doigts au niveau de l'abdomen, elle ne serre pas les cuisses et ses élastiques sont sortis", "Elle est bien serrée à la taille et aux cuisses, sans aucun espace, pour éviter toute fuite", "Elle est d'une taille au-dessus, pour qu'elle dure plus longtemps et coûte moins cher",
     "Il faut la bonne taille, en fonction du poids de l'enfant, pour que la couche ne serre pas et n'irrite pas sa peau.");
   Q('dev', 'x', "Jusqu'à quel âge l'allaitement exclusif est-il recommandé ?",
@@ -406,7 +406,7 @@
   Q('dev', 'x', "Vers 4-6 mois, un bébé porte tout à la bouche. Pourquoi ?",
     "C'est sa façon d'explorer le monde : on lui propose des objets propres et adaptés", "C'est une mauvaise habitude à corriger tout de suite, en lui retirant les objets des mains", "Il a toujours faim, il faut donc lui donner à manger plus souvent entre les repas",
     "La bouche est son principal outil d'exploration. On surveille la taille des objets et on lave les jouets régulièrement.");
-  Q('ped', 'e', "Pendant les soins d'un petit bébé (change, habillage), on…",
+  Q('pro', 'e', "Pendant les soins d'un petit bébé (change, habillage), on…",
     "Lui annonce ce qu'on fait, on le regarde et on lui parle : le soin devient un moment de relation", "Va le plus vite possible sans rien dire, pour gagner du temps et limiter les pleurs", "Profite du soin pour parler avec ses collègues de la journée ou des autres enfants",
     "Les soins sont des temps privilégiés d'attention individuelle : respect du rythme, gestes doux, regards et paroles.");
   Q('par', 'e', "Combien de principes compte la charte nationale pour l'accueil du jeune enfant ?",
@@ -438,46 +438,46 @@
   Q('ped', 'e', "Un enfant veut faire seul quelque chose qu'on pense trop difficile pour lui. Que propose-t-on ?",
     "Trouver l'astuce qui lui laisse une participation dans l'action", "Faire à sa place pour aller plus vite et éviter qu'il se mette en difficulté", "Lui interdire d'essayer tant qu'il n'est pas assez grand pour y arriver",
     "Chaque enfant est à son maximum de développement : pas de comparaison, pas de brusquerie pour aller plus vite, pas de refus pour le ralentir.");
-  Q('ped', 'e', "Où range-t-on les vêtements de rechange des enfants ?",
+  Q('pro', 'e', "Où range-t-on les vêtements de rechange des enfants ?",
     "Dans leur casier, pour limiter les déplacements inutiles", "Dans le vestiaire d'entrée, avec les manteaux et les chaussures", "Au bureau de la direction",
     "Les parents sont invités à fournir des vêtements de rechange pour que l'enfant dispose chaque jour de vêtements propres et agréables à porter. Le réassort des produits d'hygiène se fait le soir ou tôt le matin.");
-  Q('ped', 'e', "Un enfant refuse le change. Quels choix peut-on lui proposer ?",
+  Q('pro', 'e', "Un enfant refuse le change. Quels choix peut-on lui proposer ?",
     "Finir son jeu avant, choisir la personne, être changé debout ou allongé", "Aucun : le change est obligatoire et immédiat, quoi que dise l'enfant ou son humeur", "Choisir s'il veut être changé ou non, et attendre qu'il soit d'accord",
     "Les choix portent sur la façon dont se déroule le soin. Un enfant qui marche peut être changé debout : c'est plus rapide et il est plus acteur.");
   Q('ped', 'e', "Quelle formule respecte le mieux l'enfant pendant un change ?",
     "« Je vais changer ta couche »", "« Je vais changer tes fesses »", "« Tu es tout sale, je te change »",
     "Nos mots reflètent la façon dont l'enfant et le soin sont considérés : c'est la couche qui est changée, et le langage doit permettre d'envisager le soin, pas juger un état de non-propreté.");
-  Q('ped', 'e', "Avant de commencer un soin, l'adulte…",
+  Q('pro', 'e', "Avant de commencer un soin, l'adulte…",
     "Annonce à l'enfant ce qui va se passer et lui laisse la possibilité d'accepter", "Le prend et le change rapidement sans rien dire, pour ne pas l'inquiéter ni le retarder", "Le déshabille entièrement dès le début pour gagner du temps pendant le soin",
     "Pas de déshabillage inutile, une main toujours sur l'enfant, une température agréable, des gestes doux (le rouler sur le côté, sans le soulever par les pieds) : le soin est un moment de relation individuelle.");
-  Q('ped', 'e', "Quels produits et quelles quantités sert-on aux enfants ?",
+  Q('pro', 'e', "Quels produits et quelles quantités sert-on aux enfants ?",
     "Des produits et du matériel réglementaires (loi Egalim) et des quantités adaptées aux recommandations nationales", "Ce que les parents apportent chaque jour dans le sac de leur enfant, sans autre contrôle", "Les quantités maximales, pour que les enfants finissent toujours leur assiette",
     "On reste attentif à ce que l'enfant éprouve : faim, plaisir, dégoût, satiété. On n'exige pas qu'il finisse son assiette.");
-  Q('ped', 'x', "Un enfant recrache un aliment qu'il n'aime pas. Que fait l'adulte ?",
+  Q('pro', 'x', "Un enfant recrache un aliment qu'il n'aime pas. Que fait l'adulte ?",
     "Il l'accepte, ne force pas à goûter et représente régulièrement l'aliment", "Il lui fait finir son assiette, en insistant doucement jusqu'à ce qu'il goûte", "Il le garde à table jusqu'à ce qu'il avale, pour qu'il apprenne à manger de tout",
     "On entend le « non » du premier coup, sans chantage. Les enfants se méfient parfois d'aliments inconnus : on les leur présente régulièrement pour les familiariser.");
-  Q('ped', 'e', "Comment s'assure-t-on que les jeunes enfants boivent entre les repas ?",
+  Q('pro', 'e', "Comment s'assure-t-on que les jeunes enfants boivent entre les repas ?",
     "De l'eau est en libre accès (broc et verres, « bar à eau ») et on en propose à ceux qui ne demandent pas", "On ne donne de l'eau qu'au moment des repas, pour ne pas couper l'appétit avant le repas suivant", "On attend qu'ils réclament à boire, car un enfant sait demander quand il a soif",
     "Les jeunes enfants expriment peu leur soif : en dehors des repas, elle doit être prise en considération.");
   Q('pro', 'x', "Un bébé de 3 mois montre des signes de faim. Que fait-on ?",
     "On prépare son biberon tout de suite : avant 4 mois, pas de réserve, il ne peut pas attendre", "On attend l'heure prévue du biberon", "On lui donne un biberon préparé à l'avance",
     "On repère les signes de faim et on propose à manger avant qu'il ne réclame à cor et à cris. La préparation respecte les règles d'hygiène et de conservation.");
-  Q('ped', 'e', "Pour donner la cuillère à un enfant, l'adulte…",
+  Q('pro', 'e', "Pour donner la cuillère à un enfant, l'adulte…",
     "Se place à sa hauteur, face à lui, suit son rythme et reste en relation du début à la fin du repas", "Reste debout et enchaîne les cuillères pour gagner du temps pendant le service", "Se relève pour préparer la suite pendant le repas, sans quitter l'enfant du regard",
     "Le nourrissage est une relation : l'enfant vit mal que l'adulte la rompe pour des raisons matérielles. On prévoit tout à portée de main et on propose dès que possible une double cuillère.");
   Q('pro', 'x', "Vers quel âge propose-t-on des aliments en texture granuleuse (écrasés) ?",
     "Vers 8 mois, après des purées lisses au début", "Dès le début de la diversification", "Seulement après 2 ans",
     "Diversification entre 4 et 6 mois, textures lisses puis granuleuses vers 8 mois, morceaux vers un an. L'enfant mange sans texture adaptée entre 2 et 3 ans.");
-  Q('ped', 'e', "À table, on accepte que les enfants…",
+  Q('pro', 'e', "À table, on accepte que les enfants…",
     "Se salissent, manipulent les aliments, bougent et mangent à leur rythme", "Ne touchent pas la nourriture avec leurs mains, pour apprendre les bonnes manières", "Restent assis jusqu'à avoir fini leur assiette, même si cela dure longtemps",
     "Il est normal que l'enfant se salisse : c'est à l'adulte de prévoir des facilités de nettoyage. Les enfants apprennent à manger en touchant et en imitant.");
   Q('pro', 'e', "Un enfant qui marche dort en lit bas. Porte-t-il une gigoteuse ?",
     "Non : il risquerait de tomber en voulant se lever ; on le couvre d'un drap ou d'une couverture selon la saison", "Oui, toujours, comme les bébés", "Oui, pour qu'il ne se lève pas",
     "Les bébés qui ne se déplacent pas dorment sur le dos, sans oreiller ni couette ni couverture. Les enfants qui marchent sortent seuls de leur lit bas : cela favorise leur autonomie.");
-  Q('ped', 'e', "Quand couche-t-on un enfant ?",
+  Q('pro', 'e', "Quand couche-t-on un enfant ?",
     "Dès qu'il montre des signes de fatigue, encore éveillé, pour qu'il fasse le lien entre fatigue et sommeil", "À heure fixe pour tous, dès que l'horloge indique l'heure de la sieste", "Quand il s'est endormi dans nos bras, pour qu'on le dépose sans qu'il se réveille",
     "Bâillements, yeux frottés, doudou réclamé, excitation, pâleur : chaque enfant a ses signes. L'enfant apprend à dormir par la répétition et les rituels de coucher et de lever.");
-  Q('ped', 'e', "Si possible, comment place-t-on le lit d'un jeune enfant ?",
+  Q('pro', 'e', "Si possible, comment place-t-on le lit d'un jeune enfant ?",
     "De façon qu'il voie entrer les personnes, pour que les visages n'apparaissent pas d'un coup au-dessus de sa tête", "Face au mur, pour qu'il ne soit pas distrait par les allées et venues et s'endorme plus vite", "Au centre de la pièce, pour que les adultes puissent le surveiller depuis tous les côtés",
     "Son lit lui est propre : s'il est partagé avec un autre enfant, ses draps sont conservés pour son retour afin qu'il retrouve son odeur. L'enfant a besoin d'un nid sensoriel qui le sécurise.");
   Q('par', 'e', "La communication « collective » avec les parents, c'est…",
