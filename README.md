@@ -20,6 +20,16 @@ Cartes **sommeil** et **alimentation** : rangées dans les thèmes existants (d�
 
 Cartes **hygiène** et **sécurité** (23 questions et 2 sujets de discussion) à la fin de `jeu-societe/jeu-societe-cartes.js`, rangées surtout dans le thème Protocoles ; le jeu compte 125 cartes.
 
+Rangement des thèmes : **Protocoles** = ce que l’équipe fait selon une règle (change, soins, repas, couchage, produits, organisation) ; **Pédagogie** = la posture de l’adulte, le jeu et l’autonomie ; **Développement** = ce que l’enfant acquiert, par âge (y compris les repères de sommeil et d’alimentation). Les cartes de soins, de repas et de couchage qui étaient rangées en Pédagogie ou en Développement ont été reclassées en Protocoles.
+
+Cartes **pédagogie** et **développement** (30 cartes, à la fin de `jeu-societe/jeu-societe-cartes.js`) : posture de l’adulte, jeu, autonomie et repères par âge, d’après le projet éducatif et pédagogique Koalakids (01/10/2025) et le tableau « Le développement de l’enfant au quotidien, de 0 à 6 ans » (F. Ferland). Les offrandes, les objets pris des mains et les règles sociales restent au module 2 (quiz). Le jeu compte 226 cartes. Les âges sont des repères : à faire relire par la direction.
+
+Seconde série de **16 cartes** (affectif et jeu extérieur) : premiers sourires, lecture du visage, tour de parole, peurs et cauchemars, confiance en soi, sorties et tenue, repères moteurs de plein air. Attachement, pleurs, colère, émotions et limites restent au module 2, donc l’affectif du jeu est volontairement étroit. Le jeu compte 242 cartes.
+
+Longueur des réponses : pour qu’on ne devine pas la bonne réponse à sa longueur, les trois choix d’une carte doivent rester de longueur comparable (la bonne réponse n’est la plus longue que dans environ un tiers des cartes, comme le veut le hasard). À vérifier à chaque ajout de carte.
+
+Référence en cas de désaccord entre sources : le projet éducatif prime sur le tableau de Ferland. Exemple : la permanence de l’objet est placée vers 4-5 mois (projet éducatif), et non à 1-2 ans (Ferland).
+
 Public visé : les enfants d’une micro-crèche, de **2 mois et demi à 3 ans (4 ans au maximum)** ; les cartes doivent rester pertinentes pour cette tranche d’âge (rappelé en tête de `jeu-societe-cartes.js`). Le jeu compte 196 cartes.
 
 Les cartes ont été rédigées pour **ne pas reprendre** les questions des quiz existants du dépôt (projet éducatif et pédagogique, « Protocoles & Sécurité », modules 1 et 2, « accompagner les pleurs ») : le jeu laisse de côté l’attachement, les pleurs, la colère et les limites, traités par les quiz, au profit de la vie quotidienne (repas, soins, sommeil), de l’hygiène, de la sécurité, des protocoles et de la relation avec les familles. À vérifier de la même façon avant d’ajouter une carte. Le contenu pédagogique suit le projet éducatif et pédagogique Koalakids (01/10/2025).
