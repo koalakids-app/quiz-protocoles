@@ -714,6 +714,62 @@
     "Vers 2-3 ans : il enlève déjà ses souliers, ses bas et son pyjama", "Vers 12 mois : il enfile seul son pantalon et son manteau avec la fermeture", "Pas avant 5 ans, quand il sait faire ses lacets et ses boutons",
     "Vers 1-2 ans il aide à l'habillage en tendant bras et jambes ; vers 2-3 ans il enlève souliers, bas et pyjama, déboutonne de gros boutons et commence à s'habiller seul ; vers 4-5 ans il s'habille seul sauf pour les attaches. Des vêtements faciles à enfiler l'y aident.");
 
+  /* ───────── Seconde série : affectif et jeu extérieur ─────────
+   * Sources : projet éducatif et pédagogique Koalakids (01/10/2025) ; tableau de développement de F. Ferland.
+   * L'attachement, les pleurs, la colère, les émotions (boussole) et les limites restent au module 2 (quiz). */
+
+  /* Affectif et relation (hors thèmes du module 2) */
+  Q('dev', 'x', "Vers quel âge un bébé fait-il ses premiers vrais sourires adressés à une personne ?",
+    "Vers 6 semaines : c'est le premier sourire social", "Dès la naissance : le sourire des premiers jours s'adresse déjà à ses parents", "Vers 6 mois seulement, quand il reconnaît ses proches",
+    "Le « sourire aux anges » des premiers jours est un réflexe, que les parents interprètent comme un échange. Le premier sourire social apparaît vers 6 semaines : le bébé suit alors des yeux, bouge les jambes et les bras, gazouille.");
+  Q('dev', 'x', "Un bébé de 8 mois regarde le visage de l'adulte quand une personne inconnue arrive. Pourquoi ?",
+    "Il décode déjà les émotions des autres par l'expression de leur visage", "Il cherche surtout à être pris dans les bras pour se rassurer", "Il ne comprend pas encore les visages : il suit seulement les mouvements",
+    "Entre 6 et 12 mois, le bébé décode les émotions des autres par leur visage, et ce sont les yeux qui l'attirent le plus. Il reconnaît ceux qui lui sont familiers et distingue les inconnus.");
+  Q('ped', 'e', "Que peut faire un professionnel pour qu'un jeune enfant comprenne mieux ses intentions ?",
+    "Se mettre à sa hauteur et lui montrer son visage, ses yeux compris, en accord avec ses mots", "Parler plus fort et répéter la même phrase plusieurs fois de suite, en détachant bien chaque mot", "Lui expliquer longuement ses raisons pour qu'il les comprenne",
+    "Les enfants lisent plus facilement les expressions des visages qu'ils ne saisissent les mots. Ils ont besoin de bien voir les visages des professionnels, et particulièrement leurs yeux, pour comprendre leurs intentions.");
+  Q('ped', 'x', "Un bébé de 6 mois vocalise vers l'adulte, puis s'arrête et le regarde. Que fait l'adulte ?",
+    "Il répond à son tour, avec le regard, la voix et un geste", "Il continue ce qu'il faisait : à cet âge, un bébé ne peut pas encore converser", "Il répète ses sons plus fort pour l'exciter et prolonger le jeu",
+    "La synchronisation des échanges (regards, vocalises, imitations) est un modèle de base par lequel l'enfant apprend à être avec l'autre et à prendre son tour de parole. L'adulte répond sans précipitation, en respectant l'investissement du bébé.");
+  Q('ped', 'x', "Un enfant de 2 ans montre fièrement sa tour de cubes à l'adulte. Quelle réaction soutient le plus sa confiance en lui ?",
+    "Montrer qu'on s'y intéresse : « Tu as mis le cube rouge sur le bleu »", "« Bravo, c'est magnifique ! » pour l'encourager à recommencer", "« C'est bien, mais tu pourrais la faire plus haute » pour le faire progresser",
+    "S'intéresser au jeu de l'enfant lui fait comprendre que ses actions sont importantes et lui permet d'aller plus loin. Cette prise en considération n'est pas à confondre avec des « bravo » qui le propulsent plutôt dans le système échec / réussite.");
+  Q('dev', 'x', "Un enfant de 2 ans a peur du noir. Est-ce courant ?",
+    "Oui : certaines peurs, comme celle du noir, apparaissent souvent vers 2-3 ans", "Non, c'est le signe d'un trouble anxieux qu'il faut signaler rapidement", "Oui, mais il faut le laisser seul dans le noir pour qu'il s'y habitue",
+    "Vers 2-3 ans, l'enfant éprouve certaines peurs (le noir, des personnages) et fait parfois des cauchemars. La présence et la voix de l'adulte le rassurent mieux qu'une mise à l'épreuve. Si ses peurs durent ou le gênent beaucoup, on en parle au médecin.");
+  Q('dev', 'p', "Mon enfant de 2 ans fait parfois des cauchemars. Que puis-je faire ?",
+    "Le rassurer par ma présence et ma voix, puis rester près de lui un moment", "Lui expliquer longuement que les monstres n'existent pas, jusqu'à ce qu'il le comprenne", "Le laisser dans le noir sans réagir, pour qu'il apprenne à se rendormir",
+    "Les cauchemars arrivent parfois vers 2-3 ans. L'enfant a surtout besoin d'être rassuré : un jeune enfant ne comprend pas encore le monde comme un adulte, et de longues explications ne l'apaisent pas.");
+
+  /* Jeu extérieur */
+  Q('ped', 'e', "Une crèche n'a pas de jardin. Comment propose-t-on le jeu en extérieur ?",
+    "Par des sorties organisées chaque jour : à pied, en poussette, au parc, à la médiathèque", "Par une sortie par semaine, quand la météo est vraiment clémente et que l'équipe est au complet", "On n'en propose pas : le jeu en intérieur suffit à l'enfant",
+    "Les crèches sans espace extérieur organisent des sorties chaque jour (poussettes, à pied, transports, parc, médiathèque, espace culturel). La sortie permet de s'aérer, d'exercer sa motricité dans un autre environnement et de jouer avec des matières de la nature comme le sable ou la terre.");
+  Q('ped', 'x', "Qu'est-ce que les enfants découvrent dehors qu'ils trouvent peu en intérieur ?",
+    "Le climat, la terre, le sable, les plantes et les animaux", "Rien de plus : tout peut être reproduit à l'intérieur avec des jouets adaptés", "Surtout du matériel de sport pour dépenser leur énergie",
+    "Le contact réel avec la nature est essentiel au développement de l'enfant (principe C de la charte nationale). Dehors, il découvre les variations sensorielles du climat, explore les matériaux, les plantes et les animaux, et s'éveille à la beauté de la nature en l'appréciant et en la respectant.");
+  Q('ped', 'e', "En été, comment organise-t-on le passage entre le dedans et le jardin ?",
+    "Les portes sont ouvertes et les enfants circulent à leur guise entre le dedans et le dehors", "Un adulte emmène un groupe dehors à heure fixe, puis le ramène tout entier", "Les enfants sortent un par un, à tour de rôle, avec l'adulte qui les accompagne",
+    "L'été, les portes donnant sur l'extérieur sont ouvertes et les enfants circulent à leur guise. Des propositions de jeu peuvent être installées dehors selon la météo, et le repas du midi comme le goûter peuvent s'y dérouler.");
+  Q('ped', 'e', "Quelle tenue prévoit-on pour les propositions de jeu planifiées en extérieur ?",
+    "Une tenue adaptée à la météo : surpantalon imperméable, vêtement chaud imperméable et bottes", "Les vêtements de la journée, pour ne pas multiplier les changements et gagner du temps à chaque sortie", "Des vêtements fins et légers, pour que les enfants bougent librement par tous les temps",
+    "Les propositions de jeu en extérieur et les sorties sont intégrées à la planification, avec une tenue adaptée (surpantalon imperméable, vêtement chaud et imperméable, bottes). Les enfants peuvent ainsi sortir aussi par temps froid ou pluvieux.");
+  Q('par', 'e', "Comment demander aux parents d'apporter des bottes ou un chapeau ?",
+    "À l'oral, lors des échanges du quotidien : la newsletter reste le rendez-vous plaisir", "Par un message dans la newsletter, qui touche tous les parents d'un coup", "Par une affiche sur la porte d'entrée à l'approche de chaque saison",
+    "La newsletter reflète ce qui se passe à la crèche (photos, recettes, chansons, livres) et ne sert pas à formuler des injonctions, comme apporter des chapeaux l'été ou des bottes l'hiver. Ces demandes sont plutôt faites à l'oral.");
+  Q('ped', 'p', "Mon enfant revient de la crèche couvert de terre et de sable. Que dois-je comprendre ?",
+    "Qu'il a exploré des matières de la nature : c'est une vraie découverte pour lui", "Qu'il n'a pas été assez surveillé pendant la sortie", "Qu'il faut lui interdire de se salir à l'avenir, pour qu'il apprenne à rester propre comme les autres",
+    "Dehors, l'enfant joue avec d'autres éléments et matières issus de la nature, comme le sable ou la terre : il y explore, il découvre. Mieux vaut prévoir des vêtements simples à salir, plutôt que de lui demander de rester propre.");
+  Q('dev', 'x', "Vers quel âge un enfant frappe-t-il un ballon avec le pied ?",
+    "Entre 2 et 3 ans", "Dès 9 mois, quand il tient bien assis", "Pas avant 5 ans, quand il court avec aisance",
+    "Vers 2-3 ans, il frappe un ballon avec le pied, lance une balle vers l'avant sans tomber, saute sur place à pieds joints et sautille. Vers 3-4 ans, il lance et attrape un ballon avec plus d'adresse.");
+  Q('dev', 'x', "Vers quel âge un enfant dirige-t-il bien son tricycle ?",
+    "Vers 3-4 ans", "Dès 18 mois, quand il marche bien", "Pas avant 6 ans, en même temps que la bicyclette",
+    "Vers 3-4 ans, il dirige bien son tricycle, court avec plus de grâce, monte et descend les escaliers en alternant les pieds, et tient quelques secondes en équilibre sur un pied. Vers 4-5 ans, il conduit une bicyclette munie de roues stabilisatrices.");
+  Q('dev', 'x', "Un enfant de 18 mois grimpe sur tout ce qu'il trouve. Que penser ?",
+    "C'est normal à cet âge : on aménage l'espace pour qu'il puisse grimper en sécurité", "C'est un défi lancé à l'adulte, qu'il faut décourager dès les premières fois", "C'est dangereux : mieux vaut l'empêcher de grimper quel que soit l'endroit",
+    "Vers 1-2 ans, l'enfant grimpe, par exemple sur une chaise d'adulte, et monte l'escalier à quatre pattes. Un environnement sans danger et sans trop de restrictions lui évite des interdits constants et soutient ses explorations.");
+
   window.KK_JEU_CARTES = CARTES;
 
   /* Cartes « Chance » */

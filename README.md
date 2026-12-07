@@ -24,6 +24,8 @@ Rangement des thèmes : **Protocoles** = ce que l’équipe fait selon une règl
 
 Cartes **pédagogie** et **développement** (30 cartes, à la fin de `jeu-societe/jeu-societe-cartes.js`) : posture de l’adulte, jeu, autonomie et repères par âge, d’après le projet éducatif et pédagogique Koalakids (01/10/2025) et le tableau « Le développement de l’enfant au quotidien, de 0 à 6 ans » (F. Ferland). Les offrandes, les objets pris des mains et les règles sociales restent au module 2 (quiz). Le jeu compte 226 cartes. Les âges sont des repères : à faire relire par la direction.
 
+Seconde série de **16 cartes** (affectif et jeu extérieur) : premiers sourires, lecture du visage, tour de parole, peurs et cauchemars, confiance en soi, sorties et tenue, repères moteurs de plein air. Attachement, pleurs, colère, émotions et limites restent au module 2, donc l’affectif du jeu est volontairement étroit. Le jeu compte 242 cartes.
+
 Référence en cas de désaccord entre sources : le projet éducatif prime sur le tableau de Ferland. Exemple : la permanence de l’objet est placée vers 4-5 mois (projet éducatif), et non à 1-2 ans (Ferland).
 
 Public visé : les enfants d’une micro-crèche, de **2 mois et demi à 3 ans (4 ans au maximum)** ; les cartes doivent rester pertinentes pour cette tranche d’âge (rappelé en tête de `jeu-societe-cartes.js`). Le jeu compte 196 cartes.
