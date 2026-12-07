@@ -614,6 +614,106 @@
     "On appelle le prestataire de repas, on utilise les repas secours et on complète si besoin en achetant ce qui manque", "On donne un goûter à la place", "On demande aux parents d'apporter le repas",
     "Les repas secours existent pour les livraisons refusées (température au-dessus de 6 °C) ou manquantes.");
 
+  /* ───────── Nouvelles cartes pédagogie et développement ─────────
+   * Sources : projet éducatif et pédagogique Koalakids (01/10/2025) pour la posture de l'adulte, le jeu, l'autonomie ;
+   * tableau de synthèse « Le développement de l'enfant au quotidien, de 0 à 6 ans » (F. Ferland, 2e éd.) pour les âges.
+   * Les âges sont des repères : chaque enfant a son rythme. À faire relire par la direction.
+   * Les offrandes, les objets pris des mains et les règles sociales sont laissés au module 2 (quiz). */
+
+  /* Pédagogie : le jeu, l'étayage, l'autonomie */
+  Q('ped', 'x', "Inès, 18 mois, remplit puis vide le même seau vingt fois de suite. Que fait l'adulte ?",
+    "Il la laisse faire : en répétant, elle consolide ce qu'elle apprend", "Il lui propose vite une autre activité, car elle va s'ennuyer et il faut la stimuler", "Il lui montre une façon plus utile de se servir du seau, pour qu'elle progresse",
+    "Répéter les mêmes gestes (remplir, vider) est une façon d'apprendre : l'enfant a besoin de régularité pour consolider, et de nouveauté de temps en temps pour aller plus loin.");
+  Q('ped', 'x', "Un enfant de 2 ans coiffe sa poupée avec un râteau de sable. Que pense l'adulte ?",
+    "Il explore ce que l'objet lui permet de faire : ce n'est pas une erreur", "Il se trompe d'objet : il faut lui montrer à quoi sert vraiment un râteau", "Il fait une bêtise pour faire rire les autres enfants",
+    "Les jeunes enfants abordent les objets par leurs propriétés plus que par leur fonction (théorie de l'affordance). Le râteau devient un peigne : l'enfant cherche à comprendre, il n'est ni bête ni en train de provoquer.");
+  Q('ped', 'x', "Noé invente son propre jeu avec des boîtes. Comment l'adulte l'accompagne-t-il ?",
+    "Il reste près de lui, s'intéresse à ce qu'il fait et le rejoint s'il l'invite", "Il lui montre comment bien jouer avec les boîtes pour qu'il progresse", "Il s'éloigne pour ne pas le déranger : il joue mieux sans personne",
+    "L'enfant reste l'auteur de son jeu. L'adulte est une présence qui l'éclaire, comme un phare, par son intérêt, ses mots et son enthousiasme, sans le guider.");
+  Q('ped', 'x', "À quelle proposition de jeu faut-il plutôt renoncer avec des enfants de 2 ans ?",
+    "Un jeu où l'adulte dicte ce qu'il faut faire, ou qui doit aboutir à un joli résultat", "Un jeu de transvasement avec de l'eau, des cuillères et des récipients variés", "Un jeu avec des objets du quotidien que les enfants détournent à leur guise",
+    "Mieux vaut éviter les propositions qui guident le jeu (« donne à manger à ta poupée »), attendent une production (un joli dessin pour maman) ou une restitution : à l'intérieur du cadre, l'enfant doit pouvoir créer son jeu.");
+  Q('ped', 'e', "La crèche doit-elle préparer les enfants à l'école avec des fiches ou des exercices ?",
+    "Non : à cet âge on apprend en jouant, sans « travail » demandé ni résultat attendu", "Oui, dès 2 ans, pour que les enfants aient de l'avance en petite section", "Oui, mais seulement le matin, quand les enfants sont plus attentifs",
+    "Le rôle des professionnels n'est pas de préparer à l'école : aucun « travail » ni résultat de réussite ou d'échec ne peut être attendu d'un jeune enfant. Un environnement riche et sécurisant le prépare pourtant bien à ses futurs apprentissages.");
+  Q('ped', 'p', "Mon enfant de 2 ans sort tout des étagères dès que j'ai le dos tourné. Que puis-je faire ?",
+    "Aménager un coin à sa hauteur, sans danger, où il peut sortir et ranger", "Tout mettre hors de portée et lui dire « non » à chaque tentative, jusqu'à ce qu'il comprenne", "L'asseoir devant un écran pour qu'il cesse de toucher à ce qui n'est pas pour lui",
+    "Un environnement sans danger et sans trop d'interdits laisse l'enfant explorer sans que l'adulte intervienne sans cesse. Un coin à sa hauteur vaut mieux que mille « non » : à cet âge, explorer est sa façon d'apprendre.");
+  Q('ped', 'p', "Mon enfant de 2 ans sait enlever ses chaussons mais réclame que je le fasse. Que faire ?",
+    "Accepter qu'il soit encore petit et rendre le geste amusant pour lui donner envie", "Refuser tant qu'il ne le fait pas seul, pour qu'il devienne autonome plus vite", "Le comparer à un autre enfant du même âge pour le motiver",
+    "Si l'enfant ne veut pas faire seul ce dont il est capable, il a peut-être encore besoin de nous : on peut faire à sa place, tout en créant des situations ludiques qui lui donnent envie (la négociation). Ni comparaison, ni brusquerie.");
+  Q('ped', 'x', "On propose à un enfant de 18 mois : « Tu veux faire un gâteau ou aller jouer dehors ? ». Que peut-il se passer ?",
+    "Il choisit « gâteau » parce qu'il a retenu ce mot et croit qu'il va en manger", "Il compare les deux activités, imagine ce qu'on va faire et choisit celle qu'il préfère", "Il ne répond pas : un enfant ne sait pas choisir avant 3 ans",
+    "Un jeune enfant peut répondre à des choix très tôt, mais il choisit selon ce qu'il a compris, parfois un seul mot de la phrase. Mieux vaut des choix simples, entre deux éléments, dans un cadre stable, et tenir compte de ce qu'il a compris.");
+  Q('ped', 'p', "Comment laisser choisir un enfant de 2 ans au moment de s'habiller ?",
+    "En lui proposant deux possibilités : « le pull rouge ou le bleu ? »", "En ouvrant l'armoire : « Qu'est-ce que tu veux mettre aujourd'hui ? »", "En le laissant choisir seul, sans cadre : on ne dit rien, quoi qu'il mette",
+    "Le cadre est donné par l'adulte, et à l'intérieur un choix est possible. Tant que l'enfant est petit, on évite de multiplier les possibilités : il ne sait pas où cela s'arrête et risque de se perdre.");
+  Q('ped', 'x', "Quelle place donner aux objets du quotidien et de récupération (boîtes, tissus, casseroles) ?",
+    "Une grande place : plus neutres, ils offrent plus de possibilités que beaucoup de jouets", "Aucune : ce ne sont pas des jouets, et ils risquent d'être mal utilisés par les enfants", "Seulement pour imiter la cuisine ou le bricolage, comme le font les adultes",
+    "Ce ne sont pas des jouets, mais des jeux par excellence : ils sont neutres et offrent souvent plus de possibilités de manipulation. On vérifie qu'ils sont sans danger, et on peut associer les parents à la collecte.");
+  Q('ped', 'e', "Quel espace propose-t-on aux enfants qui ne se déplacent pas encore ?",
+    "Un tapis ferme et confortable au sol, sans enclos, avec vue sur les autres enfants", "Un transat ou un cosy où ils restent bien calés, pour les sécuriser et les surveiller", "Un parc fermé à l'écart des plus grands, pour les protéger de tout risque",
+    "Un espace délimité sensoriellement (tapis ferme et confortable), où les enfants sont installés au sol, sur le dos ou sur le ventre, tant qu'ils ne s'assoient pas seuls. Il n'est pas fermé : ils voient les autres venir et partir, et les plus aguerris peuvent en sortir et y revenir.");
+  Q('ped', 'e', "Que signifie « suivre l'enfant dans son jeu » ?",
+    "Comprendre ce qu'il initie, soutenir son jeu et le poursuivre s'il nous y invite", "Le suivre partout dans la crèche pour qu'il ne se mette jamais en danger", "Lui montrer, étape par étape, comment utiliser les objets pour aller plus loin",
+    "Le jeune enfant a besoin de l'adulte pour jouer, pas pour qu'on lui montre comment : il reste l'auteur de son jeu. L'adulte participe à ce qu'il initie, en répondant à son invitation, et son attitude doit l'étayer, pas le guider.");
+  Q('ped', 'e', "Observer l'enfant jouer ne suffit pas : que fait l'adulte pour étayer ses apprentissages ?",
+    "Il interagit avec lui : il nomme ses actions et lui permet d'aller plus loin dans ses recherches", "Rien de plus : intervenir, même pour parler, risquerait de gêner l'enfant dans ses découvertes", "Il corrige ses gestes pour qu'il réussisse vite et sans erreur ce qu'il a entrepris",
+    "Organiser l'environnement et observer ne suffisent pas : l'enfant initie le jeu, mais l'adulte s'en saisit pour lui donner la possibilité d'apprendre (l'étayage), toujours dans l'accompagnement et non dans le guidage.");
+  Q('ped', 'e', "Dans le modèle de l'accompagnement du projet éducatif, qui guide qui ?",
+    "L'enfant guide le professionnel : « montre-moi comment tu apprends »", "Le professionnel guide l'enfant vers ce qu'il doit apprendre à son âge", "Le professionnel décide et l'enfant l'imite pour apprendre les codes du monde",
+    "Dans ce modèle, les paradigmes sont inversés : c'est l'enfant qui guide le professionnel (« Montre-moi le chemin dans lequel tu es », « Montre-moi comment tu apprends »). Les deux autres réponses relèvent du modèle du guidage.");
+  Q('ped', 'e', "Dans quel cas le modèle du guidage (l'adulte décide) reste-t-il nécessaire ?",
+    "Dans les situations d'urgence, pour éviter de mettre l'enfant en danger", "Pour faire apprendre des gestes de politesse aux enfants, en les exigeant dès 2 ans", "Pour toutes les propositions de jeu faites en début de matinée, quand les enfants sont frais",
+    "En dehors des situations d'urgence, pour lesquelles le guidage est nécessaire afin d'éviter la mise en danger de l'enfant, le modèle de l'accompagnement est le plus adapté au développement de son plein potentiel.");
+
+  /* Développement : repères par âge (ordre : motricité, main, langage, cognition, vie quotidienne) */
+  Q('dev', 'x', "Vers quel âge un bébé passe-t-il un objet d'une main à l'autre ?",
+    "Entre 6 et 12 mois", "Dès la naissance, grâce au réflexe d'agrippement", "Vers 2 ans, quand sa main est mieux coordonnée",
+    "Entre 6 et 12 mois : il passe un objet d'une main à l'autre, tient deux objets à la fois, les frappe ensemble, fait « bravo », pointe du doigt et saisit de petits objets entre le pouce et l'index.");
+  Q('dev', 'x', "Vers quel âge un enfant commence-t-il à courir ?",
+    "Vers 18 mois à 2 ans, d'abord de façon maladroite", "Dès ses premiers pas, vers 12 mois, il court déjà très bien", "Seulement vers 4 ans, quand il alterne bien ses pieds",
+    "Il commence à courir entre 1 et 2 ans, puis court, grimpe, glisse et saute sur place à pieds joints entre 2 et 3 ans. Vers 3-4 ans il court avec plus de grâce. Les âges varient d'un enfant à l'autre.");
+  Q('dev', 'x', "Un enfant de 2 ans monte l'escalier en tenant la rampe, en posant les deux pieds sur chaque marche. Est-ce normal ?",
+    "Oui : il n'alterne les pieds que vers 3-4 ans", "Non, à cet âge il devrait déjà alterner les pieds, comme un adulte", "Non, il devrait déjà monter sans rampe et sans aucune aide",
+    "Entre 1 et 3 ans, il monte d'abord à quatre pattes, puis debout en se tenant à la rampe et sans alterner les pieds. Il alterne vers 3-4 ans. On le laisse s'exercer en sécurité : chaque enfant a son rythme.");
+  Q('dev', 'x', "Vers quel âge un enfant empile-t-il deux ou trois blocs pour faire une tour ?",
+    "Vers 15 mois, puis six ou sept blocs vers 2 ans", "Dès 6 mois, il en empile déjà cinq ou six sans les faire tomber", "Seulement vers 4 ans, quand sa main est devenue assez précise",
+    "Tour de 2 ou 3 blocs vers 15 mois, de 3 ou 4 blocs vers 18 mois, de 6 ou 7 blocs entre 2 et 3 ans, puis de 9 ou 10 blocs vers 3 ans.");
+  Q('dev', 'x', "Vers quel âge un enfant commence-t-il à faire des traits avec une craie de cire ?",
+    "Entre 1 et 2 ans, il commence à gribouiller", "Pas avant 3 ans, quand il sait tenir un crayon entre le pouce et l'index", "Dès 6 mois, avec des feutres fins qu'il serre dans sa main",
+    "Vers 1-2 ans, l'enfant gribouille et fait des traits à la craie de cire. Vers 2-3 ans, il reproduit par imitation un trait vertical, horizontal ou un cercle. Vers 3-4 ans il commence à dessiner, mais lui seul peut dire ce que son dessin représente.");
+  Q('dev', 'p', "Mon bébé de 10 mois ne dit pas encore « papa » ni « maman ». Que faire ?",
+    "Pas d'inquiétude s'il babille et réagit à son prénom ; sinon j'en parle au médecin", "Lui faire répéter chaque mot en insistant, jusqu'à ce qu'il le dise correctement", "Consulter en urgence : un bébé doit déjà dire ses premiers mots à 10 mois",
+    "Entre 6 et 12 mois, il babille (« bababa », « mamama »), réagit à son prénom et au mot « non », comprend l'intonation et se fait comprendre par des gestes. Les premiers mots arrivent autour de 12 mois. En cas de doute, on en parle au médecin.");
+  Q('dev', 'x', "Un bébé de 9 mois lâche sa cuillère par terre, encore et encore. Pourquoi ?",
+    "Il teste la cause et l'effet : lâcher, regarder tomber, chercher l'objet", "Pour que l'adulte la ramasse : il cherche à le faire obéir pour s'amuser", "Parce qu'il n'a plus faim et refuse de manger",
+    "Entre 6 et 12 mois, le bébé comprend la relation de cause à effet, relâche volontairement les objets et cherche ceux qu'il a fait tomber. C'est une vraie expérience, pas un caprice : on lui ramasse l'objet sans s'impatienter.");
+  Q('dev', 'x', "Vers 1-2 ans, un enfant rejoue le lendemain une scène vue chez sa grand-mère. Comment s'appelle cette capacité ?",
+    "L'imitation différée : il garde en mémoire ce qu'il a vu", "La permanence de l'objet : il comprend qu'un objet existe même caché", "L'angoisse de l'étranger : il compare ce qu'il connaît à ce qui est nouveau",
+    "Vers 1-2 ans, l'enfant imite une situation vue quelques jours plus tôt : c'est l'imitation différée. Il commence aussi à jouer à « faire semblant », à utiliser des symboles (mots, images, objets) et à se reconnaître dans le miroir.");
+  Q('dev', 'x', "Sacha, 2 ans, dit que sa peluche a faim et la console. Que se passe-t-il ?",
+    "L'enfant prête des intentions et des sentiments aux objets : c'est l'âge du faire semblant", "L'enfant confond la réalité et le rêve : il faut lui rappeler que ce n'est qu'un jouet", "L'enfant cherche à attirer l'attention de l'adulte avec une histoire inventée",
+    "Vers 2-3 ans, l'enfant joue à « faire semblant », prête des intentions et des sentiments aux objets et peut être sensible à la peine d'un autre enfant. Ces jeux symboliques font partie de son développement cognitif.");
+  Q('dev', 'x', "Vers quel âge un enfant fait-il des phrases de quatre mots ou plus, comprises par des inconnus ?",
+    "Vers 3-4 ans", "Dès 12 mois, avec les mots qu'il entend à la maison", "Vers 5-6 ans, juste avant l'entrée à l'école",
+    "Vers 3-4 ans : phrases complètes de quatre mots et plus, compréhensibles par des personnes non familières, vocabulaire de plus de 1 000 mots, comptines et chansons. L'enfant monologue aussi quand il joue.");
+  Q('dev', 'x', "Maya, 3 ans, se parle à elle-même en jouant. Que penser ?",
+    "C'est normal : à cet âge, beaucoup d'enfants monologuent en jouant", "C'est un signe d'isolement qu'il vaut mieux signaler rapidement au médecin", "C'est qu'elle s'ennuie : on lui propose tout de suite une autre activité",
+    "À 3-4 ans, l'enfant monologue quand il joue : cela accompagne son jeu et son langage. On l'écoute sans l'interrompre ni le corriger, et on le laisse inventer.");
+  Q('dev', 'p', "Mon enfant de 3 ans parle avec un ami imaginaire. Dois-je m'inquiéter ?",
+    "Pas en soi : c'est courant à cet âge et cela nourrit son imagination", "Oui, c'est un signe d'isolement : j'en parle en urgence au pédiatre", "Oui, c'est un mensonge : je lui interdis d'en parler pour qu'il revienne au réel",
+    "Vers 3-4 ans, l'enfant peut se créer un ami imaginaire, imaginer des associations insolites (une bicyclette aux roues carrées) et sa créativité se développe. Si l'enfant semble souffrir ou s'isole durablement, on en parle au médecin.");
+  Q('dev', 'x', "Vers quel âge un enfant se nourrit-il à la cuillère sans faire de dégâts ?",
+    "Vers 2-3 ans : avant, la cuillère va souvent à côté", "Dès 8 mois : il n'a plus besoin d'aide pour la diriger vers sa bouche", "Pas avant 4 ans, quand il peut utiliser une fourchette et un couteau",
+    "Vers 1-2 ans, il mange avec une cuillère mais dirige difficilement la nourriture vers sa bouche. Vers 2-3 ans, il se nourrit sans faire de dégâts et commence la fourchette ; vers 3-4 ans, il pique ses aliments.");
+  Q('dev', 'x', "Que sait déjà faire la plupart des enfants de 2 à 3 ans en matière d'hygiène ?",
+    "Avertir qu'il est mouillé, se laver les mains et ouvrir le robinet", "Se moucher efficacement et se brosser les dents sans aucune aide", "Prendre son bain seul et s'essuyer seul après chaque passage aux toilettes",
+    "Vers 2-3 ans, l'enfant peut avertir quand il est mouillé, reste sec une grande partie de la journée, apprend à se laver les mains, ouvre le robinet et actionne la chasse d'eau. Se moucher ou s'essuyer seul vient plus tard (4 à 6 ans).");
+  Q('dev', 'x', "Vers quel âge un enfant commence-t-il à s'habiller seul avec des vêtements amples ?",
+    "Vers 2-3 ans : il enlève déjà ses souliers, ses bas et son pyjama", "Vers 12 mois : il enfile seul son pantalon et son manteau avec la fermeture", "Pas avant 5 ans, quand il sait faire ses lacets et ses boutons",
+    "Vers 1-2 ans il aide à l'habillage en tendant bras et jambes ; vers 2-3 ans il enlève souliers, bas et pyjama, déboutonne de gros boutons et commence à s'habiller seul ; vers 4-5 ans il s'habille seul sauf pour les attaches. Des vêtements faciles à enfiler l'y aident.");
+
   window.KK_JEU_CARTES = CARTES;
 
   /* Cartes « Chance » */
