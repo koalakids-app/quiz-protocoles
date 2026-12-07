@@ -27,37 +27,37 @@
     "Entre 12 et 18 mois", "Avant 9 mois", "Pas avant 24 mois",
     "La marche s'acquiert dans une large plage, le plus souvent entre 12 et 18 mois. Si l'enfant ne marche pas à 18 mois, on en parle au médecin.");
   Q('dev', 'x', "Un bébé de 8 mois pleure quand une personne inconnue s'approche. Que se passe-t-il ?",
-    "L'angoisse de l'étranger : il distingue ses proches, c'est un progrès", "Il est trop gâté", "Il a un trouble de la sociabilité",
+    "L'angoisse de l'étranger : il distingue ses proches, c'est un progrès", "Il a été mal préparé : il faut l'habituer à aller vers tout le monde dès maintenant", "Il a un trouble de la sociabilité qui demande un avis spécialisé rapidement",
     "Vers 8 mois, l'enfant reconnaît ses figures d'attachement et se méfie des inconnus. Il faut le rassurer, pas le forcer à aller dans les bras.");
   Q('dev', 'x', "Vers quel âge un enfant dit-il ses premiers mots ?",
     "Autour de 12 mois", "Vers 6 mois", "Vers 3 ans",
     "Avant les premiers mots, il babille (dès 6-8 mois) et comprend bien plus de mots qu'il n'en dit. Un rythme varie d'un enfant à l'autre.");
   Q('dev', 'x', "Vers quel âge un enfant associe-t-il deux mots pour faire ses premières phrases ?",
-    "Vers 2 ans, avec de grandes différences d'un enfant à l'autre", "Dès 8 mois", "Seulement après 4 ans",
+    "Vers 2 ans, avec de grandes différences d'un enfant à l'autre", "Dès 8 mois, quand il babille beaucoup et répète des syllabes sans arrêt", "Seulement après 4 ans, à l'entrée à l'école maternelle",
     "Il comprend bien plus de mots qu'il n'en dit. On l'aide en lui parlant, en nommant ce qu'il vit et en reformulant ses essais, sans lui faire répéter.");
   Q('dev', 'x', "Quelle recommandation courante existe pour les écrans chez les tout-petits ?",
     "Pas d'écran avant 3 ans", "Dès 6 mois, en petites séquences", "Dès 1 an pour les dessins animés dits « éducatifs »",
     "Avant 3 ans, les écrans prennent la place des échanges, du jeu et du sommeil. Mieux vaut des livres, du jeu libre et du temps avec l'adulte.");
   Q('dev', 'x', "Quelle est la meilleure façon d'aider un enfant à bien parler ?",
-    "Lui parler beaucoup, nommer ce qu'il fait, reformuler ses phrases", "Corriger chaque mot mal prononcé", "Lui répondre en déformant les mots pour qu'il comprenne",
+    "Lui parler beaucoup, nommer ce qu'il fait, reformuler ses phrases", "Corriger chaque mot mal prononcé pour qu'il le répète correctement", "Lui répondre en déformant les mots, comme lui, pour qu'il comprenne mieux",
     "On reformule simplement (« Oui, un gros camion ! ») sans faire répéter. Les mots justes et des phrases courtes nourrissent le langage.");
   Q('dev', 'e', "Selon l'approche de Pikler (motricité libre), un bébé qui ne tient pas encore assis seul est…",
-    "Laissé libre de découvrir seul ses postures, sans être installé assis", "Installé assis avec des coussins pour le stimuler", "Maintenu assis chaque jour pour s'entraîner",
+    "Laissé libre de découvrir seul ses postures, sans être installé assis", "Installé assis avec des coussins autour de lui pour le stimuler et l'aider à progresser", "Maintenu assis chaque jour quelques minutes pour qu'il s'entraîne à tenir",
     "On ne met pas l'enfant dans une position qu'il ne maîtrise pas seul : il bouge mieux, plus sûr de lui, et la posture vient quand il est prêt.");
   Q('dev', 'p', "Mon bébé de 7 mois ne tient pas encore assis seul. Dois-je m'inquiéter ?",
-    "Pas forcément : chaque enfant a son rythme, j'en parle au médecin au prochain rendez-vous", "Oui, il faut le caler assis tous les jours", "Oui, c'est forcément un retard grave",
+    "Pas forcément : chaque enfant a son rythme, j'en parle au médecin au prochain rendez-vous", "Oui, il faut le caler assis tous les jours avec des coussins pour qu'il rattrape son retard au plus vite", "Oui, c'est forcément un retard grave : j'en parle dès demain aux urgences pédiatriques",
     "La station assise sans appui arrive souvent entre 6 et 9 mois, parfois plus tard. En cas de doute, le médecin ou la PMI font le point.");
   Q('dev', 'x', "À partir de quel âge les enfants commencent-ils à jouer à « faire semblant » ensemble ?",
-    "Autour de 2 ans, avec les premiers jeux d'imitation du réel", "Dès 6 mois", "Vers 5 ans",
+    "Autour de 2 ans, avec les premiers jeux d'imitation du réel", "Dès 6 mois, quand il commence à saisir des objets et à les imiter", "Vers 5 ans seulement, à l'entrée à l'école, avec les copains",
     "Avant, ils jouent à côté les uns des autres et s'imitent. Vers 2 ans apparaissent les jeux symboliques, puis vers 3 ans les jeux de règles.");
   Q('dev', 'x', "Combien d'heures dort environ un enfant de 2 ans sur 24 heures, sieste comprise ?",
     "11 à 14 heures", "8 à 9 heures", "16 à 18 heures",
     "Les besoins varient d'un enfant à l'autre : on observe les signes de fatigue plutôt que de forcer ou de supprimer la sieste.");
   Q('dev', 'x', "Le doudou ou la tétine d'un enfant, c'est…",
-    "Un objet transitionnel qui le rassure quand ses parents sont absents", "Une mauvaise habitude à supprimer vite", "Un jouet comme un autre",
+    "Un objet transitionnel qui le rassure quand ses parents sont absents", "Une mauvaise habitude à supprimer vite pour que l'enfant devienne autonome", "Un jouet comme un autre, qu'on peut remplacer sans que l'enfant s'en aperçoive",
     "L'enfant doit pouvoir se coucher avec son objet transitionnel, et certains n'en ont pas besoin. Proposé systématiquement à tout chagrin, il devient fétiche et prend la place de l'adulte, qui reste la figure d'attachement : par ses bras, ses mots et son empathie, il aide l'enfant à reconnaître et à apaiser sa peine.");
   Q('dev', 'x', "Propreté : quand l'enfant est-il prêt ?",
-    "Quand il en montre les signes (reste sec, curieux, dit « pipi »), souvent entre 2 et 3 ans", "Dès 12 mois, il suffit de l'asseoir sur le pot", "Seulement après 4 ans",
+    "Quand il en montre les signes (reste sec, curieux, dit « pipi »), souvent entre 2 et 3 ans", "Dès 12 mois : il suffit de l'asseoir régulièrement sur le pot après chaque repas pour qu'il apprenne", "Seulement après 4 ans, quand il entre à l'école, pas avant",
     "La continence ne s'enseigne pas : l'enfant l'acquiert par lui-même, avec la maturation de son système nerveux. L'équipe l'accompagne, en partenariat avec les parents, en lui proposant régulièrement le pot ou les toilettes, sans pression ni comparaison.");
   Q('dev', 'x', "Vers quel âge un bébé commence-t-il à se retourner du dos sur le ventre ?",
     "Entre 4 et 6 mois", "À 1 mois", "Vers 10 mois",
@@ -65,10 +65,10 @@
 
   /* ───────── 🎨 Pédagogie ───────── */
   Q('ped', 'e', "Le « panier des trésors » (Goldschmied) s'adresse à…",
-    "Des bébés qui tiennent assis, environ 6-12 mois, avec des objets du quotidien", "Des enfants de 3 ans avec des jouets sonores", "Des bébés allongés avec des jouets en plastique colorés",
+    "Des bébés qui tiennent assis, environ 6-12 mois, avec des objets du quotidien", "Des enfants de 3 ans qui jouent en groupe avec des jouets sonores et lumineux", "Des bébés allongés sur le dos, avec des hochets et des jouets en plastique colorés",
     "Brosse, anneaux, tissus, bois, métal : des objets de textures différentes à explorer librement, sans que l'adulte dirige le jeu.");
   Q('ped', 'e', "Comment aménager l'espace pour que l'enfant puisse agir sans solliciter sans cesse l'adulte ?",
-    "Mobilier et matériel à sa hauteur, accessibles, sans danger", "Tout ranger en hauteur pour éviter les dégâts", "Servir l'enfant à chaque fois pour gagner du temps",
+    "Mobilier et matériel à sa hauteur, accessibles, sans danger", "Tout ranger en hauteur pour éviter les dégâts et les accidents", "Servir l'enfant à chaque fois pour gagner du temps et éviter les erreurs",
     "Un environnement adapté lui permet de faire par lui-même. Les enfants ne sont pas des marionnettes que l'on manipule : on tient compte de leur envie de faire seul.");
   Q('par', 'e', "Pourquoi installe-t-on des porte-manteaux et des sièges pour les parents dans la crèche ?",
     "Pour qu'ils se sentent chez eux et puissent s'attarder, s'asseoir près de leur enfant et se mettre à l'aise", "Pour qu'ils déposent leurs affaires et repartent plus vite", "Pour limiter les allées et venues dans les espaces de jeu",
@@ -83,31 +83,31 @@
     "Pour que les professionnels soient pleinement disponibles à l'accueil des familles", "Parce que la crèche ne propose jamais de petit déjeuner", "Pour gagner du temps sur le planning",
     "Si ce n'est pas possible, l'enfant peut le prendre à la crèche, selon la disponibilité des professionnels. L'accueil se fait à toute heure, sans guichet, selon le rythme de vie des parents.");
   Q('dev', 'x', "Pourquoi un jeune enfant fait-il des « erreurs » en apprenant ?",
-    "Son cerveau apprend encore à inhiber les gestes et les pensées automatiques : cela viendra avec la maturation", "Il n'écoute pas les consignes", "Il n'est pas assez surveillé",
+    "Son cerveau apprend encore à inhiber ses gestes automatiques : cela viendra avec la maturation", "Il n'écoute pas les consignes et il faut les répéter plus fermement jusqu'à ce qu'il obéisse", "Il n'est pas assez surveillé et il manque de cadre à la maison ou à la crèche",
     "C'est la capacité d'inhibition : on accepte ses erreurs, elles font partie de l'apprentissage.");
   Q('ped', 'e', "Observer un enfant sans intervenir sert à…",
-    "Comprendre ses intérêts et ses besoins pour adapter l'accueil", "Le surveiller pour le sanctionner", "Noter ce qu'il fait de mal",
+    "Comprendre ses intérêts et ses besoins pour adapter l'accueil", "Le surveiller de près pour le sanctionner quand il fait une bêtise", "Noter ce qu'il fait de mal pour en informer les parents le soir",
     "L'observation bienveillante nourrit les transmissions, le projet pédagogique et les choix d'aménagement.");
   Q('ped', 'x', "Quel type de jouet favorise le plus l'imagination ?",
-    "Des objets simples et ouverts (cubes, tissus, boîtes, bois)", "Des jouets électroniques qui chantent et clignotent", "Des jouets très réalistes qui n'ont qu'un seul usage",
+    "Des objets simples et ouverts (cubes, tissus, boîtes, bois)", "Des jouets électroniques qui chantent et clignotent quand on appuie dessus", "Des jouets très réalistes qui n'ont qu'un seul usage",
     "Plus le jouet est simple, plus l'enfant invente. Le tissu devient cape, couverture, cabane…");
   Q('ped', 'x', "Lire un livre à un bébé de 6 mois est…",
-    "Utile : langage, attention et lien affectif dès les premiers mois", "Inutile avant 3 ans", "Utile seulement s'il reste immobile",
+    "Utile : langage, attention et lien affectif dès les premiers mois", "Inutile avant 3 ans, tant qu'il ne comprend pas encore les mots ni l'histoire", "Utile seulement s'il reste immobile et regarde les images sans bouger",
     "Même s'il mord le livre ! Lire tous les jours, avec des mots simples et des images, prépare le langage.");
   Q('ped', 'p', "Parler sa langue d'origine à la maison avec son enfant, c'est…",
-    "Une richesse : l'enfant entend un langage riche et apprendra plus facilement d'autres langues", "À éviter pour ne pas retarder le français", "Réservé aux vacances",
+    "Une richesse : l'enfant entend un langage riche et apprendra plus facilement d'autres langues", "À éviter : parler deux langues à la maison risque de retarder l'apprentissage du français", "Réservé aux vacances et aux fêtes de famille, pour ne pas perturber l'école",
     "On parle à l'enfant dans la langue où l'on est le plus à l'aise. Le français s'apprend aussi à la crèche et à l'école.");
   Q('par', 'e', "À quoi servent les tableaux d'informations journalières (repas, sommeil, soins) placés près des lieux de soin ?",
     "À permettre aux parents qui le souhaitent de trouver l'information sans attendre un professionnel, sans remplacer les échanges", "À remplacer les échanges avec les parents", "À contrôler le travail des professionnels",
     "Tous les parents n'ont pas besoin d'informations systématiques. Les tableaux servent aussi de repère aux professionnels, et les parents peuvent y inscrire eux-mêmes des informations (heure du biberon, du réveil).");
   Q('ped', 'e', "Pourquoi privilégie-t-on les enfants pieds nus (sans chaussettes ni collants) dans la crèche ?",
-    "Pour limiter les glissades, favoriser de bons appuis et stimuler les capteurs sensori-moteurs des pieds", "Pour qu'ils aient moins chaud en hiver", "Pour faciliter le ménage",
+    "Pour limiter les glissades, favoriser de bons appuis et stimuler les capteurs des pieds", "Pour qu'ils aient moins chaud en hiver dans des locaux souvent très chauffés", "Pour faciliter le ménage et éviter de ramasser des chaussettes sales partout",
     "Les chaussons ou chaussettes tiennent mal les chevilles et ne favorisent pas la voûte plantaire. Tous les enfants circulent librement dans toute la crèche toute la journée.");
   Q('ped', 'e', "Qui range les jouets à la crèche ?",
-    "Les professionnels : on ne demande pas de « travail » à un jeune enfant", "Les enfants, pour apprendre la discipline dès 2 ans", "Chaque enfant range tout avant de passer au jeu suivant",
+    "Les professionnels : on ne demande pas de « travail » à un jeune enfant", "Les enfants eux-mêmes, pour apprendre la discipline et le sens des responsabilités dès 2 ans", "Chaque enfant doit tout ranger avant d'avoir le droit de passer au jeu suivant",
     "Les professionnels ramassent régulièrement les objets éparpillés et rangent hors de la vue des enfants ce qui n'est pas utilisé : voir, c'est vouloir, donc source de frustration. Aucune commande de type travail et aucun résultat ne sont attendus d'un jeune enfant.");
   Q('ped', 'e', "Dans une proposition de jeu, qu'est-ce qui aide les enfants à se concentrer ?",
-    "Peu d'objets mais riches de possibilités, en plusieurs exemplaires, que l'on peut déplacer", "Tous les jouets de la crèche étalés pour qu'ils puissent choisir", "Un seul jouet très attractif pour toute la section",
+    "Peu d'objets mais riches de possibilités, en plusieurs exemplaires, que l'on peut déplacer", "Tous les jouets de la crèche étalés au sol pour qu'ils puissent choisir ce qu'ils préfèrent", "Un seul jouet très attractif, placé au centre, pour toute la section",
     "Un jeune enfant ne sait pas encore inhiber ce qu'il voit : trop d'objets éparpillés l'empêchent de jouer. On réorganise et on enrichit régulièrement la proposition pour garder l'intérêt, en équilibrant régularité et nouveauté.");
 
   /* ───────── 🧼 Protocoles ───────── */
@@ -253,16 +253,16 @@
     "Une gigoteuse adaptée à la saison, et rien d'autre", "Un tour de lit et des peluches pour le protéger", "Un oreiller plat et une couette légère",
     "Un lit nu, un matelas ferme et une gigoteuse : tout objet mou (tour de lit, peluche, couette, oreiller) augmente le risque d'étouffement.");
   Q('dev', 'x', "À quel âge les bébés commencent-ils à faire des nuits plus longues (5-6 heures d'affilée) ?",
-    "Souvent entre 3 et 6 mois, avec de grandes différences d'un enfant à l'autre", "Dès la naissance", "Pas avant 2 ans",
+    "Souvent entre 3 et 6 mois, avec de grandes différences d'un enfant à l'autre", "Dès la naissance : un nouveau-né fait ses nuits sans se réveiller, sauf s'il est malade", "Pas avant 2 ans : avant, les réveils nocturnes sont toujours un problème à corriger",
     "Le sommeil se construit progressivement. Comparer son bébé à celui des autres n'aide pas : on s'appuie sur ses besoins à lui.");
   Q('dev', 'x', "Un bébé de 8 mois se réveille plusieurs fois par nuit. C'est…",
-    "Fréquent : son sommeil se construit par cycles courts et la séparation peut l'inquiéter", "Le signe qu'il a faim à chaque réveil", "La preuve qu'on le câline trop",
+    "Fréquent : son sommeil se construit par cycles courts et la séparation peut l'inquiéter", "Le signe qu'il a faim à chaque réveil : il faut lui donner un biberon pour qu'il se rendorme", "La preuve qu'on le câline trop et qu'il faut le laisser pleurer pour qu'il apprenne",
     "Un rituel du coucher rassurant, des repères réguliers et une présence calme aident l'enfant à se rendormir.");
   Q('dev', 'x', "Un enfant de 3 ans ne s'endort pas à la sieste. Que fait-on ?",
-    "On ne le maintient pas au lit : il retourne jouer, et on l'accompagne à nouveau au sommeil plus tard, s'il montre des signes de fatigue", "On l'oblige à rester allongé les yeux fermés", "On le laisse pleurer dans sa chambre jusqu'à ce qu'il dorme",
+    "On ne le force pas : il se lève et joue au calme, et on le recouche s'il montre des signes de fatigue", "On l'oblige à rester allongé les yeux fermés jusqu'à la fin de la sieste des autres", "On le laisse pleurer dans sa chambre, porte fermée, jusqu'à ce qu'il finisse par s'endormir",
     "Un enfant qui n'a pas sommeil a besoin de bouger et de jouer. Un adulte patient, constant et qui lui fait confiance le rassure plus que tout.");
   Q('dev', 'x', "Quels signes montrent qu'un tout-petit est fatigué ?",
-    "Bâillements, yeux frottés, agitation ou irritabilité, regard dans le vide", "Il demande toujours lui-même à aller se coucher", "Il rit beaucoup et court partout : il est en pleine forme",
+    "Bâillements, yeux frottés, agitation ou irritabilité, regard dans le vide", "Il demande toujours lui-même à aller se coucher et s'endort en quelques secondes", "Il rit beaucoup et court partout : il est en pleine forme et n'a pas besoin de repos",
     "Un enfant trop fatigué peut devenir très excité. On le couche dès les premiers signes, sans attendre qu'il craque.");
   Q('par', 'p', "Pour endormir son enfant, quelle est la bonne méthode ?",
     "Il n'y en a pas une seule : un rituel rassurant et des repères réguliers comptent plus que la technique", "Le laisser pleurer des heures pour qu'il apprenne", "L'endormir toujours dans les bras, sans exception",
@@ -277,7 +277,7 @@
     "Elle accepte, observe le rythme de l'enfant, en parle avec les parents et réveille toujours en douceur, entre deux cycles de sommeil", "Elle refuse : le sommeil d'un enfant ne se touche jamais", "Elle réveille brusquement tous les enfants à heure fixe",
     "Le sommeil de nuit est privilégié : une sieste trop tardive peut rendre le coucher du soir difficile. Si l'enfant doit se lever tôt, il doit pouvoir se coucher tôt.");
   Q('ped', 'e', "Pour l'endormissement en collectivité, on propose…",
-    "Un accompagnement individuel dès les signes de fatigue, avec un lit à lui, son doudou et un rituel identique", "Un coucher collectif à heure fixe pour que tout le monde dorme", "Une salle lumineuse avec de la musique",
+    "Un accompagnement individuel dès les signes de fatigue, avec son lit, son doudou et un rituel identique", "Un coucher collectif à heure fixe pour que tout le monde dorme en même temps", "Une salle très lumineuse avec de la musique forte pour les endormir ensemble",
     "Chaque enfant a ses propres signes de fatigue. Dès qu'ils se déplacent, les enfants dorment en lits bas et peuvent se coucher et se lever seuls. On respecte leurs positions et leurs rituels d'endormissement.");
   Q('pro', 'x', "À quel âge peut-on commencer la diversification alimentaire ?",
     "Entre 4 et 6 mois (pas avant 4 mois révolus)", "Dès 2 mois", "Après 1 an",
@@ -301,7 +301,7 @@
     "Éviter de forcer, de punir ou de promettre un dessert ; proposer, accompagner et manger ensemble", "Promettre un dessert s'il finit son assiette", "Le laisser grignoter toute la journée",
     "L'appétit varie d'un jour à l'autre. À table, un cadre calme, sans écran, avec des horaires réguliers aide à retrouver le plaisir de manger.");
   Q('ped', 'x', "Un bébé veut manger seul et met de la nourriture partout. L'adulte…",
-    "Le laisse explorer avec les mains puis la cuillère : c'est un apprentissage", "Le nourrit lui-même pour que ce soit propre", "Lui interdit de toucher la nourriture",
+    "Le laisse explorer avec les mains puis la cuillère : c'est un apprentissage", "Le nourrit lui-même à la cuillère, pour que le repas soit plus propre et plus rapide", "Lui interdit de toucher la nourriture avec ses mains, pour lui apprendre les bonnes manières",
     "Toucher, sentir, goûter : l'enfant découvre les aliments avec tous ses sens. On protège les vêtements et on reste tolérant face au désordre.");
   Q('pro', 'x', "Quel lait donner à un bébé de 8 mois qui n'est pas allaité ?",
     "Un lait infantile adapté à son âge", "Du lait de vache entier", "Une boisson végétale (amande, avoine, soja)",
@@ -310,7 +310,7 @@
     "Se lave les mains au savon, surtout après un change", "Met simplement un tablier par-dessus sa tenue", "Passe un peu de gel sur des mains visiblement sales",
     "Un gel ne remplace pas le savon sur des mains souillées. L'hygiène des mains est la base de la sécurité des repas.");
   Q('ped', 'e', "Lors d'un change où il n'y a que des urines, que fait-on ?",
-    "On rince à l'eau : le savon n'est pas nécessaire à chaque change", "On lave systématiquement au savon", "On n'essuie pas, pour ne pas irriter la peau",
+    "On rince à l'eau : le savon n'est pas nécessaire à chaque change", "On lave systématiquement au savon pour être sûr que la peau est propre", "On n'essuie pas du tout, pour ne pas irriter la peau fragile du bébé",
     "Les savons utilisés sont sans produits chimiques. Les produits de soin comme le liniment protègent la peau mais ne nettoient pas, et ne s'appliquent pas en cas d'irritation.");
   D('x', "Quels rituels du coucher ou de la sieste fonctionnent bien pour vous (en famille ou en crèche) ?",
     "Pistes : lumière tamisée, histoire ou chanson toujours identique, câlin, doudou, signaux de fin de journée, chuchoter pour annoncer ce qui va se passer.");
@@ -377,13 +377,13 @@
     "Ne le lui remettez que s'il est autorisé par les parents et que son identité est vérifiée", "Le lui remettez s'il connaît le prénom de l'enfant", "Le lui remettez s'il apporte le doudou",
     "On suit la liste des personnes autorisées. En cas de doute, on contacte les parents ou la direction avant toute remise.");
   Q('ped', 'e', "Comment reconnaît-on une couche bien ajustée ?",
-    "On peut passer deux doigts au niveau de l'abdomen, elle ne serre pas les cuisses et ses élastiques sont sortis", "Elle est bien serrée pour éviter toute fuite", "Elle est d'une taille au-dessus, pour durer plus longtemps",
+    "On passe deux doigts au niveau de l'abdomen, elle ne serre pas les cuisses et ses élastiques sont sortis", "Elle est bien serrée à la taille et aux cuisses, sans aucun espace, pour éviter toute fuite", "Elle est d'une taille au-dessus, pour qu'elle dure plus longtemps et coûte moins cher",
     "Il faut la bonne taille, en fonction du poids de l'enfant, pour que la couche ne serre pas et n'irrite pas sa peau.");
   Q('dev', 'x', "Jusqu'à quel âge l'allaitement exclusif est-il recommandé ?",
-    "Jusqu'à 6 mois, puis il peut se poursuivre aussi longtemps qu'on le souhaite", "Jusqu'à 3 mois", "Jusqu'à 12 mois exactement",
+    "Jusqu'à 6 mois, puis il peut se poursuivre aussi longtemps qu'on le souhaite", "Jusqu'à 3 mois, puis il faut passer au lait infantile pour que le bébé grandisse bien", "Jusqu'à 12 mois exactement, puis il doit s'arrêter complètement",
     "Même s'il dure moins de six mois, l'allaitement reste très bénéfique. Après 6 mois, le lait seul ne suffit plus : la diversification se met en place entre 4 et 6 mois.");
   Q('ped', 'x', "Pourquoi sortir même quand il fait froid ou qu'il pleut ?",
-    "Prendre l'air limite les infections respiratoires et fait découvrir le climat, avec une tenue adaptée", "Pour fatiguer les enfants avant la sieste", "Pour avoir moins de ménage à faire",
+    "L'air frais limite les infections respiratoires ; on sort avec une tenue adaptée", "Pour fatiguer les enfants avant la sieste, car le froid et la pluie les épuisent vite", "Pour que les enfants s'habituent au froid et ne tombent plus jamais malades ensuite",
     "Recevoir les sensations liées au climat permet aux enfants d'apprendre leur environnement. Surpantalon imperméable, vêtement chaud et bottes sont prévus pour cela.");
   Q('pro', 'e', "Après un accident ou un incident, que consigne-t-on ?",
     "Les faits, l'heure, les gestes réalisés, et on prévient les parents et la direction", "Rien si l'enfant va bien", "Uniquement le nom de l'enfant",
@@ -404,10 +404,10 @@
     "C'est bénéfique tant qu'il est éveillé et surveillé : nuque et dos se renforcent", "C'est dangereux jusqu'à 1 an", "On peut l'y laisser dormir un moment",
     "Ce temps « ventre » éveillé aide la motricité. Pour dormir, on couche toujours le bébé sur le dos.");
   Q('dev', 'x', "Vers 4-6 mois, un bébé porte tout à la bouche. Pourquoi ?",
-    "C'est sa façon d'explorer le monde : on lui propose des objets propres et adaptés à son âge", "C'est une mauvaise habitude à corriger", "Il a toujours faim",
+    "C'est sa façon d'explorer le monde : on lui propose des objets propres et adaptés", "C'est une mauvaise habitude à corriger tout de suite, en lui retirant les objets des mains", "Il a toujours faim, il faut donc lui donner à manger plus souvent entre les repas",
     "La bouche est son principal outil d'exploration. On surveille la taille des objets et on lave les jouets régulièrement.");
   Q('ped', 'e', "Pendant les soins d'un petit bébé (change, habillage), on…",
-    "Lui annonce ce qu'on fait, on le regarde et on lui parle : le soin devient un moment de relation", "Va vite sans rien dire pour gagner du temps", "Profite du soin pour parler avec ses collègues",
+    "Lui annonce ce qu'on fait, on le regarde et on lui parle : le soin devient un moment de relation", "Va le plus vite possible sans rien dire, pour gagner du temps et limiter les pleurs", "Profite du soin pour parler avec ses collègues de la journée ou des autres enfants",
     "Les soins sont des temps privilégiés d'attention individuelle : respect du rythme, gestes doux, regards et paroles.");
   Q('par', 'e', "Combien de principes compte la charte nationale pour l'accueil du jeune enfant ?",
     "10", "5", "20",
@@ -415,70 +415,70 @@
 
   /* ───────── Projet éducatif et pédagogique Koalakids (01/10/2025) ───────── */
   Q('dev', 'x', "Quelles sont les trois grandes découvertes de base du jeune enfant ?",
-    "Moi et mon corps dans l'espace, moi et les objets, moi et les autres", "Lire, écrire et compter", "Marcher, parler et manger seul",
+    "Moi et mon corps dans l'espace, moi et les objets, moi et les autres", "Lire, écrire et compter, pour bien préparer l'entrée en école maternelle", "Marcher, parler et manger seul, trois acquis à obtenir le plus tôt possible",
     "Le bébé dispose dès la naissance de savoirs initiaux. Il les développe en explorant son corps, les objets et les autres personnes, dans un environnement sécurisant et stimulant.");
   Q('ped', 'e', "Comment organise-t-on les objets de jeu au fil de la matinée ?",
-    "On les réorganise et on les enrichit de nouveaux objets quand une proposition ouvre ou ferme, pour garder l'intérêt de tous", "On sort tout le matin pour toute la journée", "On ne change rien, pour ne pas perturber les enfants",
+    "On les réorganise et on les enrichit de nouveaux objets quand une proposition ouvre ou ferme", "On sort tout dès le matin pour toute la journée, afin que les enfants aient le choix", "On ne change rien de la matinée, pour ne pas perturber les enfants qui jouent",
     "Équilibrer régularité et nouveauté : les bébés comprennent mieux ce qui est régulier, et la nouveauté les intrigue et favorise de nouvelles recherches.");
   Q('ped', 'e', "Pour favoriser les échanges entre jeunes enfants, on propose…",
-    "Plusieurs objets identiques en nombre suffisant, pour qu'ils puissent s'imiter", "Des objets tous différents, pour qu'ils apprennent à se les échanger", "Un seul objet très attractif, pour apprendre à attendre",
+    "Plusieurs objets identiques en nombre suffisant, pour qu'ils puissent s'imiter", "Des objets tous différents, pour qu'ils apprennent à se les échanger et à partager", "Un seul objet très attractif, pour qu'ils apprennent à attendre leur tour",
     "L'imitation simultanée est une forme de communication entre enfants de cet âge : la notion d'échange est encore trop abstraite. Cela évite aussi bien des conflits.");
   Q('ped', 'e', "Un professionnel doit s'absenter un instant pour un soin. Que fait-il ?",
-    "Il prévient son collègue pour que celui-ci soutienne les enfants du regard et de la voix, et il s'absente le moins longtemps possible", "Il part sans rien dire pour ne pas perturber le jeu", "Il demande aux enfants de le suivre",
+    "Il prévient un collègue qui reste présent pour les enfants, et il s'absente le moins longtemps possible", "Il part sans rien dire, pour ne pas interrompre le jeu et ne pas inquiéter les enfants", "Il demande aux enfants de le suivre, pour qu'ils ne restent jamais sans lui",
     "Celui qui accompagne les bébés ne se déplace pas : c'est l'autre professionnel qui se mobilise, pour ne pas laisser les enfants sans regard d'adulte.");
   Q('ped', 'e', "Pour un jeu salissant (patouille, peinture, pâtisserie), il est préférable d'être…",
-    "Deux professionnels : l'un gère les entrées, les sorties et la maintenance, l'autre accompagne les enfants dans leur jeu", "Un seul, pour tout superviser", "Aucun : les enfants jouent seuls",
+    "Deux professionnels : l'un gère les entrées, les sorties et le matériel, l'autre accompagne le jeu", "Un seul professionnel, pour tout superviser et garder tous les enfants sous son regard", "Aucun : on laisse les enfants jouer seuls pour développer leur autonomie sans surveillance",
     "La manipulation salissante demande une organisation : un adulte disponible pour les enfants, un autre pour ce que cela suppose en nettoyage et en circulation.");
   Q('ped', 'e', "Combien de propositions de jeu sont ouvertes dès que possible le matin ?",
-    "Au moins deux, pour ne pas concentrer tous les enfants au même endroit", "Une seule, plus facile à surveiller", "Autant que d'enfants",
+    "Au moins deux, pour ne pas concentrer tous les enfants au même endroit", "Une seule, plus facile et plus sûre à surveiller quand l'équipe est peu nombreuse", "Autant que d'enfants, avec un jouet différent pour chacun",
     "Les enfants jouent là où se trouvent l'adulte et les objets. Deux propositions leur permettent de choisir et d'exercer leur autonomie.");
   Q('ped', 'e', "Pourquoi évite-t-on de regrouper tous les enfants pour le lavage des mains ou pour des « temps forts » ?",
-    "Parce que les jeunes enfants ne fonctionnent pas encore en groupe : ces regroupements sont frustrants et stressants", "Parce que cela prend trop de place", "Parce que les enfants n'aiment pas se laver les mains",
+    "Parce que les jeunes enfants ne fonctionnent pas encore en groupe : c'est frustrant et stressant", "Parce que cela prend trop de place et gêne la circulation des adultes dans la salle de jeu", "Parce que les enfants n'aiment pas se laver les mains et finissent toujours par pleurer",
     "Les soins, le repas et le sommeil se font individuellement, au rythme de chacun, avec une organisation « en orchestre » où chaque professionnel joue sa partition.");
   Q('ped', 'e', "Un enfant veut faire seul quelque chose qu'on pense trop difficile pour lui. Que propose-t-on ?",
-    "Trouver l'astuce qui lui laisse une participation dans l'action", "Faire à sa place pour aller plus vite", "Lui interdire d'essayer",
+    "Trouver l'astuce qui lui laisse une participation dans l'action", "Faire à sa place pour aller plus vite et éviter qu'il se mette en difficulté", "Lui interdire d'essayer tant qu'il n'est pas assez grand pour y arriver",
     "Chaque enfant est à son maximum de développement : pas de comparaison, pas de brusquerie pour aller plus vite, pas de refus pour le ralentir.");
   Q('ped', 'e', "Où range-t-on les vêtements de rechange des enfants ?",
-    "Dans leur casier, pour limiter les déplacements inutiles", "Dans le vestiaire d'entrée", "Au bureau de la direction",
+    "Dans leur casier, pour limiter les déplacements inutiles", "Dans le vestiaire d'entrée, avec les manteaux et les chaussures", "Au bureau de la direction",
     "Les parents sont invités à fournir des vêtements de rechange pour que l'enfant dispose chaque jour de vêtements propres et agréables à porter. Le réassort des produits d'hygiène se fait le soir ou tôt le matin.");
   Q('ped', 'e', "Un enfant refuse le change. Quels choix peut-on lui proposer ?",
-    "Finir son jeu avant, choisir la personne, être changé debout ou allongé", "Aucun : le change est obligatoire et immédiat", "Choisir s'il veut être changé ou non",
+    "Finir son jeu avant, choisir la personne, être changé debout ou allongé", "Aucun : le change est obligatoire et immédiat, quoi que dise l'enfant ou son humeur", "Choisir s'il veut être changé ou non, et attendre qu'il soit d'accord",
     "Les choix portent sur la façon dont se déroule le soin. Un enfant qui marche peut être changé debout : c'est plus rapide et il est plus acteur.");
   Q('ped', 'e', "Quelle formule respecte le mieux l'enfant pendant un change ?",
     "« Je vais changer ta couche »", "« Je vais changer tes fesses »", "« Tu es tout sale, je te change »",
     "Nos mots reflètent la façon dont l'enfant et le soin sont considérés : c'est la couche qui est changée, et le langage doit permettre d'envisager le soin, pas juger un état de non-propreté.");
   Q('ped', 'e', "Avant de commencer un soin, l'adulte…",
-    "Annonce à l'enfant ce qui va se passer et lui laisse la possibilité d'accepter", "Le prend et le change rapidement sans rien dire", "Le déshabille entièrement pour gagner du temps",
+    "Annonce à l'enfant ce qui va se passer et lui laisse la possibilité d'accepter", "Le prend et le change rapidement sans rien dire, pour ne pas l'inquiéter ni le retarder", "Le déshabille entièrement dès le début pour gagner du temps pendant le soin",
     "Pas de déshabillage inutile, une main toujours sur l'enfant, une température agréable, des gestes doux (le rouler sur le côté, sans le soulever par les pieds) : le soin est un moment de relation individuelle.");
   Q('ped', 'e', "Quels produits et quelles quantités sert-on aux enfants ?",
-    "Des produits et du matériel réglementaires (loi Egalim) et des quantités adaptées aux recommandations nationales", "Ce que les parents apportent chaque jour", "Les quantités maximales, pour que les enfants finissent leur assiette",
+    "Des produits et du matériel réglementaires (loi Egalim) et des quantités adaptées aux recommandations nationales", "Ce que les parents apportent chaque jour dans le sac de leur enfant, sans autre contrôle", "Les quantités maximales, pour que les enfants finissent toujours leur assiette",
     "On reste attentif à ce que l'enfant éprouve : faim, plaisir, dégoût, satiété. On n'exige pas qu'il finisse son assiette.");
   Q('ped', 'x', "Un enfant recrache un aliment qu'il n'aime pas. Que fait l'adulte ?",
-    "Il l'accepte, ne force pas à goûter et représente régulièrement l'aliment", "Il lui fait finir son assiette", "Il le garde à table jusqu'à ce qu'il avale",
+    "Il l'accepte, ne force pas à goûter et représente régulièrement l'aliment", "Il lui fait finir son assiette, en insistant doucement jusqu'à ce qu'il goûte", "Il le garde à table jusqu'à ce qu'il avale, pour qu'il apprenne à manger de tout",
     "On entend le « non » du premier coup, sans chantage. Les enfants se méfient parfois d'aliments inconnus : on les leur présente régulièrement pour les familiariser.");
   Q('ped', 'e', "Comment s'assure-t-on que les jeunes enfants boivent entre les repas ?",
-    "De l'eau est en libre accès (broc et verres, « bar à eau ») et on en propose à ceux qui ne demandent pas", "On ne donne de l'eau qu'au moment des repas", "On attend qu'ils réclament à boire",
+    "De l'eau est en libre accès (broc et verres, « bar à eau ») et on en propose à ceux qui ne demandent pas", "On ne donne de l'eau qu'au moment des repas, pour ne pas couper l'appétit avant le repas suivant", "On attend qu'ils réclament à boire, car un enfant sait demander quand il a soif",
     "Les jeunes enfants expriment peu leur soif : en dehors des repas, elle doit être prise en considération.");
   Q('pro', 'x', "Un bébé de 3 mois montre des signes de faim. Que fait-on ?",
     "On prépare son biberon tout de suite : avant 4 mois, pas de réserve, il ne peut pas attendre", "On attend l'heure prévue du biberon", "On lui donne un biberon préparé à l'avance",
     "On repère les signes de faim et on propose à manger avant qu'il ne réclame à cor et à cris. La préparation respecte les règles d'hygiène et de conservation.");
   Q('ped', 'e', "Pour donner la cuillère à un enfant, l'adulte…",
-    "Se place à sa hauteur, face à lui, suit son rythme et reste en relation du début à la fin du repas", "Reste debout et enchaîne les cuillères pour gagner du temps", "Se relève pour préparer la suite pendant le repas",
+    "Se place à sa hauteur, face à lui, suit son rythme et reste en relation du début à la fin du repas", "Reste debout et enchaîne les cuillères pour gagner du temps pendant le service", "Se relève pour préparer la suite pendant le repas, sans quitter l'enfant du regard",
     "Le nourrissage est une relation : l'enfant vit mal que l'adulte la rompe pour des raisons matérielles. On prévoit tout à portée de main et on propose dès que possible une double cuillère.");
   Q('pro', 'x', "Vers quel âge propose-t-on des aliments en texture granuleuse (écrasés) ?",
     "Vers 8 mois, après des purées lisses au début", "Dès le début de la diversification", "Seulement après 2 ans",
     "Diversification entre 4 et 6 mois, textures lisses puis granuleuses vers 8 mois, morceaux vers un an. L'enfant mange sans texture adaptée entre 2 et 3 ans.");
   Q('ped', 'e', "À table, on accepte que les enfants…",
-    "Se salissent, manipulent les aliments, bougent et mangent à leur rythme", "Ne touchent pas la nourriture avec leurs mains", "Restent assis jusqu'à avoir fini leur assiette",
+    "Se salissent, manipulent les aliments, bougent et mangent à leur rythme", "Ne touchent pas la nourriture avec leurs mains, pour apprendre les bonnes manières", "Restent assis jusqu'à avoir fini leur assiette, même si cela dure longtemps",
     "Il est normal que l'enfant se salisse : c'est à l'adulte de prévoir des facilités de nettoyage. Les enfants apprennent à manger en touchant et en imitant.");
   Q('pro', 'e', "Un enfant qui marche dort en lit bas. Porte-t-il une gigoteuse ?",
     "Non : il risquerait de tomber en voulant se lever ; on le couvre d'un drap ou d'une couverture selon la saison", "Oui, toujours, comme les bébés", "Oui, pour qu'il ne se lève pas",
     "Les bébés qui ne se déplacent pas dorment sur le dos, sans oreiller ni couette ni couverture. Les enfants qui marchent sortent seuls de leur lit bas : cela favorise leur autonomie.");
   Q('ped', 'e', "Quand couche-t-on un enfant ?",
-    "Dès qu'il montre des signes de fatigue, encore éveillé, pour qu'il fasse le lien entre fatigue et sommeil", "À heure fixe pour tous", "Quand il s'est endormi dans nos bras",
+    "Dès qu'il montre des signes de fatigue, encore éveillé, pour qu'il fasse le lien entre fatigue et sommeil", "À heure fixe pour tous, dès que l'horloge indique l'heure de la sieste", "Quand il s'est endormi dans nos bras, pour qu'on le dépose sans qu'il se réveille",
     "Bâillements, yeux frottés, doudou réclamé, excitation, pâleur : chaque enfant a ses signes. L'enfant apprend à dormir par la répétition et les rituels de coucher et de lever.");
   Q('ped', 'e', "Si possible, comment place-t-on le lit d'un jeune enfant ?",
-    "De façon qu'il voie entrer les personnes, pour que les visages n'apparaissent pas d'un coup au-dessus de sa tête", "Face au mur pour qu'il ne soit pas distrait", "Au centre de la pièce",
+    "De façon qu'il voie entrer les personnes, pour que les visages n'apparaissent pas d'un coup au-dessus de sa tête", "Face au mur, pour qu'il ne soit pas distrait par les allées et venues et s'endorme plus vite", "Au centre de la pièce, pour que les adultes puissent le surveiller depuis tous les côtés",
     "Son lit lui est propre : s'il est partagé avec un autre enfant, ses draps sont conservés pour son retour afin qu'il retrouve son odeur. L'enfant a besoin d'un nid sensoriel qui le sécurise.");
   Q('par', 'e', "La communication « collective » avec les parents, c'est…",
     "Les informations destinées à tous en même temps : mails collectifs, planning des propositions ludiques affiché, expositions de photos, newsletter", "Le cahier d'échange propre à chaque enfant", "Les entretiens individuels sur rendez-vous",
