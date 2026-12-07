@@ -71,16 +71,16 @@
     "Mobilier et matériel à sa hauteur, accessibles, sans danger", "Tout ranger en hauteur pour éviter les dégâts et les accidents", "Servir l'enfant à chaque fois pour gagner du temps et éviter les erreurs",
     "Un environnement adapté lui permet de faire par lui-même. Les enfants ne sont pas des marionnettes que l'on manipule : on tient compte de leur envie de faire seul.");
   Q('par', 'e', "Pourquoi installe-t-on des porte-manteaux et des sièges pour les parents dans la crèche ?",
-    "Pour qu'ils se sentent chez eux et puissent s'attarder, s'asseoir près de leur enfant et se mettre à l'aise", "Pour qu'ils déposent leurs affaires et repartent plus vite", "Pour limiter les allées et venues dans les espaces de jeu",
+    "Pour qu'ils se sentent chez eux et puissent s'attarder, s'asseoir près de leur enfant et se mettre à l'aise", "Pour qu'ils déposent leurs affaires et repartent plus vite, sans s'installer dans les espaces de jeu des enfants", "Pour limiter les allées et venues dans les espaces de jeu et garder les enfants au calme pendant la journée",
     "L'ouverture de la crèche aux parents se pense aussi concrètement : confort, espace convivial, possibilité d'allaiter sur place et de participer à un temps de jeu ou à une sortie.");
   Q('par', 'x', "Que remet-on aux parents pour qu'ils emportent chez eux les grandes lignes du projet éducatif ?",
-    "Un flyer qui le résume, en précisant qu'ils peuvent recevoir le projet complet par mail", "Le règlement de fonctionnement", "Rien : tout est à l'affichage",
+    "Un flyer qui le résume, en précisant qu'ils peuvent recevoir le projet complet par mail", "Le règlement de fonctionnement, que chaque parent signe et garde chez lui pendant tout l'accueil", "Rien : tout est à l'affichage dans l'entrée, et les parents le lisent sur place à leur arrivée",
     "On leur indique aussi où le consulter à la crèche, et l'équipe se tient à leur disposition à tout moment pour en échanger.");
   Q('par', 'e', "Pendant les premières venues, comment donne-t-on les informations pratiques à la famille ?",
-    "Peu à peu, au fil des venues et de leurs questions, plutôt que tout d'un coup", "Tout est expliqué dès le premier jour", "On remet un dossier complet à lire à la maison",
+    "Peu à peu, au fil des venues et de leurs questions, plutôt que tout d'un coup", "Tout est expliqué dès le premier jour, pour que la famille sache déjà tout et se sente à l'aise", "On remet un dossier complet à lire à la maison avant le premier jour, avec toutes les consignes de la crèche",
     "Pointage, affaires à prévoir, repas, sommeil, outils de communication : laisser les parents découvrir la crèche à leur rythme favorise la confiance et le partenariat.");
   Q('par', 'e', "Pourquoi les enfants arrivent-ils de préférence à la crèche en ayant déjà pris leur premier repas ?",
-    "Pour que les professionnels soient pleinement disponibles à l'accueil des familles", "Parce que la crèche ne propose jamais de petit déjeuner", "Pour gagner du temps sur le planning",
+    "Pour que les professionnels soient pleinement disponibles à l'accueil des familles", "Parce que la crèche ne propose jamais de petit déjeuner, faute de personnel disponible dès l'ouverture", "Pour gagner du temps sur le planning et pouvoir commencer plus tôt les propositions de jeu",
     "Si ce n'est pas possible, l'enfant peut le prendre à la crèche, selon la disponibilité des professionnels. L'accueil se fait à toute heure, sans guichet, selon le rythme de vie des parents.");
   Q('dev', 'x', "Pourquoi un jeune enfant fait-il des « erreurs » en apprenant ?",
     "Son cerveau apprend encore à inhiber ses gestes automatiques : cela viendra avec la maturation", "Il n'écoute pas les consignes et il faut les répéter plus fermement jusqu'à ce qu'il obéisse", "Il n'est pas assez surveillé et il manque de cadre à la maison ou à la crèche",
@@ -98,7 +98,7 @@
     "Une richesse : l'enfant entend un langage riche et apprendra plus facilement d'autres langues", "À éviter : parler deux langues à la maison risque de retarder l'apprentissage du français", "Réservé aux vacances et aux fêtes de famille, pour ne pas perturber l'école",
     "On parle à l'enfant dans la langue où l'on est le plus à l'aise. Le français s'apprend aussi à la crèche et à l'école.");
   Q('par', 'e', "À quoi servent les tableaux d'informations journalières (repas, sommeil, soins) placés près des lieux de soin ?",
-    "À permettre aux parents qui le souhaitent de trouver l'information sans attendre un professionnel, sans remplacer les échanges", "À remplacer les échanges avec les parents", "À contrôler le travail des professionnels",
+    "À permettre aux parents qui le souhaitent de trouver l'information sans attendre, sans remplacer les échanges", "À remplacer les échanges oraux avec les parents, pour libérer du temps aux professionnels au moment des départs", "À contrôler le travail des professionnels et à vérifier que chaque soin a bien été fait par l'équipe, comme un registre",
     "Tous les parents n'ont pas besoin d'informations systématiques. Les tableaux servent aussi de repère aux professionnels, et les parents peuvent y inscrire eux-mêmes des informations (heure du biberon, du réveil).");
   Q('ped', 'e', "Pourquoi privilégie-t-on les enfants pieds nus (sans chaussettes ni collants) dans la crèche ?",
     "Pour limiter les glissades, favoriser de bons appuis et stimuler les capteurs des pieds", "Pour qu'ils aient moins chaud en hiver dans des locaux souvent très chauffés", "Pour faciliter le ménage et éviter de ramasser des chaussettes sales partout",
@@ -118,19 +118,19 @@
     "20 °C au maximum (environ 18-20 °C)", "24-26 °C, bien chauffée", "15 °C pour l'endurcir",
     "Notre projet demande de vérifier que la chambre n'excède pas 20 °C. Un bébé trop couvert ou dans une pièce trop chaude est exposé aux risques : on l'habille légèrement et on aère.");
   Q('pro', 'x', "Pendant une convulsion, que fait-on ?",
-    "On protège l'enfant, on note l'heure et la durée, on appelle le 15 et on le met en position latérale de sécurité quand les secousses s'arrêtent", "On met un objet entre ses dents", "On le maintient fermement pour arrêter les secousses",
+    "On protège l'enfant, on note l'heure, on appelle le 15 et on le met en position latérale de sécurité à la fin des secousses", "On met un objet souple entre ses dents pour qu'il ne se morde pas la langue, puis on l'allonge sur le dos pendant la crise", "On le maintient fermement pour arrêter les secousses et on lui donne un peu d'eau pour le calmer dès qu'elles ralentissent",
     "On ne déplace pas l'enfant sauf risque de chute, on dégage l'espace, on ne met rien dans sa bouche. On demande de l'aide pour isoler le groupe et appeler le 15, puis on prévient les parents et la responsable. Si la température dépasse 38,5 °C, on découvre l'enfant.");
   Q('pro', 'e', "Comment prend-on la température d'un enfant à la crèche ?",
-    "Par voie axillaire (sous le bras), en ajoutant 0,5 °C ; on parle de fièvre au-dessus de 38 °C", "Par voie rectale, sans rien ajouter", "Avec un thermomètre dans l'oreille, sans rien ajouter",
+    "Par voie axillaire (sous le bras), en ajoutant 0,5 °C ; on parle de fièvre au-dessus de 38 °C", "Par voie rectale, sans rien ajouter : c'est la méthode la plus fiable pour tous les enfants", "Avec un thermomètre dans l'oreille, sans rien ajouter, ce qui donne la température exacte",
     "La pharmacie contient un thermomètre axillaire et un thermomètre frontal. On dévêtit et on hydrate l'enfant dès 38 °C. Avant 3 mois, la fièvre est une urgence diagnostique : on appelle les parents pour qu'ils l'accompagnent aux urgences.");
   Q('pro', 'x', "Un bébé de moins d'un an s'étouffe et ne peut plus tousser ni respirer. Quel geste ?",
-    "5 claques dans le dos puis 5 compressions du thorax, en alternance, et appeler le 15", "Lui mettre les doigts dans la bouche", "Lui donner de l'eau pour faire passer",
+    "5 claques dans le dos puis 5 compressions du thorax, en alternance, et appeler le 15", "Lui mettre les doigts au fond de la bouche pour sortir ce qui bouche sa gorge, au plus vite", "Lui donner de l'eau pour faire passer, par petites gorgées, en le gardant bien assis et calme",
     "Bébé à plat ventre sur l'avant-bras, tête plus basse que le thorax : 5 claques entre les omoplates. Si ça ne passe pas, retourner et faire 5 compressions du milieu du thorax. Appeler ou faire appeler le 15.");
   Q('pro', 'x', "Quel numéro d'urgence européen est gratuit pour toute détresse ?",
     "Le 112", "Le 17", "Le 119",
     "Le 112 fonctionne partout en Europe. Le 15 (SAMU) pour une urgence médicale, le 18 pour les pompiers, le 119 pour un enfant en danger.");
   Q('pro', 'e', "Un enfant se brûle la peau. Quel est le premier geste ?",
-    "Passer la zone brûlée sous l'eau tiède au moins 10 minutes, sans faire couler l'eau directement dessus", "Appliquer du beurre ou du dentifrice", "Mettre de la glace directement sur la peau",
+    "Passer la zone brûlée sous l'eau tiède au moins 10 minutes, sans jet direct sur la peau", "Appliquer du beurre ou du dentifrice", "Mettre de la glace directement sur la peau tout de suite pour soulager la douleur et limiter la brûlure",
     "On retire doucement les vêtements de la zone brûlée si possible ; s'ils résistent, on les laisse. On prévient la direction et les parents. Si la peau est à vif ou en cas de signe de gravité (3e degré, brûlure étendue, localisation sensible), on appelle les parents ou le 15.");
   Q('pro', 'x', "Dans quel cas met-on un enfant en position latérale de sécurité (PLS) ?",
     "Quand il est inconscient mais qu'il respire", "Quand il vomit mais qu'il parle", "Quand il pleure beaucoup",
@@ -139,10 +139,10 @@
     "Avant et après chaque change", "Seulement après", "Seulement si la couche est très souillée",
     "Avant pour ne pas apporter de microbes à l'enfant, après pour ne pas en emporter ailleurs.");
   Q('pro', 'e', "Qu'est-ce qu'un PAI ?",
-    "Un projet d'accueil individualisé, écrit avec le médecin et la famille pour un enfant qui a une maladie chronique ou une allergie", "Un plan d'alerte en cas d'incendie", "Un protocole de lavage des mains",
+    "Un projet d'accueil individualisé, écrit avec le médecin et la famille pour un enfant malade chronique ou allergique", "Un plan d'alerte et d'évacuation en cas d'incendie, affiché dans chaque pièce avec les consignes à suivre par toute l'équipe", "Un protocole de lavage des mains, affiché près de chaque lavabo pour les professionnels comme pour les enfants accueillis",
     "Le PAI précise comment accueillir l'enfant au quotidien et que faire en cas de crise. Toute l'équipe le connaît et sait où se trouve la trousse d'urgence.");
   Q('pro', 'e', "Un enfant a un PAI pour une allergie alimentaire. Au goûter…",
-    "On applique strictement le PAI : aliments autorisés et trousse d'urgence accessible", "On adapte selon notre appréciation du risque", "On lui laisse goûter un tout petit morceau",
+    "On applique strictement le PAI : aliments autorisés et trousse d'urgence accessible", "On adapte selon notre appréciation du risque, en fonction de ce que l'enfant semble tolérer", "On lui laisse goûter un tout petit morceau, sous surveillance, pour qu'il ne se sente pas exclu",
     "Le Projet d'accueil individualisé est écrit avec le médecin et la famille. Il s'applique à la lettre, et toute l'équipe sait où est la trousse.");
   Q('dev', 'x', "Vers quel âge un bébé comprend-il qu'un objet caché continue d'exister ?",
     "Vers 4-5 mois", "Vers 3 ans", "Dès la naissance",
@@ -151,16 +151,16 @@
     "Ne jamais lâcher l'enfant : une main toujours sur lui", "Le laisser quelques secondes pour attraper un body", "Compter sur la ceinture de sécurité",
     "Les chutes se produisent en un instant. On prépare tout ce qu'il faut avant de poser l'enfant.");
   Q('par', 'e', "Comment le projet définit-il la famille ?",
-    "Un groupe de personnes reliées par filiation, adoption ou alliance, qui englobe toujours l'enfant et ses parents", "Deux parents mariés et leurs enfants", "Les personnes qui vivent sous le même toit",
+    "Un groupe de personnes reliées par filiation, adoption ou alliance, qui englobe toujours l'enfant et ses parents", "Deux parents mariés qui vivent ensemble avec leurs enfants, la seule famille que la crèche reconnaisse dans son projet", "Les personnes qui vivent sous le même toit que l'enfant, qu'elles soient de sa parenté ou non, à la date de l'inscription",
     "Les familles sont très variées : nucléaires, monoparentales, recomposées, homoparentales, adoptives… La crèche les accueille toutes avec le même respect.");
   Q('pro', 'x', "Quel numéro gratuit permet de signaler ou de demander conseil pour un enfant en danger ?",
     "Le 119 (Allô enfance en danger)", "Le 114", "Le 3919",
     "Le 119 est joignable à toute heure. En cas de doute ou d'inquiétude pour un enfant, on peut appeler pour être conseillé, en plus d'alerter la direction.");
   Q('pro', 'x', "Un enfant a des poux. Faut-il l'écarter de la crèche ?",
-    "Pas d'éviction obligatoire, mais un traitement dès que possible", "Oui, 15 jours", "Oui, il faut lui raser la tête",
+    "Pas d'éviction obligatoire, mais un traitement dès que possible", "Oui, 15 jours, avec un certificat médical de guérison avant son retour dans la structure", "Oui, il faut lui raser la tête pour éviter que les poux ne passent aux autres enfants",
     "On prévient l'équipe et on traite sans attendre : lotion adaptée, vérification des proches, lavage des bonnets et du linge.");
   Q('par', 'x', "Quelles familles la crèche accueille-t-elle ?",
-    "Toutes, quelles que soient leur composition, leur culture, leur situation sociale ou de santé", "Celles dont les deux parents travaillent", "Celles qui partagent les valeurs de l'équipe",
+    "Toutes, quelles que soient leur composition, leur culture, leur situation sociale ou de santé", "Celles dont les deux parents travaillent et qui ont besoin d'un mode de garde régulier à temps plein", "Celles qui partagent les valeurs de l'équipe et acceptent son projet pédagogique sans réserve ni conditions",
     "Le premier principe de la charte nationale d'accueil du jeune enfant pose l'acceptation inconditionnelle de l'enfant et de ses parents, sans aucune forme de discrimination.");
   Q('par', 'e', "Depuis 2021, que devient la crèche dans la réglementation ?",
     "Un service aux familles : au service de l'enfant et de ses parents", "Un simple mode de garde pendant le travail des parents", "Un service réservé aux familles en difficulté",
@@ -169,27 +169,27 @@
     "Interdit : risque de botulisme", "Autorisé après 6 mois", "Sans danger",
     "Il peut contenir des spores responsables du botulisme du nourrisson. À éviter aussi dans les gâteaux ou en tétine.");
   Q('par', 'e', "Quels sont les trois volets du projet d'établissement ?",
-    "Le projet d'accueil, le projet éducatif et le projet social et de développement durable", "Le projet pédagogique, le règlement et la charte", "Le projet de soins, d'hygiène et de sécurité",
+    "Le projet d'accueil, le projet éducatif et le projet social et de développement durable", "Le projet pédagogique, le règlement de fonctionnement et la charte nationale d'accueil du jeune enfant", "Le projet de soins, le projet d'hygiène et de sécurité et le projet de santé de la structure",
     "Pour ouvrir, une crèche doit fournir le règlement de fonctionnement et le projet d'établissement. Le projet éducatif en fait partie et s'appuie sur les 10 principes de la charte nationale d'accueil du jeune enfant.");
   Q('pro', 'x', "Soleil et bébé de moins d'un an…",
-    "Pas d'exposition directe : ombre, vêtements couvrants, chapeau", "Un peu de bronzage aide la vitamine D", "Une crème d'indice 5 suffit",
+    "Pas d'exposition directe : ombre, vêtements couvrants, chapeau", "Un peu de bronzage aide la vitamine D : quelques minutes de soleil direct sont conseillées", "Une crème d'indice 5 suffit, à renouveler toutes les deux heures, même à l'ombre",
     "La peau des bébés est fine et très sensible. On évite les heures les plus chaudes et on hydrate régulièrement.");
 
   /* ───────── 👨‍👩‍👧 Familles et partenariat ───────── */
   Q('par', 'p', "Dans la voiture, jusqu'à quel âge le siège bébé doit-il rester dos à la route ?",
-    "Au moins 15 mois, et idéalement le plus longtemps possible", "Dès 6 mois, face à la route", "Seulement jusqu'à 3 mois",
+    "Au moins 15 mois, et idéalement le plus longtemps possible", "Dès 6 mois, face à la route, quand il tient assis tout seul sans soutien", "Seulement jusqu'à 3 mois, puis il peut passer face à la route avec un cale-tête",
     "Dos à la route, la tête et la nuque de l'enfant sont mieux protégées en cas de choc. C'est la norme i-Size.");
   Q('par', 'p', "Au bain, un bébé peut rester seul quelques secondes si l'eau est basse ?",
-    "Jamais : quelques centimètres d'eau suffisent pour une noyade", "Oui, si l'eau est basse", "Oui, s'il tient assis",
+    "Jamais : quelques centimètres d'eau suffisent pour une noyade", "Oui, si l'eau est basse et qu'il est installé sur un siège de bain adapté et stable", "Oui, s'il tient assis tout seul sans aide, car alors il ne risque plus de glisser ni de tomber",
     "Un bébé qui glisse ne crie pas. On prépare tout avant le bain, et on le sort avec soi s'il faut répondre au téléphone ou à la porte.");
   Q('par', 'p', "Mon enfant de 2 ans refuse un légume. Que faire ?",
-    "Le proposer à nouveau, sans forcer ni punir (jusqu'à 8-10 fois)", "Le forcer à finir son assiette", "Arrêter définitivement après un refus",
+    "Le proposer à nouveau, sans forcer ni punir (jusqu'à 8-10 fois)", "Le forcer à finir son assiette, pour qu'il comprenne qu'il doit manger de tout", "Arrêter définitivement après un refus : il n'aimera jamais ce légume, il vaut mieux ne plus insister",
     "La peur des aliments nouveaux est normale à cet âge. Voir, sentir, toucher, goûter… le goût vient par la répétition et le plaisir de manger ensemble.");
   Q('par', 'p', "Le brossage des dents d'un tout-petit…",
-    "Dès la première dent, 2 fois par jour, avec une petite quantité de dentifrice fluoré (grain de riz avant 3 ans)", "Seulement à partir de 6 ans", "Sans dentifrice jusqu'à 10 ans",
+    "Dès la première dent, 2 fois par jour, avec peu de dentifrice fluoré (grain de riz avant 3 ans)", "Seulement à partir de 6 ans, quand les dents définitives commencent à pousser, car les dents de lait tombent", "Sans dentifrice jusqu'à 10 ans, pour éviter qu'il ne l'avale ; on le brosse seulement à l'eau claire, une fois par jour",
     "Les dents de lait comptent : elles guident les dents définitives. On brosse pour l'enfant avant de le laisser faire seul, et on crache sans rincer.");
   Q('par', 'p', "Comment savoir si un jouet est dangereux pour un enfant de moins de 3 ans ?",
-    "S'il passe dans un rouleau de papier toilette, il est trop petit : risque d'étouffement", "S'il fait plus de 10 cm", "On ne peut pas le savoir",
+    "S'il passe dans un rouleau de papier toilette, il est trop petit : risque d'étouffement", "S'il fait plus de 10 cm de long, il est trop gros pour un enfant de moins de 3 ans et risque de le blesser", "On ne peut pas le savoir : seul un médecin peut dire si un jouet est dangereux ou non pour un enfant de cet âge",
     "Les petites pièces, piles bouton et aimants sont particulièrement dangereux. On vérifie aussi l'âge indiqué sur l'emballage.");
   Q('par', 'p', "Que favorise l'endormissement le soir ?",
     "Un rituel calme et régulier (bain, histoire, câlin) sans écran", "Une série sur la tablette pour l'occuper", "Des jeux agités juste avant le lit",
@@ -198,25 +198,25 @@
     "Non : j'informe l'équipe, car la fièvre masquée peut cacher une maladie", "Oui, comme ça il tiendra la journée", "Oui, mais je ne dis rien pour ne pas être refusé",
     "Les professionnels doivent savoir ce que l'enfant a reçu et pourquoi. Un enfant malade se repose mieux à la maison.");
   Q('par', 'p', "Mon enfant revient grognon et fatigué à 17 h. C'est…",
-    "Normal : la collectivité est intense, il a besoin de retrouvailles calmes", "La preuve que la crèche est trop dure", "Un caprice à corriger",
+    "Normal : la collectivité est intense, il a besoin de retrouvailles calmes", "La preuve que la crèche est trop dure pour lui et qu'il faudrait raccourcir ses journées", "Un caprice à corriger : on lui explique qu'il doit se tenir correctement en fin de journée",
     "Il garde ses émotions toute la journée et les lâche quand il retrouve ses parents : un câlin, un goûter, un temps de calme suffisent souvent.");
   Q('par', 'p', "Cordon de tétine ou collier au cou d'un bébé…",
-    "À éviter pendant le sommeil et le jeu : risque de strangulation", "Sans danger si surveillé", "Obligatoire pour les poussées dentaires",
+    "À éviter pendant le sommeil et le jeu : risque de strangulation", "Sans danger si surveillé : il suffit que l'adulte reste dans la pièce pendant ce temps", "Obligatoire pour les poussées dentaires : le cordon soulage les gencives du bébé",
     "Le cordon d'une tétine ne doit pas dépasser 22 cm, et rien autour du cou au lit.");
   Q('par', 'p', "Quand parler d'une inquiétude avec l'équipe de la crèche ?",
-    "Dès qu'elle apparaît : le dialogue parents-professionnels est la clé", "À la fin de l'année", "Jamais, pour ne pas déranger",
+    "Dès qu'elle apparaît : le dialogue parents-professionnels est la clé", "À la fin de l'année, lors du bilan, pour que l'équipe puisse y répondre calmement", "Jamais, pour ne pas déranger l'équipe, qui est déjà très occupée toute la journée",
     "Les professionnels connaissent bien votre enfant. Un rendez-vous peut être demandé à tout moment.");
   Q('par', 'e', "Une maman vous demande comment va un autre enfant de la section. Que répondez-vous ?",
-    "Que vous ne donnez pas d'information sur les autres familles, et qu'elle peut en parler avec la direction ou l'autre parent", "Que tout va bien pour lui, vous le connaissez", "Que vous allez lui raconter ce qui s'est passé",
+    "Que vous ne donnez pas d'information sur les autres familles, mais qu'elle peut en parler avec l'autre parent", "Que tout va bien pour lui : vous le connaissez bien, et sa maman aimera savoir qu'il joue avec son enfant", "Que vous allez lui raconter ce qui s'est passé ce matin, puisque les enfants étaient ensemble à ce moment-là",
     "La discrétion professionnelle protège toutes les familles, même quand l'information semble banale.");
   Q('par', 'e', "Un parent vous confie une situation personnelle difficile. Votre posture ?",
-    "Écouter avec bienveillance, rester dans votre rôle et orienter vers la direction ou les services adaptés", "Donner des conseils personnels", "En parler en salle de pause pour avoir l'avis de l'équipe",
+    "Écouter avec bienveillance, rester dans votre rôle et orienter vers la direction ou les services adaptés", "Donner des conseils personnels et proposer de l'aider soi-même, y compris en dehors du temps de travail", "En parler rapidement en salle de pause pour avoir l'avis de l'équipe et trouver des solutions ensemble",
     "Écouter ne veut pas dire résoudre. On redit ce qui est confidentiel et on relaie à la direction ce qui concerne l'enfant.");
   Q('par', 'e', "Un parent refuse que son enfant soit pris en photo. Vous…",
     "Respectez le choix indiqué dans l'autorisation de droit à l'image", "Prenez la photo en cachant le visage plus tard", "La prenez quand même pour le projet de la crèche",
     "Sans autorisation, pas de photo ni de publication. Les images d'enfants relèvent de la protection des données.");
   Q('par', 'e', "Un parent est régulièrement en retard le soir. Que faire ?",
-    "En parler sans jugement, comprendre ses contraintes et chercher ensemble les ajustements nécessaires", "Attendre qu'il s'excuse", "Le critiquer devant les autres parents",
+    "En parler sans jugement, comprendre ses contraintes et chercher ensemble les ajustements nécessaires", "Attendre qu'il s'excuse et lui rappeler fermement l'horaire de fermeture de la crèche pour qu'il comprenne", "Le critiquer devant les autres parents pour qu'il comprenne que ce n'est pas acceptable et que tous doivent respecter l'horaire",
     "Dans un partenariat éducatif, on cherche à comprendre ce que vit le parent et à trouver ensemble des ajustements, sans le juger.");
   Q('par', 'x', "Un parent a une question administrative (contrat, facture). À qui s'adresse-t-il ?",
     "À l'interlocuteur dédié du siège, plutôt qu'à l'équipe qui accompagne les enfants", "À n'importe quel professionnel de la section, en pleine journée", "À l'enfant lui-même",
@@ -265,19 +265,19 @@
     "Bâillements, yeux frottés, agitation ou irritabilité, regard dans le vide", "Il demande toujours lui-même à aller se coucher et s'endort en quelques secondes", "Il rit beaucoup et court partout : il est en pleine forme et n'a pas besoin de repos",
     "Un enfant trop fatigué peut devenir très excité. On le couche dès les premiers signes, sans attendre qu'il craque.");
   Q('par', 'p', "Pour endormir son enfant, quelle est la bonne méthode ?",
-    "Il n'y en a pas une seule : un rituel rassurant et des repères réguliers comptent plus que la technique", "Le laisser pleurer des heures pour qu'il apprenne", "L'endormir toujours dans les bras, sans exception",
+    "Il n'y en a pas une seule : un rituel rassurant et des repères réguliers comptent plus que la technique", "Le laisser pleurer des heures pour qu'il apprenne à s'endormir seul, quoi qu'il arrive et sans jamais intervenir", "L'endormir toujours dans les bras, sans exception, puis le poser dans son lit sans qu'il s'en aperçoive",
     "Chaque famille et chaque enfant sont différents. L'essentiel : un cadre prévisible, une présence rassurante et la possibilité, peu à peu, de s'endormir sans dépendre d'un seul geste.");
   Q('par', 'p', "Faire dormir un nourrisson dans le lit des parents, c'est…",
-    "Déconseillé : il dort plus sûrement dans son propre lit, près des parents", "Recommandé pour qu'il dorme mieux", "Sans risque si l'on fait attention",
+    "Déconseillé : il dort plus sûrement dans son propre lit, près des parents", "Recommandé pour qu'il dorme mieux, qu'il se sente rassuré et que les parents se reposent", "Sans risque si l'on fait attention à enlever les oreillers et les couettes, et si les deux parents sont bien reposés",
     "Le couchage partagé augmente le risque de mort inattendue du nourrisson (couette, oreillers, fatigue des parents). Un lit à côté du vôtre permet de rester proche.");
   Q('pro', 'e', "À quel rythme surveille-t-on la sieste dans notre projet pédagogique ?",
-    "Toutes les 15 minutes, avec un protocole de surveillance de sieste journalier", "Toutes les heures", "Seulement quand un enfant pleure",
+    "Toutes les 15 minutes, avec un protocole de surveillance de sieste journalier", "Toutes les heures, sauf pour les enfants qui dorment depuis longtemps et ne bougent plus", "Seulement quand un enfant pleure ou fait du bruit dans le dortoir pendant la sieste",
     "On vérifie aussi que la chambre ne dépasse pas 20 °C, que les lits sont éloignés des sources de chaleur et que l'enfant ne peut rien attraper de dangereux depuis son lit (fils de rideaux, objets sur les étagères).");
   Q('pro', 'x', "Des parents demandent de réveiller leur enfant plus tôt de sa sieste pour qu'il s'endorme mieux le soir. Que fait l'équipe ?",
-    "Elle accepte, observe le rythme de l'enfant, en parle avec les parents et réveille toujours en douceur, entre deux cycles de sommeil", "Elle refuse : le sommeil d'un enfant ne se touche jamais", "Elle réveille brusquement tous les enfants à heure fixe",
+    "Elle accepte, observe le rythme de l'enfant, en parle avec les parents et réveille toujours en douceur, entre deux cycles", "Elle refuse : le sommeil d'un enfant ne se touche jamais, quelles que soient les demandes de la famille", "Elle réveille brusquement tous les enfants à heure fixe, pour que la journée soit identique pour tous",
     "Le sommeil de nuit est privilégié : une sieste trop tardive peut rendre le coucher du soir difficile. Si l'enfant doit se lever tôt, il doit pouvoir se coucher tôt.");
   Q('pro', 'e', "Pour l'endormissement en collectivité, on propose…",
-    "Un accompagnement individuel dès les signes de fatigue, avec son lit, son doudou et un rituel identique", "Un coucher collectif à heure fixe pour que tout le monde dorme en même temps", "Une salle très lumineuse avec de la musique forte pour les endormir ensemble",
+    "Un accompagnement individuel dès les signes de fatigue, avec son lit, son doudou et un rituel identique", "Un coucher collectif à heure fixe pour que tout le monde dorme en même temps, dans le calme, sans doudou", "Une salle très lumineuse avec de la musique forte pour les endormir tous ensemble plus vite, sans rituel",
     "Chaque enfant a ses propres signes de fatigue. Dès qu'ils se déplacent, les enfants dorment en lits bas et peuvent se coucher et se lever seuls. On respecte leurs positions et leurs rituels d'endormissement.");
   Q('pro', 'x', "À quel âge peut-on commencer la diversification alimentaire ?",
     "Entre 4 et 6 mois (pas avant 4 mois révolus)", "Dès 2 mois", "Après 1 an",
@@ -286,19 +286,19 @@
     "Non : on n'ajoute ni sel ni sucre", "Un peu de sel pour le goût", "Du sucre pour qu'il aime les légumes",
     "Les reins d'un bébé sont immatures et les goûts se forment tôt. On valorise les saveurs naturelles et les herbes.");
   Q('pro', 'x', "Quels aliments doivent être évités entiers avant 4-5 ans (risque d'étouffement) ?",
-    "Les fruits à coque (cacahuètes, noisettes) et le raisin entier", "La compote", "Le yaourt nature",
+    "Les fruits à coque (cacahuètes, noisettes) et le raisin entier", "La compote et les purées épaisses, car leur texture peut boucher les voies respiratoires", "Le yaourt nature et les produits laitiers, car ils fragilisent la gorge avant cet âge",
     "On coupe les raisins, tomates cerises et saucisses dans la longueur, et on reste auprès de l'enfant qui mange.");
   Q('par', 'x', "Quelle boisson proposer à un enfant pour étancher sa soif ?",
     "L'eau", "Un jus de fruits à volonté", "Un soda léger",
     "L'eau suffit. Les jus et sodas habituent au goût sucré et favorisent les caries.");
   Q('pro', 'e', "Une maman apporte du lait maternel pour son bébé. À la réception, que faites-vous ?",
-    "Vérifier l'étiquette (nom, date, heure) et le mettre tout de suite au réfrigérateur", "Le laisser sur le plan de travail jusqu'au repas", "Le mélanger à du lait infantile pour gagner de la place",
+    "Vérifier l'étiquette (nom, date, heure) et le mettre tout de suite au réfrigérateur", "Le laisser sur le plan de travail jusqu'au repas, pour qu'il soit déjà à bonne température", "Le mélanger à du lait infantile pour gagner de la place dans le réfrigérateur et dans le biberon",
     "On respecte la chaîne du froid et le protocole de l'établissement sur la conservation et la réchauffe du lait maternel.");
   Q('pro', 'e', "Un enfant allergique à l'œuf (PAI) : le plat du jour contient de la mayonnaise. Que faire ?",
     "Ne pas lui en donner et lui servir un repas conforme à son PAI", "Retirer la mayonnaise et lui donner le reste", "Lui en donner un tout petit peu",
     "Même une trace peut déclencher une réaction. On évite aussi les contacts entre ustensiles et on garde la trousse d'urgence accessible.");
   Q('par', 'p', "Mon enfant refuse de manger. Que faire ?",
-    "Éviter de forcer, de punir ou de promettre un dessert ; proposer, accompagner et manger ensemble", "Promettre un dessert s'il finit son assiette", "Le laisser grignoter toute la journée",
+    "Éviter de forcer, de punir ou de promettre un dessert ; proposer, accompagner et manger ensemble", "Promettre un dessert ou un jeu s'il finit son assiette, pour l'encourager à manger de tout sans discuter", "Le laisser grignoter toute la journée, devant un écran, pour qu'il ait toujours un peu mangé avant le repas",
     "L'appétit varie d'un jour à l'autre. À table, un cadre calme, sans écran, avec des horaires réguliers aide à retrouver le plaisir de manger.");
   Q('ped', 'x', "Un bébé veut manger seul et met de la nourriture partout. L'adulte…",
     "Le laisse explorer avec les mains puis la cuillère : c'est un apprentissage", "Le nourrit lui-même à la cuillère, pour que le repas soit plus propre et plus rapide", "Lui interdit de toucher la nourriture avec ses mains, pour lui apprendre les bonnes manières",
@@ -319,13 +319,13 @@
 
   /* ───────── 🧴 Hygiène et 🛡️ sécurité ───────── */
   Q('par', 'e', "Que contient le mail envoyé à une famille après la première rencontre ?",
-    "Un remerciement chaleureux, les dates des prochaines venues et le code de la porte d'entrée", "Le règlement de fonctionnement complet à signer", "Le questionnaire de santé à renvoyer",
+    "Un remerciement chaleureux, les dates des prochaines venues et le code de la porte d'entrée", "Le règlement de fonctionnement complet à signer et à renvoyer avant la prochaine venue de l'enfant", "Le questionnaire de santé à renvoyer, avec le carnet de vaccination et une photocopie d'un justificatif de domicile",
     "La famille a ainsi une trace écrite, facile à retrouver. L'équipe complète aussi l'album de l'enfant et note les informations utiles dans le cahier d'équipe.");
   Q('pro', 'x', "Peut-on mélanger de l'eau de Javel avec un détartrant ou un autre produit ménager ?",
     "Jamais : le mélange peut dégager un gaz toxique", "Oui, ça nettoie mieux", "Oui, dans une pièce fermée",
     "On n'associe pas les produits, on suit le mode d'emploi et on aère. Les produits restent dans leur emballage d'origine.");
   Q('pro', 'x', "Où range-t-on les produits d'entretien ?",
-    "Hors de portée des enfants, dans leur emballage d'origine, dans un placard fermé ou en hauteur", "Dans une bouteille d'eau vide pour gagner de la place", "Sous l'évier, la porte entrouverte",
+    "Hors de portée des enfants, dans leur emballage d'origine, dans un placard fermé ou en hauteur", "Dans une bouteille d'eau vide pour gagner de la place et les ranger plus facilement dans le placard", "Sous l'évier, la porte entrouverte pour pouvoir les attraper facilement pendant le nettoyage de la journée",
     "Une bouteille d'eau ou de jus attire l'enfant : un produit ménager avalé est une urgence (15 ou centre antipoison).");
   Q('pro', 'x', "Après avoir mouché un enfant, l'adulte…",
     "Jette le mouchoir à usage unique et se lave les mains", "Garde le mouchoir dans sa poche pour le réutiliser", "Essuie simplement ses doigts sur son vêtement",
@@ -337,10 +337,10 @@
     "Vers 3 ans", "Dès la naissance", "Vers 8 ans",
     "De 0 à 3 ans, l'organisation du sommeil se met en place : cycles courts au début, puis de plus en plus longs, avec de nouvelles phases.");
   Q('pro', 'e', "Le matelas à langer est nettoyé…",
-    "Après chaque change, ou protégé par un papier à usage unique changé à chaque enfant", "Une fois par jour", "Une fois par semaine",
+    "Après chaque change, ou protégé par un papier à usage unique changé à chaque enfant", "Une fois par jour, en fin de journée, avec un produit désinfectant adapté à la peau des enfants de la section", "Une fois par semaine, le vendredi soir, avec un détergent désinfectant et un temps de contact assez long",
     "Le plan à langer touche les fesses de chaque enfant : le nettoyage après chaque change est la règle.");
   Q('pro', 'e', "Pour la literie et le linge, la règle est…",
-    "Une literie personnelle pour chaque enfant, changée dès qu'elle est souillée et régulièrement", "Un drap commun pour tous", "Un lavage uniquement en fin d'année",
+    "Une literie personnelle pour chaque enfant, changée dès qu'elle est souillée et régulièrement", "Un drap commun à tous les enfants de la section, changé une fois par semaine seulement", "Un lavage uniquement en fin d'année, lors du grand nettoyage de la crèche, pour user moins le linge",
     "Un enfant malade peut contaminer les autres par la literie. Les doudous sont aussi personnels, et lavés selon le protocole.");
   Q('par', 'p', "Où ranger les médicaments à la maison ?",
     "En hauteur, dans un placard fermé, hors de portée des enfants", "Dans le sac à main posé par terre", "Dans la salle de bain, à portée de main",
@@ -356,25 +356,25 @@
     "Fixée en haut et en bas, et vérifiée régulièrement", "Posée de temps en temps quand on y pense", "Inutile dès que l'enfant sait marcher",
     "Les chutes dans les escaliers sont fréquentes entre 1 et 3 ans. On vérifie aussi que l'enfant ne peut pas l'escalader.");
   Q('par', 'p', "Fenêtres et balcons : que faire avec un jeune enfant ?",
-    "Ne laisser aucun meuble sous la fenêtre et sécuriser l'ouverture (entrebâilleur, verrou)", "Compter sur le fait qu'il a peur du vide", "L'envoyer jouer sur le balcon seul",
+    "Ne laisser aucun meuble sous la fenêtre et sécuriser l'ouverture (entrebâilleur, verrou)", "Compter sur le fait qu'il a peur du vide : un jeune enfant n'ira jamais près d'une fenêtre ouverte", "L'envoyer jouer sur le balcon seul, pour qu'il prenne l'air pendant qu'on prépare le repas à côté",
     "Un enfant peut grimper en quelques secondes. Un meuble ou une chaise sous une fenêtre devient un escabeau.");
   Q('par', 'p', "Les cordons de rideaux ou de stores sont…",
     "Un risque de strangulation : ils doivent être hors de portée", "Sans danger s'ils sont courts", "Un jeu intéressant pour éveiller l'enfant",
     "On attache ou on enlève les cordons, et on éloigne le lit des rideaux.");
   Q('par', 'x', "Piscine gonflable, seau, baignoire : que faut-il retenir ?",
-    "Un enfant peut se noyer en quelques centimètres d'eau et en silence : surveillance constante à portée de bras", "Dès qu'il est en brassards, il ne risque rien", "On peut s'éloigner brièvement si l'eau est basse",
+    "Un enfant peut se noyer en quelques centimètres d'eau et en silence : surveillance constante à portée de bras", "Dès qu'il porte des brassards, il ne risque plus rien : on peut le laisser jouer seul un moment dans l'eau", "On peut s'éloigner brièvement si l'eau est basse, puisqu'on reste dans le même jardin et qu'on entend les enfants",
     "La noyade est silencieuse. On vide les récipients après usage et on garde le regard sur l'enfant, sans téléphone.");
   Q('pro', 'x', "Dans une chaise haute, l'enfant doit être…",
     "Attaché avec le harnais complet et jamais laissé seul", "Assis sans harnais s'il se tient droit", "Laissé seul quelques minutes pour manger",
     "Le harnais empêche les glissades sous le plateau et les chutes. L'adulte reste à proximité.");
   Q('pro', 'e', "Une alarme incendie sonne dans la crèche. Quel est le bon réflexe ?",
-    "Évacuer les enfants selon le plan d'évacuation et faire l'appel avec la liste des présents", "Éteindre soi-même le feu avant de faire sortir les enfants", "Rassembler les enfants à l'intérieur, loin des fenêtres",
+    "Évacuer les enfants selon le plan d'évacuation et faire l'appel avec la liste des présents", "Éteindre soi-même le feu avant de faire sortir les enfants, si la flamme est encore petite, puis évacuer", "Rassembler les enfants à l'intérieur, loin des fenêtres, en attendant l'arrivée des pompiers sur place",
     "On appelle le 18 et on attend l'accord des pompiers pour raccrocher, on ouvre les portes de secours, on sort les lits d'évacuation, on prend la feuille de présence, le téléphone et le sac d'évacuation, on désigne une personne pour vérifier les locaux et les lits, et on ne réintègre la crèche que sur consigne.");
   Q('pro', 'x', "Un enfant avale une pile bouton. Que faire ?",
     "Appeler le 15 tout de suite, sans le faire vomir ni manger", "Attendre qu'elle sorte naturellement", "Lui faire boire beaucoup d'eau",
     "Une pile bouton peut brûler l'œsophage en quelques heures. Les aimants avalés sont aussi une urgence. On garde l'emballage ou la référence.");
   Q('pro', 'e', "Un parent inconnu vient chercher un enfant. Vous…",
-    "Ne le lui remettez que s'il est autorisé par les parents et que son identité est vérifiée", "Le lui remettez s'il connaît le prénom de l'enfant", "Le lui remettez s'il apporte le doudou",
+    "Ne le lui remettez que s'il est autorisé par les parents et que son identité est vérifiée", "Le lui remettez s'il connaît le prénom de l'enfant, celui de ses parents et l'adresse de la famille", "Le lui remettez s'il apporte le doudou ou un objet que l'enfant reconnaît tout de suite, car l'enfant lui fait confiance",
     "On suit la liste des personnes autorisées. En cas de doute, on contacte les parents ou la direction avant toute remise.");
   Q('pro', 'e', "Comment reconnaît-on une couche bien ajustée ?",
     "On passe deux doigts au niveau de l'abdomen, elle ne serre pas les cuisses et ses élastiques sont sortis", "Elle est bien serrée à la taille et aux cuisses, sans aucun espace, pour éviter toute fuite", "Elle est d'une taille au-dessus, pour qu'elle dure plus longtemps et coûte moins cher",
@@ -386,10 +386,10 @@
     "L'air frais limite les infections respiratoires ; on sort avec une tenue adaptée", "Pour fatiguer les enfants avant la sieste, car le froid et la pluie les épuisent vite", "Pour que les enfants s'habituent au froid et ne tombent plus jamais malades ensuite",
     "Recevoir les sensations liées au climat permet aux enfants d'apprendre leur environnement. Surpantalon imperméable, vêtement chaud et bottes sont prévus pour cela.");
   Q('pro', 'e', "Après un accident ou un incident, que consigne-t-on ?",
-    "Les faits, l'heure, les gestes réalisés, et on prévient les parents et la direction", "Rien si l'enfant va bien", "Uniquement le nom de l'enfant",
+    "Les faits, l'heure, les gestes réalisés, et on prévient les parents et la direction", "Rien si l'enfant va bien : on ne note que les accidents qui ont demandé un soin médical ou un passage à l'hôpital", "Uniquement le nom de l'enfant et l'heure de l'incident, pour ne pas surcharger son dossier",
     "Une trace écrite précise protège l'enfant, la famille et l'équipe, et sert à améliorer la prévention.");
   Q('pro', 'e', "Lors d'une sortie à l'extérieur, que fait-on avant de partir ?",
-    "Compter les enfants avec la liste (départ, pendant, retour) et emporter la trousse de secours et un téléphone", "Partir sans compter : on connaît les enfants", "Laisser les enfants marcher sans surveillance",
+    "Compter les enfants avec la liste (départ, pendant, retour), emporter la trousse de secours et un téléphone", "Partir sans compter : on connaît les enfants, et le taux d'encadrement suffit à les surveiller tout au long du trajet", "Laisser les enfants marcher sans surveillance rapprochée, pour qu'ils puissent explorer librement la rue et le parc",
     "On compte à chaque étape et on garde les enfants dans son champ de vision, avec le taux d'encadrement prévu.");
   D('x', "À hauteur d'enfant (environ 80 cm du sol), quels dangers repérez-vous dans la pièce où vous êtes ?",
     "Pistes : prises, câbles, angles de meubles, objets coupants, produits à portée, fenêtres, petits objets au sol. Qu'est-ce qui peut être réglé tout de suite ?");
@@ -401,7 +401,7 @@
     "Vers 3-4 mois", "Dès la naissance", "Vers 8 mois",
     "Avant, on soutient toujours la tête et la nuque, au change, au portage et au biberon.");
   Q('pro', 'e', "Un bébé de 3 mois éveillé est posé sur le ventre sur un tapis. Qu'en pensez-vous ?",
-    "C'est bénéfique tant qu'il est éveillé et surveillé : nuque et dos se renforcent", "C'est dangereux jusqu'à 1 an", "On peut l'y laisser dormir un moment",
+    "C'est bénéfique tant qu'il est éveillé et surveillé : nuque et dos se renforcent", "C'est dangereux jusqu'à 1 an : on ne le pose jamais sur le ventre, même éveillé et surveillé", "On peut l'y laisser dormir un moment, tant qu'on reste dans la pièce et qu'il respire bien",
     "Ce temps « ventre » éveillé aide la motricité. Pour dormir, on couche toujours le bébé sur le dos.");
   Q('dev', 'x', "Vers 4-6 mois, un bébé porte tout à la bouche. Pourquoi ?",
     "C'est sa façon d'explorer le monde : on lui propose des objets propres et adaptés", "C'est une mauvaise habitude à corriger tout de suite, en lui retirant les objets des mains", "Il a toujours faim, il faut donc lui donner à manger plus souvent entre les repas",
@@ -460,7 +460,7 @@
     "De l'eau est en libre accès (broc et verres, « bar à eau ») et on en propose à ceux qui ne demandent pas", "On ne donne de l'eau qu'au moment des repas, pour ne pas couper l'appétit avant le repas suivant", "On attend qu'ils réclament à boire, car un enfant sait demander quand il a soif",
     "Les jeunes enfants expriment peu leur soif : en dehors des repas, elle doit être prise en considération.");
   Q('pro', 'x', "Un bébé de 3 mois montre des signes de faim. Que fait-on ?",
-    "On prépare son biberon tout de suite : avant 4 mois, pas de réserve, il ne peut pas attendre", "On attend l'heure prévue du biberon", "On lui donne un biberon préparé à l'avance",
+    "On prépare son biberon tout de suite : avant 4 mois, pas de réserve, il ne peut pas attendre", "On attend l'heure prévue du biberon : un bébé s'habitue vite à un rythme fixe, même à 3 mois", "On lui donne un biberon préparé à l'avance et conservé au frais, pour qu'il n'attende pas du tout",
     "On repère les signes de faim et on propose à manger avant qu'il ne réclame à cor et à cris. La préparation respecte les règles d'hygiène et de conservation.");
   Q('pro', 'e', "Pour donner la cuillère à un enfant, l'adulte…",
     "Se place à sa hauteur, face à lui, suit son rythme et reste en relation du début à la fin du repas", "Reste debout et enchaîne les cuillères pour gagner du temps pendant le service", "Se relève pour préparer la suite pendant le repas, sans quitter l'enfant du regard",
@@ -472,7 +472,7 @@
     "Se salissent, manipulent les aliments, bougent et mangent à leur rythme", "Ne touchent pas la nourriture avec leurs mains, pour apprendre les bonnes manières", "Restent assis jusqu'à avoir fini leur assiette, même si cela dure longtemps",
     "Il est normal que l'enfant se salisse : c'est à l'adulte de prévoir des facilités de nettoyage. Les enfants apprennent à manger en touchant et en imitant.");
   Q('pro', 'e', "Un enfant qui marche dort en lit bas. Porte-t-il une gigoteuse ?",
-    "Non : il risquerait de tomber en voulant se lever ; on le couvre d'un drap ou d'une couverture selon la saison", "Oui, toujours, comme les bébés", "Oui, pour qu'il ne se lève pas",
+    "Non : il risquerait de tomber en voulant se lever ; on le couvre d'un drap ou d'une couverture", "Oui, toujours, comme pour les bébés, pour qu'il n'ait pas froid et reste bien couvert pendant la sieste", "Oui, pour qu'il ne puisse pas se lever seul et reste couché jusqu'à la fin de la sieste des autres",
     "Les bébés qui ne se déplacent pas dorment sur le dos, sans oreiller ni couette ni couverture. Les enfants qui marchent sortent seuls de leur lit bas : cela favorise leur autonomie.");
   Q('pro', 'e', "Quand couche-t-on un enfant ?",
     "Dès qu'il montre des signes de fatigue, encore éveillé, pour qu'il fasse le lien entre fatigue et sommeil", "À heure fixe pour tous, dès que l'horloge indique l'heure de la sieste", "Quand il s'est endormi dans nos bras, pour qu'on le dépose sans qu'il se réveille",
@@ -481,25 +481,25 @@
     "De façon qu'il voie entrer les personnes, pour que les visages n'apparaissent pas d'un coup au-dessus de sa tête", "Face au mur, pour qu'il ne soit pas distrait par les allées et venues et s'endorme plus vite", "Au centre de la pièce, pour que les adultes puissent le surveiller depuis tous les côtés",
     "Son lit lui est propre : s'il est partagé avec un autre enfant, ses draps sont conservés pour son retour afin qu'il retrouve son odeur. L'enfant a besoin d'un nid sensoriel qui le sécurise.");
   Q('par', 'e', "La communication « collective » avec les parents, c'est…",
-    "Les informations destinées à tous en même temps : mails collectifs, planning des propositions ludiques affiché, expositions de photos, newsletter", "Le cahier d'échange propre à chaque enfant", "Les entretiens individuels sur rendez-vous",
+    "Les informations destinées à tous en même temps : mails collectifs, planning affiché, expositions de photos, newsletter", "Le cahier d'échange propre à chaque enfant, où l'on note ses repas, ses siestes et ses soins de la journée, pour chaque famille", "Les entretiens individuels sur rendez-vous, où l'on aborde le développement de l'enfant avec chacun de ses parents",
     "Elle s'accompagne d'une communication individuelle (cahier parental, tableaux de la vie quotidienne, album) et des réunions de rentrée, cafés parentaux ou ateliers.");
   Q('par', 'e', "Que privilégie-t-on lors de la première rencontre avec une famille ?",
-    "L'écoute de ce que les parents ont envie de dire, plutôt qu'un questionnaire préétabli", "Un questionnaire détaillé à remplir", "La lecture complète du règlement",
+    "L'écoute de ce que les parents ont envie de dire, plutôt qu'un questionnaire préétabli", "Un questionnaire détaillé à remplir ensemble, pour connaître tout de suite la famille et l'enfant", "La lecture complète du règlement et la signature des documents administratifs obligatoires",
     "Laisser la main aux parents donne plus de renseignements et leur signifie que ce sont eux qui décident ce que l'équipe a besoin de savoir. On présente aussi les grandes lignes du projet éducatif, sans les noyer d'informations.");
   Q('par', 'e', "Où note-t-on les informations confidentielles (traitement, incident) ?",
     "Dans le cahier d'équipe, réservé aux professionnels", "Dans le cahier parental à l'entrée", "Sur le tableau des repas visible de tous",
     "Le cahier parental sert à la communication courante avec la famille ; le cahier d'équipe garantit la confidentialité. Chaque professionnel lit les deux chaque jour.");
   Q('par', 'e', "Un parent est mécontent à propos de la santé de son enfant. Qui lui répond ?",
-    "La référente santé et accueil inclusif, à l'oral (appel ou rencontre), avec un écrit au besoin ; la réclamation est tracée", "Le premier collègue disponible, sans en garder trace", "Personne : on laisse passer quelques jours",
+    "La référente santé et accueil inclusif, à l'oral (appel ou rencontre), avec un écrit au besoin ; la réclamation est tracée", "Le premier collègue disponible, sans en garder trace, pour que l'échange reste informel et ne donne pas lieu à une réclamation officielle", "Personne : on laisse passer quelques jours, le temps que le parent se calme et que la situation se règle d'elle-même",
     "Pour les conditions d'accueil, c'est la responsable de la crèche, avec la coordinatrice pédagogique au besoin. Pour une question administrative, l'interlocuteur dédié du siège. Toutes les réclamations sont tracées.");
   Q('par', 'e', "Que doit refléter la newsletter envoyée aux parents ?",
-    "La vie de la crèche (photos, vidéos, recettes, chansons), sans injonctions : celles-ci se disent à l'oral", "Les rappels du règlement et des consignes", "La liste des absences et des retards",
+    "La vie de la crèche (photos, vidéos, recettes, chansons), sans injonctions : celles-ci se disent à l'oral", "Les rappels du règlement et des consignes à respecter, comme les horaires et les tenues à apporter chaque mois", "La liste des absences et des retards du mois, pour que chaque parent puisse y voir sa situation personnelle",
     "La newsletter est le « rendez-vous plaisir » des parents : elle met en valeur les expériences et les apprentissages des enfants.");
   Q('par', 'e', "À quoi sert l'album de l'enfant ?",
-    "À raconter sa vie à la crèche (photos, mots doux, anecdotes) : ouvert dès la première rencontre, en libre accès, remis à son départ", "À noter ses repas et ses siestes", "À garder ses dessins pour l'école",
+    "À raconter sa vie à la crèche (photos, mots doux, anecdotes), en libre accès et remis à son départ", "À noter ses repas, ses siestes et ses changes de la journée pour informer les parents chaque soir, comme sur un cahier de liaison", "À garder ses dessins et ses bricolages pour les remettre aux parents à chaque fin de mois",
     "C'est un outil de communication enfant-parents-professionnels qui s'inscrit dans le partenariat éducatif.");
   Q('par', 'e', "Une famille arrive en urgence, sans temps de préparation. Que fait l'équipe ?",
-    "Elle l'accueille avec la même chaleur, sans ajouter d'inquiétude, et fait confiance à l'enfant pour tisser des liens", "Elle refuse tant que l'entrée n'est pas préparée", "Elle impose un protocole d'adaptation accéléré",
+    "Elle l'accueille avec la même chaleur, sans ajouter d'inquiétude, et fait confiance à l'enfant pour tisser des liens", "Elle refuse tant que l'entrée n'est pas préparée, car une arrivée sans adaptation est dangereuse pour l'enfant comme pour l'équipe", "Elle impose un protocole d'adaptation accéléré à la famille, avec des horaires précis à respecter dès le premier jour",
     "On s'appuie sur l'observation de l'enfant et sur ses signaux. On fera plus ample connaissance avec la famille au fil des arrivées et des départs.");
   D('e', "Racontez une situation où vous avez laissé l'enfant « vous guider » (modèle de l'accompagnement). Qu'est-ce que cela a changé ?",
     "Pistes : regarder ce que l'enfant fait avant d'intervenir, lui laisser le choix de la façon, accepter son rythme, se demander ce qu'il cherche à comprendre.");
@@ -512,19 +512,19 @@
     "Un sachet dans 200 ml d'eau, sans le mélanger à rien d'autre", "Un sachet dans un biberon de lait", "Un sachet dans un jus de fruits pour qu'il le boive",
     "L'enfant le boit à volonté. En cas de léthargie, de comportement anormal ou de respiration très rapide, on appelle le 15 ; un enfant de moins de 4 mois est considéré comme à risque.");
   Q('pro', 'e', "Quand soupçonne-t-on une toxi-infection alimentaire collective (TIAC) ?",
-    "Quand au moins deux personnes ayant mangé le même repas présentent en même temps des symptômes similaires, le plus souvent digestifs", "Dès qu'un enfant a une seule selle liquide", "Quand un parent se plaint du goût du repas",
+    "Quand au moins deux personnes ayant mangé le même repas ont en même temps des symptômes similaires, souvent digestifs", "Dès qu'un enfant a une seule selle liquide, car cela prouve que le repas de la veille était forcément contaminé", "Quand un parent se plaint du goût du repas servi à son enfant, ou si le menu a été préparé à la dernière minute",
     "On arrête la distribution, on surveille les enfants, on prévient la responsable et la direction, puis la DDPP, la PMI et le prestataire de repas. La TIAC est une maladie à déclaration obligatoire : on garde les fiches d'autocontrôle et le plan de maîtrise sanitaire à disposition.");
   Q('pro', 'e', "Pour combien de maladies l'éviction de la collectivité est-elle une obligation réglementaire ?",
     "11 pathologies seulement, sur avis médical", "Toutes les maladies contagieuses", "Uniquement la rougeole",
     "Parmi elles : angine à streptocoque, coqueluche, hépatite A, impétigo à lésions étendues, méningocoque, oreillons, rougeole, scarlatine, tuberculose, gastro-entérites à E. coli et à Shigelles. La direction est informée de toute éviction par téléphone ou SMS.");
   Q('pro', 'e', "Un enfant revient chez le médecin et n'a pas de certificat. Que fait l'équipe ?",
-    "Rien de particulier : ce n'est pas obligatoire, on le surveille et on appelle les parents s'il ne va pas bien", "Elle refuse l'enfant", "Elle exige un certificat avant de l'accueillir",
+    "Rien de particulier : ce n'est pas obligatoire, on le surveille et on appelle les parents s'il ne va pas bien", "Elle refuse l'enfant, tant que le médecin n'a pas confirmé par écrit qu'il n'est plus contagieux et qu'il peut revenir", "Elle exige un certificat avant de l'accueillir, même si l'enfant ne semble pas malade ce matin-là, pour la protection du groupe",
     "Un enfant malade le matin peut être accueilli si la direction ou le référent technique, en accord avec l'équipe, le juge apte à rester. S'il y a des médicaments, l'ordonnance, l'autorisation parentale et le médicament fermé dans sa boîte d'origine sont obligatoires.");
   Q('pro', 'e', "Un enfant a une conjonctivite. Quelle mesure est prévue ?",
-    "Pas d'éviction obligatoire : on nettoie chaque œil avec une compresse stérile et du sérum physiologique, une compresse par œil", "Éviction de 8 jours", "Un collyre donné par l'équipe sans ordonnance",
+    "Pas d'éviction obligatoire : on nettoie chaque œil avec du sérum physiologique et une compresse stérile par œil", "Éviction obligatoire de 8 jours, avec un certificat de guérison à fournir avant le retour dans la structure de l'enfant", "Un collyre antibiotique donné par l'équipe dès les premiers signes, sans ordonnance, pour éviter la contagion aux autres",
     "On nettoie 3 fois par jour et à chaque écoulement, on se lave les mains avant et après, on désinfecte le plan de change et les jouets, et on incite les parents à consulter. Un collyre n'est instillé que sur ordonnance.");
   Q('pro', 'e', "Un enfant bave beaucoup, mordille et geint : on soupçonne une douleur dentaire. Que fait-on ?",
-    "On envoie un SMS aux parents pour demander l'autorisation de donner une dose adaptée à son poids, et on attend leur réponse", "On donne tout de suite une dose, sans prévenir", "On appelle le 15",
+    "On envoie un SMS aux parents pour demander l'autorisation de donner une dose adaptée à son poids, et on attend leur réponse", "On donne tout de suite une dose de paracétamol, sans prévenir personne, puisque la douleur dentaire est fréquente à cet âge", "On appelle le 15 en urgence, car toute douleur d'un jeune enfant nécessite un avis immédiat du SAMU",
     "Le registre de soin est rempli à chaque fois qu'un médicament est donné.");
   Q('pro', 'e', "Un enfant a une détresse respiratoire. Que ne fait-on jamais ?",
     "Lui donner à boire ou à manger", "L'installer en position semi-assise", "Rester auprès de lui",
@@ -533,46 +533,46 @@
     "6 heures", "24 heures", "48 heures",
     "On nettoie la plaie à l'eau claire et au savon, on appuie 5 à 10 minutes avec un linge propre si elle saigne, puis on met un pansement. On prévient les parents si elle est profonde, au visage, sur une main ou une articulation.");
   Q('pro', 'e', "Un enfant se cogne la tête et a une bosse. Comment applique-t-on du froid ?",
-    "Jamais directement sur la peau : gant d'eau froide ou poche de glace dans un gant", "Directement avec un glaçon", "On n'applique rien, jamais de froid",
+    "Jamais directement sur la peau : gant d'eau froide ou poche de glace dans un gant", "Directement avec un glaçon, qu'on passe sur la bosse pendant plusieurs minutes pour la faire dégonfler", "On n'applique rien, jamais de froid : le froid cache les signes de gravité du choc",
     "Sans signe de gravité (perte de connaissance, vomissements, comportement inhabituel, convulsions), on surveille l'enfant et on poursuit la surveillance pendant 48 heures en prévenant les parents.");
   Q('pro', 'x', "Un enfant est piqué par une abeille, une guêpe ou un frelon. Comment retire-t-on le dard ?",
-    "On le racle avec un objet rigide, par exemple le côté non tranchant d'un couteau", "On le pince avec les doigts", "On ne le retire jamais",
+    "On le racle avec un objet rigide, par exemple le côté non tranchant d'un couteau", "On le pince avec les doigts ou une pince à épiler, en tirant doucement au plus près de la peau", "On ne le retire jamais : on laisse le dard en place et on recouvre la zone d'un pansement propre",
     "On lave à l'eau et au savon, on désinfecte et on surveille attentivement : au moindre gonflement excessif ou difficulté respiratoire, on appelle le 15.");
   Q('pro', 'e', "Lors d'une réaction allergique grave avec un stylo d'adrénaline, une 2e injection est possible…",
-    "5 à 15 minutes après la 1re, en l'absence d'amélioration ou en cas d'aggravation", "Jamais", "Immédiatement après la 1re",
+    "5 à 15 minutes après la 1re, en l'absence d'amélioration ou en cas d'aggravation", "Jamais : une seule injection est autorisée, on attend ensuite les secours sans en refaire une autre", "Immédiatement après la 1re, sans attendre, puisque l'effet de la première dose est toujours trop lent",
     "Si l'enfant a un PAI, on le suit et on récupère le stylo (Anapen, Jext ou Epipen). On met l'enfant au calme demi-assis, on appelle le 15, on ne lui donne rien et on le garde en surveillance visuelle.");
   Q('pro', 'e', "Quand on appelle le 15, quelle information donne-t-on en premier ?",
-    "Son nom, puis la micro-crèche et son adresse exacte, avant de décrire l'enfant", "L'état de l'enfant d'abord", "Le nom de la direction",
+    "Son nom, puis la micro-crèche et son adresse exacte, avant de décrire l'enfant", "L'état de l'enfant d'abord, puis l'adresse et le nom de la direction à la fin de l'appel", "Le nom de la direction, puis celui de l'enfant, avant de donner l'adresse de la crèche",
     "Ensuite le numéro de téléphone, l'enfant (date de naissance, antécédents et allergies) et ce qu'il présente (convulsion, perte de connaissance, gêne respiratoire, éruption, plaie…). On précise ce qu'il y a à la crèche si on le demande.");
   Q('pro', 'e', "Pour la surveillance du dortoir, quelle lumière laisse-t-on ?",
-    "Une pénombre qui permet de voir la respiration de chaque enfant", "Le noir complet", "Une lumière vive",
+    "Une pénombre qui permet de voir la respiration de chaque enfant", "Le noir complet, pour favoriser un endormissement rapide et profond de tous les enfants du dortoir", "Une lumière vive, pour pouvoir surveiller facilement chaque enfant depuis la porte de la chambre",
     "Les lits sont disposés pour voir tous les enfants par les oculi des portes. Un enfant malade et inquiétant dort dans la salle de jeux pour être mieux surveillé.");
   Q('pro', 'e', "Où range-t-on la pharmacie de la crèche ?",
-    "Dans la salle de bain, en hauteur, inaccessible aux enfants et fermée à clé", "Dans le bureau, dans un tiroir ouvert", "Dans la cuisine, près du réfrigérateur",
+    "Dans la salle de bain, en hauteur, inaccessible aux enfants et fermée à clé", "Dans le bureau, dans un tiroir ouvert pour que l'équipe y accède sans perdre de temps", "Dans la cuisine, près du réfrigérateur, avec les médicaments qui doivent rester au frais",
     "Tous les médicaments des enfants sont identifiés à leur nom. La pharmacie ne contient aucun médicament d'adulte et on vérifie régulièrement les dates de péremption.");
   Q('pro', 'e', "Après l'administration d'un médicament, que fait-on ?",
-    "On l'inscrit tout de suite dans le registre dédié (nom de l'enfant, date et heure, professionnel, médicament, posologie)", "On le note le soir si on y pense", "On prévient seulement les parents",
+    "On l'inscrit tout de suite dans le registre dédié (enfant, date et heure, professionnel, médicament, posologie)", "On le note en fin de journée, d'après ce que chacun se rappelle de ce qui a été donné à chaque enfant", "On prévient seulement les parents à leur arrivée, sans rien écrire : ce sont eux qui sont responsables du traitement",
     "Toute réaction anormale est signalée par écrit. Les PAI sont renouvelables chaque année : l'original est dans le dossier de l'enfant, une copie est affichée et placée dans la trousse d'urgence.");
   Q('pro', 'e', "Quel matériel de lavage de nez n'utilise-t-on pas en crèche ?",
     "Le mouche-bébé", "La pipette de sérum physiologique", "La seringue individuelle",
     "La seringue, avec embout individuel fourni par la famille, ne s'utilise que si l'enfant a un tonus suffisant (en général à partir de 6 mois). Ce soin reste limité au maximum à la crèche.");
   Q('pro', 'e', "En période de canicule, comment couche-t-on les enfants pour la sieste ?",
-    "En couche ou en culotte, éventuellement avec un t-shirt, sans turbulette ni couverture", "Avec une gigoteuse, comme d'habitude", "Avec une couverture légère et un pyjama",
+    "En couche ou en culotte, éventuellement avec un t-shirt, sans turbulette ni couverture", "Avec une gigoteuse, comme d'habitude, pour que l'enfant ne se découvre pas pendant la sieste", "Avec une couverture légère et un pyjama, pour qu'il ne prenne pas froid avec le ventilateur",
     "Le dortoir doit se rapprocher de 20 °C, on ferme les stores, on surveille étroitement le sommeil, on propose à boire toutes les heures, on met en place le bar à eau et on favorise les jeux d'eau.");
   Q('pro', 'e', "Quelles chaussures le personnel porte-t-il auprès des enfants ?",
     "Des chaussures « crèche » fermées, antidérapantes et sans talon", "Des chaussettes, pour être plus silencieux", "Des sandales ouvertes en été",
     "En cuisine, la charlotte et le tablier sont obligatoires. Les gants sont changés entre deux enfants ou deux activités, jetés dans une poubelle fermée, puis on se lave les mains.");
   Q('pro', 'e', "Les jouets en bois sont nettoyés…",
-    "Après chaque proposition de jeu, avec un détergent désinfectant et un temps de contact de 15 minutes, puis rincés et séchés", "Une fois par mois", "Seulement en cas d'épidémie",
+    "Après chaque proposition de jeu, avec un détergent désinfectant (15 minutes de contact), puis rincés et séchés", "Une fois par mois, avec une éponge humide passée rapidement sur chaque jouet, sans produit, puis séchés à l'air libre", "Seulement en cas d'épidémie ou quand un jouet est visiblement sale après être tombé par terre dans la journée",
     "Le nettoyage est inscrit sur la feuille de traçabilité. Les jouets en plastique sont lavés au minimum une fois par semaine, les peluches après chaque proposition à 40 °C.");
   Q('pro', 'e', "Des poux sont découverts dans les peluches. Que fait-on ?",
-    "On les enferme dans un sac poubelle au moins une semaine, puis on les lave à 60 °C", "On les lave à 40 °C comme d'habitude", "On les jette à la poubelle sans prévenir personne",
+    "On les enferme dans un sac poubelle au moins une semaine, puis on les lave à 60 °C", "On les lave à 40 °C comme d'habitude, avec la lessive habituelle, puis on les sèche au grand air", "On les jette à la poubelle sans prévenir personne, pour ne pas inquiéter les familles de la crèche",
     "En cas d'infection du cuir chevelu, on lave aussi soigneusement les taies d'oreiller et les objets utilisés pour coiffer l'enfant.");
   Q('pro', 'e', "Peut-on laver ensemble le linge de la cuisine et celui des changes ?",
-    "Non : on utilise deux machines distinctes, avec une lessive désinfectante", "Oui, à 60 °C", "Oui, si on rince bien",
+    "Non : on utilise deux machines distinctes, avec une lessive désinfectante", "Oui, à 60 °C : une seule machine suffit si la température est assez haute pour tout désinfecter", "Oui, si on rince bien : le rinçage supplémentaire élimine ensuite tous les risques de contamination",
     "Le linge sale est manipulé avec des gants à usage unique et déposé dans une poubelle à linge fermée.");
   Q('pro', 'e', "À quel moment sort-on les poubelles de la crèche ?",
-    "En fin de journée, et aussi quand elles sont pleines, qu'elles sentent mauvais ou si nécessaire en cours de journée", "Une fois par semaine", "Seulement quand une famille s'en plaint",
+    "En fin de journée, et aussi quand elles sont pleines ou sentent mauvais, en cours de journée si nécessaire", "Une fois par semaine, le jour du ramassage de la commune, pour limiter les allées et venues dans la crèche pendant la journée", "Seulement quand une famille s'en plaint, ou quand le contrôleur de la PMI annonce sa visite à la crèche",
     "On met des gants jetables, on ferme le sac, on le vide dans le container, on lave le bac s'il est souillé, on met un sac propre, puis on jette les gants et on se lave les mains.");
   Q('pro', 'e', "Comment dilue-t-on le vinaigre blanc pour détartrer le chauffe-biberon ?",
     "50 % d'eau et 50 % de vinaigre blanc", "Du vinaigre pur", "Un quart de vinaigre et trois quarts d'eau",
@@ -581,7 +581,7 @@
     "À la demande : aucun biberon n'est préparé à l'avance", "Le matin, pour toute la journée", "Dès qu'on a un moment de libre",
     "On utilise l'eau froide du robinet, après un temps d'écoulement de quelques secondes. Le biberon est identifié au nom de l'enfant avec la date et l'heure de préparation.");
   Q('pro', 'e', "Du lait maternel a été décongelé. Que fait-on ?",
-    "On le consomme dans les 24 heures et on ne le recongèle jamais", "On le recongèle s'il en reste", "On le garde 4 jours au réfrigérateur",
+    "On le consomme dans les 24 heures et on ne le recongèle jamais", "On le recongèle s'il en reste, sans attendre, pour ne pas gaspiller le lait de la maman", "On le garde 4 jours au réfrigérateur et on le réchauffe au micro-ondes à la demande",
     "Le lait est apporté chaque jour dans une poche isotherme, avec 4 heures maximum entre le réfrigérateur de la famille et celui de la crèche. Il est stocké à 4 °C, pas dans la porte.");
   Q('pro', 'e', "Quelle boisson est autorisée dans un panier repas apporté par la famille (PAI) ?",
     "L'eau, qui reste la seule boisson autorisée", "Les jus de fruits sans sucre ajouté", "Les sodas allégés",
@@ -590,28 +590,28 @@
     "À partir de 2 enfants", "Dès le premier enfant", "À partir de 10 enfants",
     "Pour les produits ayant subi une manipulation : un plat témoin pour l'entrée, le plat protidique, les purées bébé, les accompagnements, les laitages et les desserts. On évite de les congeler.");
   Q('pro', 'e', "Quelle température faut-il vérifier à la livraison des repas ?",
-    "Idéalement entre 0 et 3 °C, acceptable jusqu'à 6 °C ; au-delà de 6 °C, on refuse et on utilise les plats secours", "Celle du four", "Celle de la voiture du livreur",
+    "Idéalement entre 0 et 3 °C, acceptable jusqu'à 6 °C ; au-delà de 6 °C, on refuse et on utilise les plats secours", "Celle du four, pour vérifier que les plats pourront être réchauffés correctement avant le service du repas des enfants", "Celle de la voiture du livreur, pour vérifier que la chaîne du froid a été respectée pendant le trajet jusqu'à la crèche",
     "On installe les barquettes au réfrigérateur dans les 30 minutes après la livraison, en les déconditionnant. Le réfrigérateur est contrôlé deux fois par jour.");
   Q('pro', 'e', "À quelle température sert-on les plats aux enfants ?",
     "Entre 37 et 45 °C au maximum", "À 63 °C, à la sortie du four", "Aussi chaud que possible pour tuer les microbes",
     "Les plats sont chauffés puis contrôlés avant le service : ils doivent avoir atteint 63 °C pour pouvoir être servis, puis être servis tièdes.");
   Q('pro', 'e', "Pour préparer un gâteau à la crèche, comment casse-t-on les œufs ?",
-    "Un à un, dans un récipient à part, avant de les incorporer à la préparation", "Tous directement dans le saladier", "À l'avance, la veille",
+    "Un à un, dans un récipient à part, avant de les incorporer à la préparation", "Tous directement dans le saladier, pour gagner du temps pendant la proposition de jeu", "À l'avance, la veille, puis on les conserve cassés dans un récipient au réfrigérateur",
     "Tablier et charlotte, lavage des mains, traçabilité des matières premières, œufs propres et intacts. Le gâteau est consommé dans la journée, et peut être partagé le soir avec les parents.");
   Q('pro', 'e', "Combien d'exercices de mise en sûreté sont obligatoires chaque année ?",
-    "Deux, dont les dates sont notées dans le registre de sécurité", "Un seul", "Aucun, c'est facultatif",
+    "Deux, dont les dates sont notées dans le registre de sécurité", "Un seul, organisé en début d'année, dont la date est notée dans le registre de sécurité", "Aucun, c'est facultatif et laissé à l'appréciation de la responsable de la crèche",
     "En cas d'intrusion en l'absence de la référente technique, la dernière personne arrivée prend en charge la mise en sûreté.");
   Q('pro', 'e', "Un stagiaire accompagne une sortie. Comment est-il pris en compte ?",
-    "Il est un soutien, mais n'est pas compté dans les professionnels de la sortie", "Il compte comme un professionnel diplômé", "Il n'a pas le droit de venir",
+    "Il est un soutien, mais n'est pas compté dans les professionnels de la sortie", "Il compte comme un professionnel diplômé dans le taux d'encadrement, s'il accompagne la sortie", "Il n'a pas le droit de venir : seuls les professionnels titulaires peuvent sortir avec les enfants",
     "Un sac de sortie est obligatoire (téléphone avec les numéros des secours, de la direction et de la référente santé ; trousse de secours ; couches ; lingettes ; eau). Le numéro de la crèche est affiché sur la poussette.");
   Q('pro', 'e', "Un contrôleur de la PMI se présente. Que demande-t-on d'abord ?",
-    "Son nom, son prénom, sa fonction et sa carte professionnelle, puis on lui fait signer la feuille de présence avec son heure d'arrivée", "Rien : on le laisse entrer librement", "De revenir un autre jour",
+    "Son nom, son prénom, sa fonction et sa carte professionnelle, puis on lui fait signer la feuille de présence", "Rien : un contrôleur officiel entre librement, et on le laisse circuler seul auprès des enfants pour ne pas gêner", "De revenir un autre jour, car les contrôles ne se font pas pendant la présence des enfants dans la structure",
     "Les professionnels restent auprès des enfants ; la visite est gérée par le référent technique, ou, en son absence, la direction est prévenue immédiatement par téléphone et SMS.");
   Q('pro', 'e', "Une ecchymose chez un nourrisson qui ne se déplace pas est…",
     "Un signe qui doit alerter et être signalé", "Normale à cet âge", "Sans importance si les parents l'expliquent",
     "Le responsable de la structure rédige l'information préoccupante à transmettre à la cellule de recueil (CRIP), avec des faits précis. En cas de danger avéré nécessitant une protection immédiate, on appelle le Procureur de la République.");
   Q('pro', 'e', "Les repas ne sont pas livrés ou sont partiellement livrés. Que fait-on ?",
-    "On appelle le prestataire de repas, on utilise les repas secours et on complète si besoin en achetant ce qui manque", "On donne un goûter à la place", "On demande aux parents d'apporter le repas",
+    "On appelle le prestataire, on utilise les repas secours et on complète si besoin en achetant ce qui manque", "On donne un goûter à la place, en attendant que les parents viennent chercher leur enfant plus tôt que prévu", "On demande à chaque parent d'apporter un repas pour son enfant, qu'on réchauffera sur place le midi",
     "Les repas secours existent pour les livraisons refusées (température au-dessus de 6 °C) ou manquantes.");
 
   /* ───────── Nouvelles cartes pédagogie et développement ─────────

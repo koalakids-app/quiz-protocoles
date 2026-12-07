@@ -26,6 +26,8 @@ Cartes **pédagogie** et **développement** (30 cartes, à la fin de `jeu-societ
 
 Seconde série de **16 cartes** (affectif et jeu extérieur) : premiers sourires, lecture du visage, tour de parole, peurs et cauchemars, confiance en soi, sorties et tenue, repères moteurs de plein air. Attachement, pleurs, colère, émotions et limites restent au module 2, donc l’affectif du jeu est volontairement étroit. Le jeu compte 242 cartes.
 
+Longueur des réponses : pour qu’on ne devine pas la bonne réponse à sa longueur, les trois choix d’une carte doivent rester de longueur comparable (la bonne réponse n’est la plus longue que dans environ un tiers des cartes, comme le veut le hasard). À vérifier à chaque ajout de carte.
+
 Référence en cas de désaccord entre sources : le projet éducatif prime sur le tableau de Ferland. Exemple : la permanence de l’objet est placée vers 4-5 mois (projet éducatif), et non à 1-2 ans (Ferland).
 
 Public visé : les enfants d’une micro-crèche, de **2 mois et demi à 3 ans (4 ans au maximum)** ; les cartes doivent rester pertinentes pour cette tranche d’âge (rappelé en tête de `jeu-societe-cartes.js`). Le jeu compte 196 cartes.
