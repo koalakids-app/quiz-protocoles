@@ -269,6 +269,8 @@
   async function resoudre(j) {
     if (j.pos >= FIN) { arrivee(j); return; }
     var type = PLAN[j.pos], rejoue = false, ok;
+    if (enDefi() && (type === 'chance' || type === 'partage' || type === 'depart'))   // défi : chaque membre répond à une question
+      type = THEMES_QUIZ[Math.floor(alea('cat' + etat.nbDes) * THEMES_QUIZ.length)];
     if (type === 'chance') rejoue = await carteChance(j);
     else if (type === 'partage') await carteDiscussion(j);
     else if (type !== 'depart') {
@@ -431,7 +433,7 @@
           '<p style="font-size:13px;color:var(--muted);margin-top:8px">Vous êtes l\'animateur·rice : gardez votre téléphone ouvert pendant la partie. Les autres rejoindront avec le code à l\'écran (jusqu\'à ' + MAX_LIGNE + ' joueur·ses).</p></div>';
         h += '<div class="actions"><button class="bt bt-gros" id="btnCreer" type="button">🎉 <span>Créer la partie</span></button></div>';
       } else {
-        h += '<div class="bloc"><h3>4. Combien d\'équipes ?</h3><div class="nb-equipes">' +
+        h += '<div class="bloc"><h3>4. ' + (config.defi ? 'Combien de professionnel·les jouent ?' : 'Combien d\'équipes ?') + '</h3><div class="nb-equipes">' +
           '<button type="button" id="moins" aria-label="Une équipe de moins">−</button>' +
           '<output id="nb" aria-live="polite">' + config.nb + '</output>' +
           '<button type="button" id="plus" aria-label="Une équipe de plus">+</button></div><div class="noms" id="noms"></div></div>';
@@ -492,9 +494,9 @@
   function blocDefi() {
     if (config.defi) {
       var d = config.defi;
-      return '<div class="bloc"><h3>🏆 ' + esc(d.titre) + '</h3><p>Crèche : <b>' + esc(d.creche) + '</b>. Partie <b>en collaboration</b>, 1 min par question, ' +
-        'même tirage pour toutes les crèches. <b>Une seule partie compte par crèche</b> : jouez-la avec l\'équipe réunie (au moins ' + d.nb_min + ' participant·es), ' +
-        'jusqu\'au ' + esc(dateFr(d.fin)) + '.</p><div class="actions" style="margin-top:10px"><button class="bt bt-second" id="btnDefiQuitter" type="button">Quitter le défi</button></div></div>';
+      return '<div class="bloc"><h3>🏆 ' + esc(d.titre) + '</h3><p>Crèche : <b>' + esc(d.creche) + '</b>. Partie <b>en collaboration</b> : <b>chaque membre de l\'équipe répond à une question</b> (un tour chacun), 1 min par question, ' +
+        'même tirage pour toutes les crèches. <b>Une seule partie compte par crèche</b> : ' + (d.effectif ? 'toute l\'équipe doit jouer (' + d.effectif + ' personnes)' : 'jouez-la avec l\'équipe réunie (au moins ' + d.nb_min + ' participant·es)') +
+        ', jusqu\'au ' + esc(dateFr(d.fin)) + '.</p><div class="actions" style="margin-top:10px"><button class="bt bt-second" id="btnDefiQuitter" type="button">Quitter le défi</button></div></div>';
     }
     if (!CFG || MODE_TEST) return '';
     return '<div class="bloc"><h3>🏆 Défi inter-crèches</h3><p>Vous avez reçu un code de défi ? Votre crèche joue quand elle le peut pendant la période du défi.</p>' +
@@ -537,7 +539,9 @@
     on('btnDefiRetour', function () { ecranDefi(null, ''); });
     app.querySelectorAll('[data-creche]').forEach(function (b) {
       b.addEventListener('click', function () {
-        config.defi = { id: d.id, titre: d.titre, graine: d.graine, code: d.code, creche: d.creches[+b.getAttribute('data-creche')], nb_min: d.nb_min, fin: d.fin };
+        var cr = d.creches[+b.getAttribute('data-creche')], eff = +((d.effectifs || {})[cr]) || 0;
+        config.defi = { id: d.id, titre: d.titre, graine: d.graine, code: d.code, creche: cr, nb_min: d.nb_min, fin: d.fin, effectif: eff };
+        if (eff) config.nb = Math.max(2, Math.min(MAX_LIGNE, eff));
         config.coop = true; config.public = 'equipe'; config.chrono = 60;
         ecranAccueil();
       });
@@ -545,12 +549,12 @@
   }
   function defiClassementHtml(rows) {
     var medailles = ['🥇', '🥈', '🥉'], rang = 0;
-    return '<table class="classement"><thead><tr><th scope="col">Rang</th><th scope="col">Crèche</th><th scope="col">Case</th><th scope="col">Réponses justes</th><th scope="col">Participant·es</th></tr></thead><tbody>' +
+    return '<table class="classement"><thead><tr><th scope="col">Rang</th><th scope="col">Crèche</th><th scope="col">Case</th><th scope="col">Réponses justes</th><th scope="col">Participation</th></tr></thead><tbody>' +
       rows.map(function (r) {
         if (!r.joue) return '<tr><td>—</td><td>' + esc(r.creche) + '</td><td colspan="3" style="color:var(--muted)">n\'a pas encore joué</td></tr>';
         rang++;
         return '<tr' + (rang === 1 ? ' class="premier"' : '') + '><td>' + (medailles[rang - 1] || rang) + '</td><td>' + esc(r.creche) + '</td><td>' + (r.victoire ? '🌳 arrivée' : r.pos + '/' + FIN) + '</td>' +
-          '<td>' + (r.total ? r.ok + '/' + r.total : '—') + '</td><td>' + r.nb_joueurs + '</td></tr>';
+          '<td>' + (r.total ? r.ok + '/' + r.total : '—') + '</td><td>' + r.nb_joueurs + (r.effectif ? '/' + r.effectif : '') + '</td></tr>';
       }).join('') + '</tbody></table>';
   }
   function blocDefiBilan() {
@@ -559,15 +563,17 @@
     if (!estAnimateur()) return '<div class="bloc"><h3>🏆 ' + esc(d.titre) + '</h3><p>L\'animateur·rice envoie le résultat de ' + esc(d.creche) + ' pour le défi.</p></div>';
     return '<div class="bloc" id="defiBloc"><h3>🏆 ' + esc(d.titre) + ' · ' + esc(d.creche) + '</h3>' +
       '<p>Envoyez le résultat pour qu\'il compte. <b>Une seule partie est comptée par crèche</b> : vérifiez que c\'est bien la partie à retenir, et envoyez-la avant de lancer une nouvelle partie.</p>' +
-      '<div class="noms"><label>Professionnel·les ayant participé (au moins ' + d.nb_min + ') <input id="defiNb" type="number" min="1" max="30" value="' + Math.max(d.nb_min, etat.joueurs.length) + '"></label></div>' +
+      '<p><b>' + etat.joueurs.length + ' participant·es</b>' + (d.effectif ? ' sur ' + d.effectif + ' dans l\'équipe.' : '.') + '</p>' +
+      (d.effectif && etat.joueurs.length < d.effectif ? '<p style="color:#b3261e;font-weight:700">Tout le monde n\'a pas joué : l\'envoi est refusé tant que l\'équipe n\'est pas au complet. Relancez une partie avec toute l\'équipe, ou demandez à la direction d\'ajuster l\'effectif.</p>' : '') +
       '<div class="actions" style="margin-top:10px"><button class="bt bt-gros" id="btnDefiEnvoyer" type="button">📤 <span>Envoyer le résultat du défi</span></button></div></div>';
   }
   var MSG_DEFI = { ok: 'Résultat enregistré. Merci !', deja_enregistre: 'Le résultat de cette crèche est déjà enregistré pour ce défi.',
+    effectif_incomplet: 'Tout le monde n\'a pas joué : l\'effectif de la crèche n\'est pas atteint. Rejouez avec toute l\'équipe ou demandez à la direction d\'ajuster l\'effectif.',
     hors_periode: 'Le défi est terminé (ou pas encore ouvert).', pas_assez_de_joueurs: 'Pas assez de participant·es pour que la partie compte.',
     code_inconnu: 'Code de défi inconnu.', creche_inconnue: 'Crèche inconnue pour ce défi.', valeurs_invalides: 'Résultat refusé (valeurs invalides).' };
   async function defiEnvoyer() {
     var d = etat.defi, bloc = document.getElementById('defiBloc'), btn = document.getElementById('btnDefiEnvoyer');
-    var nb = parseInt((document.getElementById('defiNb') || {}).value, 10) || 0;
+    var nb = etat.joueurs.length;
     var sum = function (k) { return etat.joueurs.reduce(function (t, x) { return t + (x[k] || 0); }, 0); };
     btn.disabled = true;
     try {
@@ -603,7 +609,7 @@
   }
   function changerNb(d) {
     lireChamps();
-    config.nb = Math.max(2, Math.min(MAX_LOCAL, config.nb + d));
+    config.nb = Math.max(2, Math.min(config.defi ? MAX_LIGNE : MAX_LOCAL, config.nb + d));
     document.getElementById('nb').textContent = config.nb;
     dessinerNoms();
   }
@@ -611,7 +617,7 @@
     var h = '';
     for (var i = 0; i < config.nb; i++) {
       h += '<label><span class="pion" aria-hidden="true">' + PIONS[i] + '</span><span style="position:absolute;left:-9999px">Nom de l\'équipe ' + (i + 1) + '</span>' +
-        '<input type="text" maxlength="24" value="' + esc(config.noms[i] || '') + '" placeholder="Équipe ' + (i + 1) + '" autocomplete="off"></label>';
+        '<input type="text" maxlength="24" value="' + esc(config.noms[i] || '') + '" placeholder="' + (config.defi ? 'Joueur·se ' : 'Équipe ') + (i + 1) + '" autocomplete="off"></label>';
     }
     document.getElementById('noms').innerHTML = h;
   }
@@ -620,11 +626,12 @@
     lireChamps();
     var joueurs = [];
     for (var i = 0; i < config.nb; i++) {
-      var nom = (config.noms[i] || '').trim() || ('Équipe ' + (i + 1));
+      var nom = (config.noms[i] || '').trim() || ((config.defi ? 'Joueur·se ' : 'Équipe ') + (i + 1));
       joueurs.push({ id: 'l' + i, nom: nom, pion: PIONS[i], pos: 0, feuilles: 0, passe: false });
     }
     hote = true;
     etat = nouvelEtat({ public: config.public, joueurs: joueurs });
+    if (config.defi) etat.budget = joueurs.length;           // défi : un tour, donc une question, par membre de l'équipe
     garderEveille();
     maj();
     boucle();
@@ -674,6 +681,7 @@
     if (!hote || etat.phase !== 'lobby' || etat.joueurs.length < 2) return;
     etat.phase = 'jeu';
     etat.tour = 0;
+    if (etat.defi) etat.budget = etat.joueurs.length;        // défi : une question par membre de l'équipe
     maj();
     boucle();
   }

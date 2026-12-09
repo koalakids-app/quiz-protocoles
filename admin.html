@@ -787,15 +787,16 @@ async function jeuDefisCharger(){
   const lien=new URL('jeu-societe.html',location.href).href;
   const code=Math.random().toString(36).slice(2,8).toUpperCase();
   box.innerHTML=`<div class="card" style="padding:14px"><h3 style="color:var(--purple);margin-bottom:6px">🏆 Défi inter-crèches du mois</h3>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px">Chaque crèche joue une partie en collaboration pendant la période, avec le même tirage. Donnez aux référentes le <b>code</b> et le lien du jeu : <a href="${lien}" target="_blank" rel="noopener">${esc(lien)}</a>. Classement : case atteinte, puis % de bonnes réponses, puis nombre de tours.</p>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px">Chaque crèche joue une partie en collaboration pendant la période, avec le même tirage. Donnez aux référentes le <b>code</b> et le lien du jeu : <a href="${lien}" target="_blank" rel="noopener">${esc(lien)}</a>. Chaque membre de l\u2019équipe répond à une question. Classement : % de bonnes réponses, puis case atteinte, puis nombre de tours. Si un effectif est renseigné, le résultat n\u2019est accepté que si toute l\u2019équipe a joué.</p>
     ${(d.data||[]).map(x=>{
-      const rs=res.filter(y=>y.defi_id===x.id).sort((a,b)=>(b.victoire-a.victoire)||(b.pos-a.pos)||((b.ok/(b.total||1))-(a.ok/(a.total||1)))||(a.tours-b.tours));
+      const rs=res.filter(y=>y.defi_id===x.id).sort((a,b)=>((b.ok/(b.total||1))-(a.ok/(a.total||1)))||(b.pos-a.pos)||(a.tours-b.tours));
       const att=x.creches.filter(c=>!rs.some(y=>y.creche===c));
       return `<div style="border:1px solid var(--border,#E7E0F2);border-radius:10px;padding:10px;margin-bottom:8px">
         <b>${esc(x.titre)}</b> · du ${fr(x.debut)} au ${fr(x.fin)} · code <b style="letter-spacing:2px">${esc(x.code)}</b> · ${x.nb_min} participant·es min.
         <button class="btn" style="float:right" onclick="jeuDefiSupprimer('${x.id}')">Supprimer le défi</button>
+        <div style="font-size:13px;margin-top:6px">Effectifs : ${x.creches.map(c=>esc(c)+' '+((x.effectifs||{})[c]||'<i>non contrôlé</i>')).join(' · ')} <button class="btn" onclick="jeuDefiEffectifs('${x.id}')">Modifier les effectifs</button></div>
         <table style="width:100%;font-size:13px;margin-top:6px;border-collapse:collapse"><tr style="text-align:left"><th>Rang</th><th>Crèche</th><th>Case</th><th>Réponses justes</th><th>Tours</th><th>Particip.</th><th></th></tr>
-        ${rs.map((y,i)=>`<tr><td>${i+1}</td><td>${esc(y.creche)}</td><td>${y.victoire?'arrivée':y.pos+'/41'}</td><td>${y.ok}/${y.total}</td><td>${y.tours}</td><td>${y.nb_joueurs}</td><td><button class="btn" onclick="jeuDefiRejouer('${y.id}')" title="Efface ce résultat : la crèche pourra rejouer">Remettre à zéro</button></td></tr>`).join('')}</table>
+        ${rs.map((y,i)=>`<tr><td>${i+1}</td><td>${esc(y.creche)}</td><td>${y.victoire?'arrivée':y.pos+'/41'}</td><td>${y.ok}/${y.total}</td><td>${y.tours}</td><td>${y.nb_joueurs}${(x.effectifs||{})[y.creche]?'/'+x.effectifs[y.creche]:''}</td><td><button class="btn" onclick="jeuDefiRejouer('${y.id}')" title="Efface ce résultat : la crèche pourra rejouer">Remettre à zéro</button></td></tr>`).join('')}</table>
         ${att.length?`<div style="font-size:13px;color:var(--text-muted);margin-top:4px">Pas encore joué : ${att.map(esc).join(', ')}</div>`:''}</div>`;}).join('')||'<p style="font-size:13px">Aucun défi pour l’instant.</p>'}
     <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Créer un défi</summary>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px">
@@ -805,17 +806,25 @@ async function jeuDefisCharger(){
         <div class="form-group" style="margin:0"><label class="form-label">Fin (incluse)</label><input class="form-input" type="date" id="jd-fin"></div>
         <div class="form-group" style="margin:0"><label class="form-label">Participant·es minimum</label><input class="form-input" type="number" min="1" value="2" id="jd-min"></div>
       </div>
-      <div class="form-group" style="margin-top:8px"><label class="form-label">Crèches invitées (une par ligne)</label><textarea class="form-input" id="jd-creches" rows="4"></textarea></div>
+      <div class="form-group" style="margin-top:8px"><label class="form-label">Crèches invitées (une par ligne, effectif facultatif : « Brunet ; 5 »)</label><textarea class="form-input" id="jd-creches" rows="4"></textarea></div>
       <button class="btn purple" onclick="jeuDefiCreer()">Créer le défi</button> <span id="jd-msg" class="save-status"></span>
     </details></div>`;
 }
 async function jeuDefiCreer(){
   const v=id=>document.getElementById(id).value.trim(),m=document.getElementById('jd-msg');
-  const creches=v('jd-creches').split('\n').map(x=>x.trim()).filter(Boolean);
+  const lignes=v('jd-creches').split('\n').map(x=>x.trim()).filter(Boolean),effectifs={};
+  const creches=lignes.map(l=>{const[n,e]=l.split(';').map(t=>t.trim());if(parseInt(e,10)>0)effectifs[n]=parseInt(e,10);return n;});
   if(!v('jd-titre')||!v('jd-code')||!v('jd-debut')||!v('jd-fin')||creches.length<2){m.className='save-status';m.textContent='Titre, code, dates et au moins 2 crèches sont nécessaires.';return;}
-  const{error}=await db.from('jeu_defis').insert({titre:v('jd-titre'),code:v('jd-code').toUpperCase(),debut:v('jd-debut'),fin:v('jd-fin'),creches,nb_min:+v('jd-min')||2});
+  const{error}=await db.from('jeu_defis').insert({titre:v('jd-titre'),code:v('jd-code').toUpperCase(),debut:v('jd-debut'),fin:v('jd-fin'),creches,effectifs,nb_min:+v('jd-min')||2});
   if(error){m.className='save-status';m.textContent=error.message;return;}
   jeuDefisCharger();
+}
+async function jeuDefiEffectifs(id){
+  const{data}=await db.from('jeu_defis').select('creches,effectifs').eq('id',id).single();if(!data)return;
+  const cur=data.creches.map(c=>c+':'+((data.effectifs||{})[c]||'')).join(', ');
+  const t=prompt('Effectif de chaque crèche (nom:nombre, séparés par des virgules ; vide = non contrôlé)',cur);if(t===null)return;
+  const eff={};t.split(',').forEach(p=>{const[n,e]=p.split(':').map(x=>x.trim());if(data.creches.includes(n)&&parseInt(e,10)>0)eff[n]=parseInt(e,10);});
+  await db.from('jeu_defis').update({effectifs:eff}).eq('id',id);jeuDefisCharger();
 }
 async function jeuDefiRejouer(id){
   if(!confirm('Effacer ce résultat ? La crèche pourra rejouer et renvoyer une partie.'))return;
