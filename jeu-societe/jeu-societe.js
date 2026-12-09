@@ -79,6 +79,16 @@
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var x = a[i]; a[i] = a[j]; a[j] = x; }
     return a;
   }
+  /* Défi inter-crèches : tirage identique pour toutes les crèches (graine du défi). Dés, cartes et ordre des
+   * réponses ne dépendent que de la graine et du déroulé : la case atteinte ne reflète que les bonnes réponses. */
+  function hasher(s) {
+    var h = 1779033703 ^ s.length;
+    for (var i = 0; i < s.length; i++) { h = Math.imul(h ^ s.charCodeAt(i), 3432918353); h = (h << 13) | (h >>> 19); }
+    h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return (h ^ (h >>> 16)) >>> 0;
+  }
+  function alea(cle) { return hasher(etat.defi.graine + '|' + cle) / 4294967296; }
+  function enDefi() { return !!(etat && etat.defi); }
   function essayer(fn) { try { return fn(); } catch (e) { return null; } }
   function enLigne() { return !!(etat && etat.enligne); }
   function idxMoi() { return etat ? etat.joueurs.findIndex(function (j) { return j.id === monId; }) : -1; }
@@ -174,7 +184,7 @@
   }
   function nouvelEtat(extra) {
     var e = { rev: 0, phase: 'jeu', public: config.public, joueurs: [], tour: 0, nbTours: 0, vus: {}, stats: {}, rates: [], premier: -1, fini: false,
-      de: null, carte: null, toast: null, enligne: false, code: null, chrono: config.chrono, coop: !!config.coop, budget: TOURS_COOP, victoire: false };
+      de: null, carte: null, toast: null, enligne: false, code: null, chrono: config.chrono, coop: !!config.coop, budget: TOURS_COOP, victoire: false, defi: config.defi || null, nbDes: 0 };
     THEMES_QUIZ.concat(['partage']).forEach(function (k) { e.stats[k] = { ok: 0, total: 0 }; });
     Object.keys(extra || {}).forEach(function (k) { e[k] = extra[k]; });
     return e;
@@ -233,7 +243,8 @@
     var a = await att(['lancer']);
     if (etat.fini) return;
     if (!a || a.passer) { suivant(); return; }
-    var valeur = 1 + Math.floor(Math.random() * 6);
+    etat.nbDes = (etat.nbDes || 0) + 1;
+    var valeur = 1 + Math.floor((enDefi() ? alea('de' + etat.nbDes) : Math.random()) * 6);
     etat.origine = j.pos;                                  // case de départ du tour : on y revient après une mauvaise réponse
     etat.de = { valeur: valeur, roule: true, n: ((etat.de && etat.de.n) || 0) + 1 };
     maj();
@@ -306,7 +317,11 @@
     var restantes = pool.filter(function (c) { return vus.indexOf(c.id) < 0; });
     if (!restantes.length) { vus = []; restantes = pool; }
     if (!restantes.length) return null;
-    var c = restantes[Math.floor(Math.random() * restantes.length)];
+    var c;
+    if (enDefi()) {                                          // même ordre pour toutes les crèches
+      var ordreFixe = pool.slice().sort(function (a, b) { return hasher(etat.defi.graine + '|' + cat + '|' + a.id) - hasher(etat.defi.graine + '|' + cat + '|' + b.id); });
+      c = ordreFixe[vus.length >= pool.length ? 0 : vus.length];
+    } else c = restantes[Math.floor(Math.random() * restantes.length)];
     vus.push(c.id);
     etat.vus[cat] = vus;
     return c;
@@ -315,7 +330,7 @@
   async function carteQuestion(j, cat) {
     var c = piocher(cat);
     if (!c) return null;
-    var ordre = melange([0, 1, 2]);
+    var ordre = enDefi() ? [0, 1, 2].sort(function (a, b) { return hasher(etat.defi.graine + '|o|' + c.id + '|' + a) - hasher(etat.defi.graine + '|o|' + c.id + '|' + b); }) : melange([0, 1, 2]);
     var duree = etat.chrono || 0;
     etat.carte = { kind: 'q', cat: cat, id: c.id, ordre: ordre, rep: null, duree: duree };
     maj();
@@ -347,7 +362,8 @@
     etat.stats.partage.ok++;
   }
   async function carteChance(j) {
-    var idx = Math.floor(Math.random() * CHANCE.length), c = CHANCE[idx];
+    etat.nbDes = (etat.nbDes || 0) + 1;
+    var idx = Math.floor((enDefi() ? alea('ch' + etat.nbDes) : Math.random()) * CHANCE.length), c = CHANCE[idx];
     etat.carte = { kind: 'c', idx: idx };
     maj();
     var a = await att(['ok']);
@@ -386,6 +402,7 @@
       h += '<div class="bloc"><h3>Partie en ligne ' + esc(client.code) + '</h3>' +
         '<div class="actions" style="margin-top:10px"><button class="bt" id="btnRevenir" type="button">▶ Revenir dans la partie</button></div></div>';
     }
+    if (config.mode !== 'rejoindre') h += blocDefi();
     if (EN_LIGNE_DISPO) {
       h += '<div class="bloc"><h3>Comment jouez-vous ?</h3><div class="choix-liste" role="group" aria-label="Mode de jeu">' +
         modeBouton('local', '📱', 'Sur un seul appareil', 'Une tablette ou un téléphone qui passe de main en main') +
@@ -398,14 +415,16 @@
         '<label>Prénom <input id="monNom" type="text" maxlength="24" value="' + esc(config.nom) + '" placeholder="Votre prénom" autocomplete="given-name"></label></div></div>' +
         '<div class="actions"><button class="bt bt-gros" id="btnRejoindre" type="button">🔑 <span>Rejoindre</span></button></div>';
     } else {
-      h += '<div class="bloc"><h3>1. Qui joue ?</h3><div class="choix-liste" role="group" aria-label="Public">';
-      Object.keys(PUBLICS).forEach(function (k) {
-        var p = PUBLICS[k];
-        h += '<button class="choix" type="button" data-public="' + k + '" aria-pressed="' + (config.public === k) + '">' +
-          '<span class="ic" aria-hidden="true">' + p.ico + '</span><span><b>' + esc(p.nom) + '</b><small>' + esc(p.desc) + '</small></span></button>';
-      });
-      h += '</div></div>';
-      h += blocFacon() + blocChrono();
+      if (!config.defi) {                                   // en défi : équipe, collaboration et 1 min sont imposés
+        h += '<div class="bloc"><h3>1. Qui joue ?</h3><div class="choix-liste" role="group" aria-label="Public">';
+        Object.keys(PUBLICS).forEach(function (k) {
+          var p = PUBLICS[k];
+          h += '<button class="choix" type="button" data-public="' + k + '" aria-pressed="' + (config.public === k) + '">' +
+            '<span class="ic" aria-hidden="true">' + p.ico + '</span><span><b>' + esc(p.nom) + '</b><small>' + esc(p.desc) + '</small></span></button>';
+        });
+        h += '</div></div>';
+        h += blocFacon() + blocChrono();
+      }
       if (config.mode === 'creer') {
         h += '<div class="bloc"><h3>4. Votre prénom</h3><div class="noms"><label><span class="pion" aria-hidden="true">' + PIONS[0] + '</span>' +
           '<input id="monNom" type="text" maxlength="24" value="' + esc(config.nom) + '" placeholder="Votre prénom" autocomplete="given-name"></label></div>' +
@@ -453,11 +472,112 @@
     on('moins', function () { changerNb(-1); });
     on('plus', function () { changerNb(1); });
     on('btnJouer', demarrerLocal);
+    on('btnDefi', function () { ecranDefi(null, ''); });
+    on('btnDefiQuitter', function () { config.defi = null; config.coop = false; config.chrono = 60; ecranAccueil(); });
     on('btnCreer', creerEnLigne);
     on('btnRejoindre', function () { lireChamps(); rejoindre(config.code, config.nom); });
     on('btnReprendre', function () { reprendre(sauvee); });
     on('btnOublier', function () { oublier(); ecranAccueil(); });
     on('btnRevenir', function () { rejoindre(client.code, client.nom); });
+  }
+  /* ───────── Défi inter-crèches ───────── */
+  var clientDb = null;
+  async function rpcDefi(nom, args) {
+    if (!clientDb) { await chargerLib(); clientDb = window.supabase.createClient(CFG.url, CFG.key); }
+    var r = await clientDb.rpc(nom, args);
+    if (r.error) throw new Error(r.error.message);
+    return r.data;
+  }
+  function dateFr(d) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+  function blocDefi() {
+    if (config.defi) {
+      var d = config.defi;
+      return '<div class="bloc"><h3>🏆 ' + esc(d.titre) + '</h3><p>Crèche : <b>' + esc(d.creche) + '</b>. Partie <b>en collaboration</b>, 1 min par question, ' +
+        'même tirage pour toutes les crèches. <b>Une seule partie compte par crèche</b> : jouez-la avec l\'équipe réunie (au moins ' + d.nb_min + ' participant·es), ' +
+        'jusqu\'au ' + esc(dateFr(d.fin)) + '.</p><div class="actions" style="margin-top:10px"><button class="bt bt-second" id="btnDefiQuitter" type="button">Quitter le défi</button></div></div>';
+    }
+    if (!CFG || MODE_TEST) return '';
+    return '<div class="bloc"><h3>🏆 Défi inter-crèches</h3><p>Vous avez reçu un code de défi ? Votre crèche joue quand elle le peut pendant la période du défi.</p>' +
+      '<div class="actions" style="margin-top:10px"><button class="bt" id="btnDefi" type="button">🏆 <span>Jouer pour le défi</span></button></div></div>';
+  }
+  /* d = défi ouvert par son code (étape 2 : choix de la crèche) ; sinon saisie du code */
+  async function ecranDefi(d, erreur) {
+    btnFin.hidden = true;
+    var h = '<section class="accueil"><div class="big" aria-hidden="true">🏆</div><h2>Défi inter-crèches</h2>' +
+      (erreur ? '<div class="bloc erreur" role="alert">⚠ ' + esc(erreur) + '</div>' : '');
+    if (!d) {
+      h += '<div class="bloc"><div class="noms"><label>Code du défi <input id="codeDefi" type="text" maxlength="12" autocapitalize="characters" autocomplete="off" ' +
+        'style="text-transform:uppercase;letter-spacing:3px;font-weight:800"></label></div></div>' +
+        '<div class="actions"><button class="bt bt-gros" id="btnDefiOk" type="button">Continuer</button><button class="bt bt-second" id="btnDefiRetour" type="button">Retour</button></div></section>';
+      app.innerHTML = h;
+      on('btnDefiRetour', function () { ecranAccueil(); });
+      on('btnDefiOk', async function () {
+        var code = (document.getElementById('codeDefi').value || '').trim();
+        if (!code) { ecranDefi(null, 'Saisissez le code du défi.'); return; }
+        try {
+          var r = await rpcDefi('kk_jeu_defi_ouvrir', { p_code: code });
+          var def = r && r[0];
+          if (!def) { ecranDefi(null, 'Code inconnu : vérifiez-le auprès de la direction.'); return; }
+          if (!def.ouvert) { ecranDefi(null, 'Ce défi n\'est ouvert que du ' + dateFr(def.debut) + ' au ' + dateFr(def.fin) + '.'); return; }
+          def.code = code;
+          var cl = await rpcDefi('kk_jeu_defi_classement', { p_code: code });
+          def.dejaJoue = (cl || []).filter(function (x) { return x.joue; }).map(function (x) { return x.creche; });
+          ecranDefi(def, '');
+        } catch (e) { ecranDefi(null, 'Impossible de joindre le serveur (' + e.message + ').'); }
+      });
+      return;
+    }
+    h += '<div class="bloc"><h3>' + esc(d.titre) + '</h3><p>Du ' + esc(dateFr(d.debut)) + ' au ' + esc(dateFr(d.fin)) + '. Quelle est votre crèche ?</p><div class="choix-liste" role="group" aria-label="Crèche">' +
+      d.creches.map(function (c, i) {
+        var fait = d.dejaJoue.indexOf(c) >= 0;
+        return '<button class="choix" type="button" data-creche="' + i + '"' + (fait ? ' disabled' : '') + '><span class="ic" aria-hidden="true">' + (fait ? '✅' : '🏠') + '</span>' +
+          '<span><b>' + esc(c) + '</b>' + (fait ? '<small>A déjà joué pour ce défi</small>' : '') + '</span></button>';
+      }).join('') + '</div></div><div class="actions"><button class="bt bt-second" id="btnDefiRetour" type="button">Retour</button></div></section>';
+    app.innerHTML = h;
+    on('btnDefiRetour', function () { ecranDefi(null, ''); });
+    app.querySelectorAll('[data-creche]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        config.defi = { id: d.id, titre: d.titre, graine: d.graine, code: d.code, creche: d.creches[+b.getAttribute('data-creche')], nb_min: d.nb_min, fin: d.fin };
+        config.coop = true; config.public = 'equipe'; config.chrono = 60;
+        ecranAccueil();
+      });
+    });
+  }
+  function defiClassementHtml(rows) {
+    var medailles = ['🥇', '🥈', '🥉'], rang = 0;
+    return '<table class="classement"><thead><tr><th scope="col">Rang</th><th scope="col">Crèche</th><th scope="col">Case</th><th scope="col">Réponses justes</th><th scope="col">Participant·es</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        if (!r.joue) return '<tr><td>—</td><td>' + esc(r.creche) + '</td><td colspan="3" style="color:var(--muted)">n\'a pas encore joué</td></tr>';
+        rang++;
+        return '<tr' + (rang === 1 ? ' class="premier"' : '') + '><td>' + (medailles[rang - 1] || rang) + '</td><td>' + esc(r.creche) + '</td><td>' + (r.victoire ? '🌳 arrivée' : r.pos + '/' + FIN) + '</td>' +
+          '<td>' + (r.total ? r.ok + '/' + r.total : '—') + '</td><td>' + r.nb_joueurs + '</td></tr>';
+      }).join('') + '</tbody></table>';
+  }
+  function blocDefiBilan() {
+    var d = etat.defi;
+    if (!d) return '';
+    if (!estAnimateur()) return '<div class="bloc"><h3>🏆 ' + esc(d.titre) + '</h3><p>L\'animateur·rice envoie le résultat de ' + esc(d.creche) + ' pour le défi.</p></div>';
+    return '<div class="bloc" id="defiBloc"><h3>🏆 ' + esc(d.titre) + ' · ' + esc(d.creche) + '</h3>' +
+      '<p>Envoyez le résultat pour qu\'il compte. <b>Une seule partie est comptée par crèche</b> : vérifiez que c\'est bien la partie à retenir, et envoyez-la avant de lancer une nouvelle partie.</p>' +
+      '<div class="noms"><label>Professionnel·les ayant participé (au moins ' + d.nb_min + ') <input id="defiNb" type="number" min="1" max="30" value="' + Math.max(d.nb_min, etat.joueurs.length) + '"></label></div>' +
+      '<div class="actions" style="margin-top:10px"><button class="bt bt-gros" id="btnDefiEnvoyer" type="button">📤 <span>Envoyer le résultat du défi</span></button></div></div>';
+  }
+  var MSG_DEFI = { ok: 'Résultat enregistré. Merci !', deja_enregistre: 'Le résultat de cette crèche est déjà enregistré pour ce défi.',
+    hors_periode: 'Le défi est terminé (ou pas encore ouvert).', pas_assez_de_joueurs: 'Pas assez de participant·es pour que la partie compte.',
+    code_inconnu: 'Code de défi inconnu.', creche_inconnue: 'Crèche inconnue pour ce défi.', valeurs_invalides: 'Résultat refusé (valeurs invalides).' };
+  async function defiEnvoyer() {
+    var d = etat.defi, bloc = document.getElementById('defiBloc'), btn = document.getElementById('btnDefiEnvoyer');
+    var nb = parseInt((document.getElementById('defiNb') || {}).value, 10) || 0;
+    var sum = function (k) { return etat.joueurs.reduce(function (t, x) { return t + (x[k] || 0); }, 0); };
+    btn.disabled = true;
+    try {
+      var rep = await rpcDefi('kk_jeu_defi_enregistrer', { p_code: d.code, p_creche: d.creche, p_nb_joueurs: nb, p_ok: sum('ok'), p_total: sum('total'),
+        p_pos: Math.min(FIN, etat.joueurs[0].pos), p_victoire: !!etat.victoire, p_tours: etat.nbTours, p_feuilles: sum('feuilles') });
+      var msg = MSG_DEFI[rep] || ('Réponse inattendue : ' + rep);
+      var cl = (rep === 'ok' || rep === 'deja_enregistre') ? await rpcDefi('kk_jeu_defi_classement', { p_code: d.code }) : null;
+      bloc.innerHTML = '<h3>🏆 ' + esc(d.titre) + '</h3><p>' + esc(msg) + '</p>' + (cl ? '<h3 style="margin-top:12px">Classement du défi</h3>' + defiClassementHtml(cl) : '');
+      if (!cl) btn.disabled = false;
+    } catch (e) { toast('Envoi impossible : ' + e.message); btn.disabled = false; }
   }
   function blocFacon() {
     function b(coop, ico, titre, desc) {
@@ -856,6 +976,7 @@
         gagnants.map(function (x) { return x.pion + ' ' + esc(x.nom); }).join(', ') + ' · ' + meilleur.feuilles + ' 🌿</div></div>' +
         classementHtml();
     }
+    h += blocDefiBilan();
     h += '<div class="bloc"><h3>Vos résultats par thème</h3>';
     THEMES_QUIZ.concat(['partage']).forEach(function (k) {
       var s = etat.stats[k] || { ok: 0, total: 0 };
@@ -886,6 +1007,7 @@
     app.setAttribute('data-bilan', String(etat.rev));
     on('btnRejouer', function () { fermerCanal(); oublier(); etat = null; hote = true; app.removeAttribute('data-bilan'); ecranAccueil(); });
     on('btnImprimer', function () { window.print(); });
+    on('btnDefiEnvoyer', defiEnvoyer);
     window.scrollTo(0, 0);
   }
 
