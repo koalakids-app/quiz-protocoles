@@ -9,6 +9,15 @@
 -- À appliquer dans le projet QUIZ (phbcqxjzobzwuzetgbem), dans l'éditeur SQL,
 -- UNE PARTIE À LA FOIS (l'éditeur s'arrête à la première erreur sans la montrer).
 -- Les quatre parties sont relançables.
+--
+-- NOTE (décembre 2026) : ce fichier est HISTORIQUE. L'enregistrement d'une partie unique
+-- par crèche (table `jeu_defis_resultats`, fonctions `kk_jeu_defi_enregistrer` et
+-- `kk_jeu_defi_classement` de la version initiale) a été remplacé par un tour par membre
+-- (`sql/jeu_defi_tours.sql`) puis retiré de la base. Ne pas rejouer les parties 3 et 4 ni
+-- la table `jeu_defis_resultats` de la partie 1 sur la base actuelle : elles recréeraient
+-- l'ancien enregistrement, devenu inutile. Pour une base neuve, appliquer dans l'ordre :
+-- partie 1 (table `jeu_defis` seulement), partie 2, `sql/jeu_defi_effectifs.sql`
+-- (parties 1 et 2), puis `sql/jeu_defi_tours.sql`.
 -- ============================================================================
 
 
