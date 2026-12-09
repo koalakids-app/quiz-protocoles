@@ -3,7 +3,7 @@
 -- Source : règlement intérieur des crèches, version de décembre 2026.
 -- Même format que les autres quiz de validation : mode « score », corrigé immédiat,
 -- seuil de réussite de 80 % (appliqué côté gestion-stock).
--- 16 questions (dont 5 à réponses multiples) qui font ressortir ce que le règlement
+-- 16 questions (dont 6 à réponses multiples) qui font ressortir ce que le règlement
 -- impose aux salariées : présence et ratio, absences, clés, tenue, relation avec les
 -- familles, signalement de maltraitance, téléphone, repas, accident, matériel, tabac et
 -- alcool, sécurité incendie, santé, procédure disciplinaire et délai de poursuite, plus un cas pratique sur le renfort à organiser
@@ -94,7 +94,7 @@ begin
   insert into public.questions(quiz_id, ordre, enonce, options, reponses, multi)
   select qid, v.ordre, v.enonce, v.options, v.reponses, v.multi
   from (values
-  (15, $kk$Il y a 12 enfants dans la crèche. Une salariée se sent mal et doit aller chez le médecin. Si elle part, il ne reste qu'une seule professionnelle pour la fermeture, car les deux autres terminent à 14 h 30 et à 15 h 30. Que doit faire la direction ?$kk$, $kk$["Demander à la salariée de tenir jusqu'à la fin de la journée : on ne quitte pas son poste en cours de service, quel que soit son état.", "La laisser partir et confier les 12 enfants à la dernière professionnelle, qui gérera seule jusqu'à la fermeture.", "Organiser sans attendre un renfort (remplaçante, collègue ou direction comptée dans le ratio) pour que le ratio soit respecté à chaque instant, et libérer la salariée dès qu'il est en place.", "Annoncer aux parents que la crèche fermera plus tôt, pour ne pas avoir à chercher de renfort."]$kk$::jsonb, '[2]'::jsonb, false)
+  (15, $kk$Il y a 12 enfants dans la crèche. Une salariée se sent mal et doit aller chez le médecin. Si elle part, il ne reste qu'une seule professionnelle pour la fermeture, car les deux autres terminent à 14 h 30 et à 15 h 30. Quelles solutions respectent le règlement et le ratio ? (plusieurs réponses)$kk$, $kk$["La salariée malade reste jusqu'à ce qu'il ne reste plus que 3 enfants : une professionnelle diplômée peut alors être seule avec eux (jusqu'au 31 août 2027).", "La direction demande à l'une des deux salariées restantes de prolonger sa journée jusqu'à ce qu'il ne reste plus que 3 enfants.", "La direction sollicite le réseau pour qu'une professionnelle vienne en renfort.", "La salariée part tout de suite et la dernière professionnelle reste seule jusqu'à la fermeture, même s'il y a encore 12 enfants.", "La direction prévient les parents que la crèche fermera plus tôt, sans chercher d'autre solution d'organisation."]$kk$::jsonb, '[0, 1, 2]'::jsonb, true)
   ) as v(ordre, enonce, options, reponses, multi)
   where not exists (select 1 from public.questions q where q.quiz_id = qid and q.ordre = v.ordre);
 end
