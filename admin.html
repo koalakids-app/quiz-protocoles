@@ -558,6 +558,9 @@ const objetSemaine=(n,unique)=>'Parcours quiz, semaine '+n+(unique?'':' : {quiz}
 const messageSemaine=sem=>sem.unique?modeleSemaineUnique(sem.n,sem.dates):modeleSemaine(sem.n,sem.dates);
 /* Quiz d'un thème : par son titre « Thème N — … », comme le planning de Mon espace
    (js/planning-quiz.js dans gestion-stock). Les deux doivent retrouver les mêmes quiz. */
+/* Quiz noté de la semaine 9 (rattrapage) : le règlement intérieur, retrouvé par son titre exact. */
+const TITRE_REGLEMENT='Quiz : règlement intérieur, les obligations des salariées';
+function quizReglement(){return quizzes.find(q=>q.titre===TITRE_REGLEMENT)||null;}
 function quizDuTheme(bloc,t){
   const re=new RegExp('^Th[èe]me\\s+'+t+'\\b','i');
   return quizzes.find(q=>re.test(q.titre||''))||null;
@@ -576,7 +579,9 @@ async function loadParcours(){
 }
 function renderParcours(){
   const semaines=PLAN_PARCOURS.map(w=>({...w,qp:quizDuTheme('pedagogie',w.ped),qr:quizDuTheme('protocoles',w.pro)}));
+  const qReg=quizReglement();
   const tous=semaines.flatMap(w=>[w.qp,w.qr]).filter(Boolean);
+  const tousSuivi=qReg?tous.concat(qReg):tous;
   const manquants=semaines.reduce((a,w)=>a+(w.qp?0:1)+(w.qr?0:1),0);
   const brouillons=tous.filter(q=>!q.publie);
   const nbRes=id=>parcRes.filter(r=>r.quiz_id===id).length;
@@ -593,9 +598,11 @@ function renderParcours(){
       </div></div>`;}).join('');
   const rattrapage=`<div class="question-card" style="margin-bottom:12px">
     <h3 style="font-size:16px;font-weight:700">Semaine 9 <span style="font-weight:500;color:var(--text-muted);font-size:13px">· 21 – 24 déc. (ven. 25 déc. férié)</span></h3>
-    <p style="font-size:13px;color:var(--text-muted);margin-top:6px">Rattrapage et bilan : pas de nouveau quiz. Les personnes en retard se repèrent dans le tableau de suivi ci-dessous. Relancez-les quiz par quiz (« Envoyer par mail », puis « Relancer »).</p></div>`;
+    <p style="font-size:13px;color:var(--text-muted);margin-top:6px">Rattrapage et bilan : pas de nouveau quiz « Thème ». Les personnes en retard se repèrent dans le tableau de suivi ci-dessous. Relancez-les quiz par quiz (« Envoyer par mail », puis « Relancer »).</p>
+    ${qReg?`<div style="font-size:13px;margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><span style="color:var(--text-muted)">Règlement intérieur :</span> <b>${esc(qReg.titre)}</b> <span style="color:${qReg.publie?'var(--success-text)':'var(--danger-text)'};font-weight:700">${qReg.publie?'● publié':'○ brouillon'}</span> <span style="color:var(--text-light)">· ${nbRes(qReg.id)} résultat${nbRes(qReg.id)>1?'s':''}</span></span>
+      <button class="btn primary" style="padding:7px 14px;font-size:13px" onclick="envoyerReglement()" ${qReg.publie?'':'disabled title="Le quiz doit être publié."'}>✉ Envoyer le quiz</button></div>`:'<p style="font-size:13px;color:var(--danger-text);font-weight:700;margin-top:8px">⚠ Quiz du règlement intérieur introuvable.</p>'}</div>`;
   // Suivi : une ligne par personne, une case par semaine (✔ = les deux quiz passés, ½ = un seul).
-  const parQuiz={};tous.forEach(q=>{parQuiz[q.id]=true;});
+  const parQuiz={};tousSuivi.forEach(q=>{parQuiz[q.id]=true;});
   const pers={};
   parcRes.filter(r=>parQuiz[r.quiz_id]).forEach(r=>{
     const k=cleP(r);const p=pers[k]=pers[k]||{prenom:r.prenom,nom:r.nom,creche:r.creche||'',ids:new Set(),ref:'',pcts:[]};
@@ -615,20 +622,24 @@ function renderParcours(){
     const c=n===2?['✔','var(--success-text)']:n===1?['½','var(--orange)']:['·','var(--text-light)'];
     return `<td style="padding:7px 6px;text-align:center;font-weight:700;color:${c[1]}">${c[0]}</td>`;
   };
+  const caseReglement=(p,q)=>{
+    const ok=q&&p.ids.has(q.id);
+    return `<td style="padding:7px 6px;text-align:center;font-weight:700;color:${ok?'var(--success-text)':'var(--text-light)'}" title="Quiz du règlement intérieur">${ok?'✔':'·'}</td>`;
+  };
   const tauxCase=p=>{
     if(!p.pcts.length)return '<td style="padding:7px 10px;text-align:center;color:var(--text-light)" title="Aucun résultat exploitable">—</td>';
     const m=Math.round(p.pcts.reduce((a,b)=>a+b,0)/p.pcts.length);
     return `<td style="padding:7px 10px;text-align:center;font-weight:700;color:${m>=80?'var(--success-text)':m>=60?'var(--purple)':'var(--danger-text)'}">${m}%</td>`;
   };
   const suivi=liste.length?`<div class="question-card" style="padding:0;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
-    <tr style="border-bottom:2px solid var(--border)"><th style="padding:8px 12px;text-align:left">Personne</th>${semaines.map(w=>`<th style="padding:8px 6px">S${w.n}</th>`).join('')}<th style="padding:8px 10px;white-space:nowrap" title="Quiz notés : moyenne des notes. Quiz « profil » (sans note) : part des axes en « point d'appui »">Taux de réussite</th></tr>
-    ${liste.map(p=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px">${p.ref?`<a href="https://koalakids-app.github.io/gestion-stock/employes.html?employe=${encodeURIComponent(p.ref)}" target="_blank" rel="noopener" style="color:var(--purple);font-weight:700" title="Ouvrir la fiche">${esc(p.prenom)} ${esc(p.nom)}</a>`:`<b>${esc(p.prenom)} ${esc(p.nom)}</b>`}${p.creche?'<br><span style="font-size:12px;color:var(--text-muted)">'+esc(p.creche)+'</span>':''}</td>${semaines.map(w=>case_(p,w)).join('')}${tauxCase(p)}</tr>`).join('')}
+    <tr style="border-bottom:2px solid var(--border)"><th style="padding:8px 12px;text-align:left">Personne</th>${semaines.map(w=>`<th style="padding:8px 6px">S${w.n}</th>`).join('')}<th style="padding:8px 6px" title="Quiz du règlement intérieur (rattrapage)">S9</th><th style="padding:8px 10px;white-space:nowrap" title="Quiz notés : moyenne des notes. Quiz « profil » (sans note) : part des axes en « point d'appui »">Taux de réussite</th></tr>
+    ${liste.map(p=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px">${p.ref?`<a href="https://koalakids-app.github.io/gestion-stock/employes.html?employe=${encodeURIComponent(p.ref)}" target="_blank" rel="noopener" style="color:var(--purple);font-weight:700" title="Ouvrir la fiche">${esc(p.prenom)} ${esc(p.nom)}</a>`:`<b>${esc(p.prenom)} ${esc(p.nom)}</b>`}${p.creche?'<br><span style="font-size:12px;color:var(--text-muted)">'+esc(p.creche)+'</span>':''}</td>${semaines.map(w=>case_(p,w)).join('')}${caseReglement(p,qReg)}${tauxCase(p)}</tr>`).join('')}
     </table></div>`
     :'<div class="question-card"><p style="font-size:13px;color:var(--text-muted)">Aucun résultat pour l\'instant sur les quiz du parcours.</p></div>';
   app().innerHTML=`
     ${tabs('parcours')}
     <h2 style="font-size:20px;color:var(--purple);margin-bottom:.25rem">Parcours quiz</h2>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem">16 quiz, deux par semaine, du 26 octobre au 18 décembre 2026.</p>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem">16 quiz, deux par semaine, du 26 octobre au 18 décembre 2026, puis le quiz du règlement intérieur en semaine 9 (rattrapage).</p>
     ${parcErr?`<div class="question-card" style="color:var(--danger-text);font-size:13px">⚠ ${esc(parcErr)}</div>`:''}
     ${manquants?`<div class="question-card" style="font-size:13px"><b style="color:var(--danger-text)">⚠ ${manquants} quiz du planning sont introuvables.</b> Un quiz est reconnu à son titre, qui doit commencer par « Thème N » (comme dans Mon espace).</div>`:''}
     ${brouillons.length?`<div class="question-card" style="font-size:13px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
@@ -651,6 +662,11 @@ async function publierParcours(){
   const{error}=await db.from('quiz').update({publie:true}).in('id',tous.map(q=>q.id));
   if(error)return alert('Erreur : '+error.message);
   loadParcours();
+}
+async function envoyerReglement(){
+  const q=quizReglement();
+  if(!q||!q.publie)return alert('Le quiz du règlement intérieur doit exister et être publié.');
+  await openEnvoi('quiz',q.id);
 }
 async function envoyerSemaine(n){
   const w=PLAN_PARCOURS.find(x=>x.n===n);if(!w)return;
