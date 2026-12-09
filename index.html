@@ -404,6 +404,8 @@ function renderQuiz(){
     const good=isMulti?q.reponses.map(x=>q.options[x]).join(' — '):q.options[q.reponses[0]];
     const lbl=isMulti?'Les bonnes réponses sont':'La bonne réponse est';
     fb=`<div class="feedback show ${ok?'ok':'ko'}"><span>${ok?'✓':'✗'}</span><span>${ok?'Bonne réponse !':lbl+' : <strong>'+esc(good)+'</strong>'}</span></div>`;
+    /* Extrait du texte de référence (ex. règlement intérieur), affiché que la réponse soit bonne ou fausse. */
+    if(q.extrait)fb+=`<div style="margin-top:10px;padding:10px 14px;border-radius:var(--radius);background:#f6f6f8;border:1px solid var(--border);font-size:13px;line-height:1.55;color:var(--text)"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--purple);margin-bottom:4px">Extrait du règlement intérieur</div>${esc(q.extrait)}</div>`;
   }
 
   const btnLabel=isAnswered?(isLast?'Voir mes résultats →':'Suivant →'):'Valider';
