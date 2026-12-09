@@ -767,14 +767,63 @@ function renderJeu(){
   app().innerHTML=`${tabs('jeu')}
   <div style="max-width:1100px;margin:0 auto">
     <h2 style="font-size:20px;color:var(--purple);margin-bottom:.25rem">Le Sentier du Koala</h2>
-    <p style="font-size:14px;color:var(--text-muted);margin-bottom:.75rem">Jeu de société pour les équipes et les parents : développement de l\u2019enfant, pédagogie, protocoles, relation aux familles. À animer sur une tablette lors d\u2019une formation ou d\u2019un atelier parents. Aucun compte n\u2019est nécessaire pour jouer et rien n\u2019est enregistré.</p>
+    <p style="font-size:14px;color:var(--text-muted);margin-bottom:.75rem">Jeu de société pour les équipes et les parents : développement de l\u2019enfant, pédagogie, protocoles, relation aux familles. À animer sur une tablette lors d\u2019une formation ou d\u2019un atelier parents. Aucun compte n\u2019est nécessaire pour jouer ; une partie n\u2019est enregistrée que si elle est envoyée pour un défi inter-crèches.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:.75rem">
       <a class="btn purple" href="${url}" target="_blank" rel="noopener">Ouvrir en plein écran</a>
       <button class="btn" onclick="jeuCopierLien()">Copier le lien à envoyer</button>
       <span id="jeu-msg" class="save-status"></span>
     </div>
+    <div id="jeu-defis" style="margin-bottom:1rem"></div>
     <iframe src="jeu-societe.html?integre=1" title="Le Sentier du Koala" style="width:100%;height:78vh;min-height:560px;border:2px solid var(--border,#E7E0F2);border-radius:14px;background:#fff"></iframe>
   </div>`;
+  jeuDefisCharger();
+}
+/* Défis inter-crèches du mois : création, classement, remise à zéro d'une crèche (tables jeu_defis*, sql/jeu_defi_mensuel.sql) */
+async function jeuDefisCharger(){
+  const box=document.getElementById('jeu-defis');if(!box)return;
+  const[d,r]=await Promise.all([db.from('jeu_defis').select('*').order('debut',{ascending:false}),db.from('jeu_defis_resultats').select('*')]);
+  if(d.error){box.innerHTML=`<div class="card" style="padding:12px;font-size:14px">Défis inter-crèches : tables non installées (appliquer <b>sql/jeu_defi_mensuel.sql</b>, une partie à la fois). <small>${esc(d.error.message)}</small></div>`;return;}
+  const res=r.data||[],fr=x=>x?x.split('-').reverse().join('/'):'';
+  const lien=new URL('jeu-societe.html',location.href).href;
+  const code=Math.random().toString(36).slice(2,8).toUpperCase();
+  box.innerHTML=`<div class="card" style="padding:14px"><h3 style="color:var(--purple);margin-bottom:6px">🏆 Défi inter-crèches du mois</h3>
+    <p style="font-size:13px;color:var(--text-muted);margin-bottom:10px">Chaque crèche joue une partie en collaboration pendant la période, avec le même tirage. Donnez aux référentes le <b>code</b> et le lien du jeu : <a href="${lien}" target="_blank" rel="noopener">${esc(lien)}</a>. Classement : case atteinte, puis % de bonnes réponses, puis nombre de tours.</p>
+    ${(d.data||[]).map(x=>{
+      const rs=res.filter(y=>y.defi_id===x.id).sort((a,b)=>(b.victoire-a.victoire)||(b.pos-a.pos)||((b.ok/(b.total||1))-(a.ok/(a.total||1)))||(a.tours-b.tours));
+      const att=x.creches.filter(c=>!rs.some(y=>y.creche===c));
+      return `<div style="border:1px solid var(--border,#E7E0F2);border-radius:10px;padding:10px;margin-bottom:8px">
+        <b>${esc(x.titre)}</b> · du ${fr(x.debut)} au ${fr(x.fin)} · code <b style="letter-spacing:2px">${esc(x.code)}</b> · ${x.nb_min} participant·es min.
+        <button class="btn" style="float:right" onclick="jeuDefiSupprimer('${x.id}')">Supprimer le défi</button>
+        <table style="width:100%;font-size:13px;margin-top:6px;border-collapse:collapse"><tr style="text-align:left"><th>Rang</th><th>Crèche</th><th>Case</th><th>Réponses justes</th><th>Tours</th><th>Particip.</th><th></th></tr>
+        ${rs.map((y,i)=>`<tr><td>${i+1}</td><td>${esc(y.creche)}</td><td>${y.victoire?'arrivée':y.pos+'/41'}</td><td>${y.ok}/${y.total}</td><td>${y.tours}</td><td>${y.nb_joueurs}</td><td><button class="btn" onclick="jeuDefiRejouer('${y.id}')" title="Efface ce résultat : la crèche pourra rejouer">Remettre à zéro</button></td></tr>`).join('')}</table>
+        ${att.length?`<div style="font-size:13px;color:var(--text-muted);margin-top:4px">Pas encore joué : ${att.map(esc).join(', ')}</div>`:''}</div>`;}).join('')||'<p style="font-size:13px">Aucun défi pour l’instant.</p>'}
+    <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Créer un défi</summary>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:8px">
+        <div class="form-group" style="margin:0"><label class="form-label">Titre</label><input class="form-input" id="jd-titre" placeholder="Défi de décembre"></div>
+        <div class="form-group" style="margin:0"><label class="form-label">Code (à donner aux référentes)</label><input class="form-input" id="jd-code" value="${code}"></div>
+        <div class="form-group" style="margin:0"><label class="form-label">Début</label><input class="form-input" type="date" id="jd-debut"></div>
+        <div class="form-group" style="margin:0"><label class="form-label">Fin (incluse)</label><input class="form-input" type="date" id="jd-fin"></div>
+        <div class="form-group" style="margin:0"><label class="form-label">Participant·es minimum</label><input class="form-input" type="number" min="1" value="2" id="jd-min"></div>
+      </div>
+      <div class="form-group" style="margin-top:8px"><label class="form-label">Crèches invitées (une par ligne)</label><textarea class="form-input" id="jd-creches" rows="4"></textarea></div>
+      <button class="btn purple" onclick="jeuDefiCreer()">Créer le défi</button> <span id="jd-msg" class="save-status"></span>
+    </details></div>`;
+}
+async function jeuDefiCreer(){
+  const v=id=>document.getElementById(id).value.trim(),m=document.getElementById('jd-msg');
+  const creches=v('jd-creches').split('\n').map(x=>x.trim()).filter(Boolean);
+  if(!v('jd-titre')||!v('jd-code')||!v('jd-debut')||!v('jd-fin')||creches.length<2){m.className='save-status';m.textContent='Titre, code, dates et au moins 2 crèches sont nécessaires.';return;}
+  const{error}=await db.from('jeu_defis').insert({titre:v('jd-titre'),code:v('jd-code').toUpperCase(),debut:v('jd-debut'),fin:v('jd-fin'),creches,nb_min:+v('jd-min')||2});
+  if(error){m.className='save-status';m.textContent=error.message;return;}
+  jeuDefisCharger();
+}
+async function jeuDefiRejouer(id){
+  if(!confirm('Effacer ce résultat ? La crèche pourra rejouer et renvoyer une partie.'))return;
+  await db.from('jeu_defis_resultats').delete().eq('id',id);jeuDefisCharger();
+}
+async function jeuDefiSupprimer(id){
+  if(!confirm('Supprimer ce défi et tous ses résultats ?'))return;
+  await db.from('jeu_defis').delete().eq('id',id);jeuDefisCharger();
 }
 async function jeuCopierLien(){
   const url=new URL('jeu-societe.html',location.href).href,m=document.getElementById('jeu-msg');
