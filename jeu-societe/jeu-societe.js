@@ -245,6 +245,7 @@
     if (!a || a.passer) { suivant(); return; }
     etat.nbDes = (etat.nbDes || 0) + 1;
     var valeur = 1 + Math.floor((enDefi() ? alea('de' + etat.nbDes) : Math.random()) * 6);
+    etat.defiDe = valeur;
     etat.origine = j.pos;                                  // case de départ du tour : on y revient après une mauvaise réponse
     etat.de = { valeur: valeur, roule: true, n: ((etat.de && etat.de.n) || 0) + 1 };
     maj();
@@ -259,7 +260,7 @@
     var sens = delta >= 0 ? 1 : -1;
     for (var n = Math.abs(delta); n > 0; n--) {
       var suivante = j.pos + sens;
-      if (suivante < 0 || suivante > FIN) break;
+      if (suivante < 0 || suivante > (enDefi() ? FIN - 1 : FIN)) break;   // en défi, personne n'arrive avant la fin : chacun·e a sa question
       j.pos = suivante;
       if (etat.coop) etat.joueurs.forEach(function (x) { x.pos = j.pos; });   // le groupe avance ensemble
       maj();
@@ -278,9 +279,9 @@
       if (etat.fini) return;
       if (ok) {
         j.feuilles++;
-        if (j.pos < FIN) { ajouterToast('Bonne réponse : +1 🌿 et 1 case de bonus'); await deplacer(j, 1); }
+        if (j.pos < FIN) { if (!enDefi()) ajouterToast('Bonne réponse : +1 🌿 et 1 case de bonus'); await deplacer(j, 1); }
       } else if (ok === false && etat.origine < j.pos) {
-        ajouterToast('Mauvaise réponse : retour ' + libelleCase(etat.origine));
+        if (!enDefi()) ajouterToast('Mauvaise réponse : retour ' + libelleCase(etat.origine));
         await pause(600);
         await deplacer(j, etat.origine - j.pos);
       }
@@ -342,6 +343,7 @@
     etat.carte.rep = temps ? -1 : a.i;
     var bon = !temps && ordre[a.i] === 0;
     if (!bon && etat.origine < j.pos) etat.carte.retour = etat.origine;
+    if (enDefi()) etat.defiRes = { cat: cat, id: c.id, ok: !!bon, temps: temps };
     var s = etat.stats[cat] || (etat.stats[cat] = { ok: 0, total: 0 });
     s.total++;
     j.total = (j.total || 0) + 1;
@@ -417,7 +419,7 @@
         '<label>Prénom <input id="monNom" type="text" maxlength="24" value="' + esc(config.nom) + '" placeholder="Votre prénom" autocomplete="given-name"></label></div></div>' +
         '<div class="actions"><button class="bt bt-gros" id="btnRejoindre" type="button">🔑 <span>Rejoindre</span></button></div>';
     } else {
-      if (!config.defi) {                                   // en défi : équipe, collaboration et 1 min sont imposés
+      {
         h += '<div class="bloc"><h3>1. Qui joue ?</h3><div class="choix-liste" role="group" aria-label="Public">';
         Object.keys(PUBLICS).forEach(function (k) {
           var p = PUBLICS[k];
@@ -433,7 +435,7 @@
           '<p style="font-size:13px;color:var(--muted);margin-top:8px">Vous êtes l\'animateur·rice : gardez votre téléphone ouvert pendant la partie. Les autres rejoindront avec le code à l\'écran (jusqu\'à ' + MAX_LIGNE + ' joueur·ses).</p></div>';
         h += '<div class="actions"><button class="bt bt-gros" id="btnCreer" type="button">🎉 <span>Créer la partie</span></button></div>';
       } else {
-        h += '<div class="bloc"><h3>4. ' + (config.defi ? 'Combien de professionnel·les jouent ?' : 'Combien d\'équipes ?') + '</h3><div class="nb-equipes">' +
+        h += '<div class="bloc"><h3>4. Combien d\'équipes ?</h3><div class="nb-equipes">' +
           '<button type="button" id="moins" aria-label="Une équipe de moins">−</button>' +
           '<output id="nb" aria-live="polite">' + config.nb + '</output>' +
           '<button type="button" id="plus" aria-label="Une équipe de plus">+</button></div><div class="noms" id="noms"></div></div>';
@@ -475,14 +477,15 @@
     on('plus', function () { changerNb(1); });
     on('btnJouer', demarrerLocal);
     on('btnDefi', function () { ecranDefi(null, ''); });
-    on('btnDefiQuitter', function () { config.defi = null; config.coop = false; config.chrono = 60; ecranAccueil(); });
     on('btnCreer', creerEnLigne);
     on('btnRejoindre', function () { lireChamps(); rejoindre(config.code, config.nom); });
     on('btnReprendre', function () { reprendre(sauvee); });
     on('btnOublier', function () { oublier(); ecranAccueil(); });
     on('btnRevenir', function () { rejoindre(client.code, client.nom); });
   }
-  /* ───────── Défi inter-crèches ───────── */
+  /* ───────── Défi inter-crèches ─────────
+   * Chaque membre de l'équipe joue SON tour (une question) quand ses horaires le permettent, sur le plateau commun de sa
+   * crèche. Les tours sont enregistrés (jeu_defis_tours) : la position du pion se déduit du dernier tour. */
   var clientDb = null;
   async function rpcDefi(nom, args) {
     if (!clientDb) { await chargerLib(); clientDb = window.supabase.createClient(CFG.url, CFG.key); }
@@ -492,14 +495,8 @@
   }
   function dateFr(d) { var m = /^(\d{4})-(\d\d)-(\d\d)/.exec(d || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
   function blocDefi() {
-    if (config.defi) {
-      var d = config.defi;
-      return '<div class="bloc"><h3>🏆 ' + esc(d.titre) + '</h3><p>Crèche : <b>' + esc(d.creche) + '</b>. Partie <b>en collaboration</b> : <b>chaque membre de l\'équipe répond à une question</b> (un tour chacun), 1 min par question, ' +
-        'même tirage pour toutes les crèches. <b>Une seule partie compte par crèche</b> : ' + (d.effectif ? 'toute l\'équipe doit jouer (' + d.effectif + ' personnes)' : 'jouez-la avec l\'équipe réunie (au moins ' + d.nb_min + ' participant·es)') +
-        ', jusqu\'au ' + esc(dateFr(d.fin)) + '.</p><div class="actions" style="margin-top:10px"><button class="bt bt-second" id="btnDefiQuitter" type="button">Quitter le défi</button></div></div>';
-    }
     if (!CFG || MODE_TEST) return '';
-    return '<div class="bloc"><h3>🏆 Défi inter-crèches</h3><p>Vous avez reçu un code de défi ? Votre crèche joue quand elle le peut pendant la période du défi.</p>' +
+    return '<div class="bloc"><h3>🏆 Défi inter-crèches</h3><p>Vous avez reçu un code de défi ? Chacun·e joue son tour quand ses horaires le permettent, sur le plateau commun de la crèche.</p>' +
       '<div class="actions" style="margin-top:10px"><button class="bt" id="btnDefi" type="button">🏆 <span>Jouer pour le défi</span></button></div></div>';
   }
   /* d = défi ouvert par son code (étape 2 : choix de la crèche) ; sinon saisie du code */
@@ -522,8 +519,6 @@
           if (!def) { ecranDefi(null, 'Code inconnu : vérifiez-le auprès de la direction.'); return; }
           if (!def.ouvert) { ecranDefi(null, 'Ce défi n\'est ouvert que du ' + dateFr(def.debut) + ' au ' + dateFr(def.fin) + '.'); return; }
           def.code = code;
-          var cl = await rpcDefi('kk_jeu_defi_classement', { p_code: code });
-          def.dejaJoue = (cl || []).filter(function (x) { return x.joue; }).map(function (x) { return x.creche; });
           ecranDefi(def, '');
         } catch (e) { ecranDefi(null, 'Impossible de joindre le serveur (' + e.message + ').'); }
       });
@@ -531,9 +526,7 @@
     }
     h += '<div class="bloc"><h3>' + esc(d.titre) + '</h3><p>Du ' + esc(dateFr(d.debut)) + ' au ' + esc(dateFr(d.fin)) + '. Quelle est votre crèche ?</p><div class="choix-liste" role="group" aria-label="Crèche">' +
       d.creches.map(function (c, i) {
-        var fait = d.dejaJoue.indexOf(c) >= 0;
-        return '<button class="choix" type="button" data-creche="' + i + '"' + (fait ? ' disabled' : '') + '><span class="ic" aria-hidden="true">' + (fait ? '✅' : '🏠') + '</span>' +
-          '<span><b>' + esc(c) + '</b>' + (fait ? '<small>A déjà joué pour ce défi</small>' : '') + '</span></button>';
+        return '<button class="choix" type="button" data-creche="' + i + '"><span class="ic" aria-hidden="true">🏠</span><span><b>' + esc(c) + '</b></span></button>';
       }).join('') + '</div></div><div class="actions"><button class="bt bt-second" id="btnDefiRetour" type="button">Retour</button></div></section>';
     app.innerHTML = h;
     on('btnDefiRetour', function () { ecranDefi(null, ''); });
@@ -541,49 +534,115 @@
       b.addEventListener('click', function () {
         var cr = d.creches[+b.getAttribute('data-creche')], eff = +((d.effectifs || {})[cr]) || 0;
         config.defi = { id: d.id, titre: d.titre, graine: d.graine, code: d.code, creche: cr, nb_min: d.nb_min, fin: d.fin, effectif: eff };
-        if (eff) config.nb = Math.max(2, Math.min(MAX_LIGNE, eff));
         config.coop = true; config.public = 'equipe'; config.chrono = 60;
-        ecranAccueil();
+        ecranTourDefi('');
       });
     });
   }
-  function defiClassementHtml(rows) {
+  /* Tableau de suivi du défi : seules les crèches au complet sont classées (% de bonnes réponses, puis case) */
+  function defiSuiviHtml(rows) {
     var medailles = ['🥇', '🥈', '🥉'], rang = 0;
-    return '<table class="classement"><thead><tr><th scope="col">Rang</th><th scope="col">Crèche</th><th scope="col">Case</th><th scope="col">Réponses justes</th><th scope="col">Participation</th></tr></thead><tbody>' +
+    return '<table class="classement"><thead><tr><th scope="col">Rang</th><th scope="col">Crèche</th><th scope="col">Plateau</th><th scope="col">Réponses justes</th><th scope="col">A joué</th></tr></thead><tbody>' +
       rows.map(function (r) {
-        if (!r.joue) return '<tr><td>—</td><td>' + esc(r.creche) + '</td><td colspan="3" style="color:var(--muted)">n\'a pas encore joué</td></tr>';
+        var part = r.nb_tours + (r.effectif ? '/' + r.effectif : '');
+        if (!r.nb_tours) return '<tr><td>—</td><td>' + esc(r.creche) + '</td><td colspan="3" style="color:var(--muted)">n\'a pas encore commencé</td></tr>';
+        var pct = r.total ? r.ok + '/' + r.total : '—';
+        if (!r.complet) return '<tr><td>…</td><td>' + esc(r.creche) + '</td><td>' + r.pos + '/' + FIN + '</td><td>' + pct + '</td><td>' + part + ' · en cours</td></tr>';
         rang++;
-        return '<tr' + (rang === 1 ? ' class="premier"' : '') + '><td>' + (medailles[rang - 1] || rang) + '</td><td>' + esc(r.creche) + '</td><td>' + (r.victoire ? '🌳 arrivée' : r.pos + '/' + FIN) + '</td>' +
-          '<td>' + (r.total ? r.ok + '/' + r.total : '—') + '</td><td>' + r.nb_joueurs + (r.effectif ? '/' + r.effectif : '') + '</td></tr>';
+        return '<tr' + (rang === 1 ? ' class="premier"' : '') + '><td>' + (medailles[rang - 1] || rang) + '</td><td>' + esc(r.creche) + '</td><td>' + r.pos + '/' + FIN + '</td><td>' + pct + '</td><td>' + part + ' ✓</td></tr>';
       }).join('') + '</tbody></table>';
   }
-  function blocDefiBilan() {
-    var d = etat.defi;
-    if (!d) return '';
-    if (!estAnimateur()) return '<div class="bloc"><h3>🏆 ' + esc(d.titre) + '</h3><p>L\'animateur·rice envoie le résultat de ' + esc(d.creche) + ' pour le défi.</p></div>';
-    return '<div class="bloc" id="defiBloc"><h3>🏆 ' + esc(d.titre) + ' · ' + esc(d.creche) + '</h3>' +
-      '<p>Envoyez le résultat pour qu\'il compte. <b>Une seule partie est comptée par crèche</b> : vérifiez que c\'est bien la partie à retenir, et envoyez-la avant de lancer une nouvelle partie.</p>' +
-      '<p><b>' + etat.joueurs.length + ' participant·es</b>' + (d.effectif ? ' sur ' + d.effectif + ' dans l\'équipe.' : '.') + '</p>' +
-      (d.effectif && etat.joueurs.length < d.effectif ? '<p style="color:#b3261e;font-weight:700">Tout le monde n\'a pas joué : l\'envoi est refusé tant que l\'équipe n\'est pas au complet. Relancez une partie avec toute l\'équipe, ou demandez à la direction d\'ajuster l\'effectif.</p>' : '') +
-      '<div class="actions" style="margin-top:10px"><button class="bt bt-gros" id="btnDefiEnvoyer" type="button">📤 <span>Envoyer le résultat du défi</span></button></div></div>';
-  }
-  var MSG_DEFI = { ok: 'Résultat enregistré. Merci !', deja_enregistre: 'Le résultat de cette crèche est déjà enregistré pour ce défi.',
-    effectif_incomplet: 'Tout le monde n\'a pas joué : l\'effectif de la crèche n\'est pas atteint. Rejouez avec toute l\'équipe ou demandez à la direction d\'ajuster l\'effectif.',
-    hors_periode: 'Le défi est terminé (ou pas encore ouvert).', pas_assez_de_joueurs: 'Pas assez de participant·es pour que la partie compte.',
-    code_inconnu: 'Code de défi inconnu.', creche_inconnue: 'Crèche inconnue pour ce défi.', valeurs_invalides: 'Résultat refusé (valeurs invalides).' };
-  async function defiEnvoyer() {
-    var d = etat.defi, bloc = document.getElementById('defiBloc'), btn = document.getElementById('btnDefiEnvoyer');
-    var nb = etat.joueurs.length;
-    var sum = function (k) { return etat.joueurs.reduce(function (t, x) { return t + (x[k] || 0); }, 0); };
-    btn.disabled = true;
+  /* Écran « Mon tour » : état du plateau de la crèche, qui a déjà joué, prénom puis lancement du tour */
+  async function ecranTourDefi(erreur) {
+    btnFin.hidden = true;
+    var d = config.defi;
+    app.innerHTML = '<div class="accueil"><p class="sous">Chargement du défi…</p></div>';
+    var tours, suivi;
     try {
-      var rep = await rpcDefi('kk_jeu_defi_enregistrer', { p_code: d.code, p_creche: d.creche, p_nb_joueurs: nb, p_ok: sum('ok'), p_total: sum('total'),
-        p_pos: Math.min(FIN, etat.joueurs[0].pos), p_victoire: !!etat.victoire, p_tours: etat.nbTours, p_feuilles: sum('feuilles') });
-      var msg = MSG_DEFI[rep] || ('Réponse inattendue : ' + rep);
-      var cl = (rep === 'ok' || rep === 'deja_enregistre') ? await rpcDefi('kk_jeu_defi_classement', { p_code: d.code }) : null;
-      bloc.innerHTML = '<h3>🏆 ' + esc(d.titre) + '</h3><p>' + esc(msg) + '</p>' + (cl ? '<h3 style="margin-top:12px">Classement du défi</h3>' + defiClassementHtml(cl) : '');
-      if (!cl) btn.disabled = false;
-    } catch (e) { toast('Envoi impossible : ' + e.message); btn.disabled = false; }
+      tours = await rpcDefi('kk_jeu_defi_etat', { p_code: d.code, p_creche: d.creche }) || [];
+      suivi = await rpcDefi('kk_jeu_defi_suivi', { p_code: d.code }) || [];
+    } catch (e) {
+      app.innerHTML = '<section class="accueil"><div class="big" aria-hidden="true">🏆</div><div class="bloc erreur" role="alert">⚠ Impossible de joindre le serveur (' + esc(e.message) + ').</div>' +
+        '<div class="actions"><button class="bt" id="btnTourRetente" type="button">Réessayer</button><button class="bt bt-second" id="btnTourQuitter" type="button">Retour</button></div></section>';
+      on('btnTourRetente', function () { ecranTourDefi(''); });
+      on('btnTourQuitter', function () { config.defi = null; config.coop = false; ecranAccueil(); });
+      return;
+    }
+    var eff = d.effectif, caseNow = tours.length ? tours[tours.length - 1].case_apres : 0;
+    var complet = !!eff && tours.length >= eff;
+    var h = '<section class="accueil"><div class="big" aria-hidden="true">🏆</div><h2>' + esc(d.titre) + '</h2>' +
+      (erreur ? '<div class="bloc erreur" role="alert">⚠ ' + esc(erreur) + '</div>' : '') +
+      '<div class="bloc"><h3>🏠 ' + esc(d.creche) + '</h3><p>Plateau de l\'équipe : <b>case ' + caseNow + '/' + FIN + '</b>. ' +
+      '<b>' + tours.length + (eff ? '/' + eff : '') + '</b> collègue' + (tours.length > 1 ? 's ont' : ' a') + ' déjà joué' +
+      (tours.length ? ' (' + tours.map(function (t) { return esc(t.joueur); }).join(', ') + ')' : '') + '.</p>' +
+      '<p style="font-size:13px;color:var(--muted);margin-top:6px">Chacun·e joue <b>une seule fois</b> : un lancer de dé et une question (1 min), quand vos horaires le permettent, jusqu\'au ' + esc(dateFr(d.fin)) + '. ' +
+      'Les bonnes réponses seront communiquées à la fin du défi.</p></div>';
+    if (complet) h += '<div class="bloc"><h3>✅ L\'équipe est au complet</h3><p>Tout le monde a joué : merci ! Voici le classement du défi.</p></div>';
+    else h += '<div class="bloc"><h3>À vous de jouer</h3><div class="noms"><label>Votre prénom <input id="prenomDefi" type="text" maxlength="24" autocomplete="given-name"></label></div></div>' +
+      '<div class="actions"><button class="bt bt-gros" id="btnTourJouer" type="button">🎲 <span>Jouer mon tour</span></button></div>';
+    h += '<div class="bloc"><h3>Suivi du défi</h3>' + defiSuiviHtml(suivi) + '</div>' +
+      '<div class="actions"><button class="bt bt-second" id="btnTourQuitter" type="button">Quitter le défi</button></div></section>';
+    app.innerHTML = h;
+    on('btnTourQuitter', function () { config.defi = null; config.coop = false; ecranAccueil(); });
+    on('btnTourJouer', function () {
+      var nom = (document.getElementById('prenomDefi').value || '').trim();
+      if (!nom) { ecranTourDefi('Saisissez votre prénom.'); return; }
+      if (tours.some(function (t) { return t.joueur.toLowerCase() === nom.toLowerCase(); })) { ecranTourDefi(nom + ' a déjà joué pour ce défi.'); return; }
+      demarrerTourDefi(nom, tours);
+    });
+  }
+  function demarrerTourDefi(nom, tours) {
+    var d = config.defi, rang = tours.length + 1, caseAvant = tours.length ? tours[tours.length - 1].case_apres : 0, vus = {};
+    tours.forEach(function (t) { (vus[t.cat] = vus[t.cat] || []).push(t.carte_id); });
+    hote = true;
+    etat = nouvelEtat({ public: 'equipe', joueurs: [{ id: 'solo', nom: nom, pion: PIONS[0], pos: caseAvant, feuilles: 0, passe: false }],
+      defiTour: { rang: rang, joueur: nom, caseAvant: caseAvant } });
+    etat.vus = vus; etat.budget = rang; etat.nbTours = rang - 1; etat.nbDes = rang - 1;   // même dé et même question que les autres crèches à ce rang
+    garderEveille();
+    maj();
+    boucle();
+  }
+  var MSG_TOUR = { ok: 'Votre réponse est enregistrée. Merci ! Les bonnes réponses seront communiquées à la fin du défi.',
+    rang_pris: 'Un·e collègue a joué en même temps que vous : votre tour n\'a pas été retenu. Revenez au défi et relancez votre tour.',
+    etat_perime: 'Le plateau a changé pendant votre tour : votre tour n\'a pas été retenu. Revenez au défi et relancez-le.',
+    deja_joue: 'Ce prénom a déjà joué pour ce défi : votre tour n\'a pas été retenu.',
+    equipe_complete: 'L\'équipe est déjà au complet : votre tour n\'a pas été retenu.',
+    hors_periode: 'Le défi est terminé (ou pas encore ouvert) : votre tour n\'a pas été retenu.',
+    code_inconnu: 'Code de défi inconnu.', creche_inconnue: 'Crèche inconnue pour ce défi.',
+    nom_invalide: 'Prénom invalide.', valeurs_invalides: 'Résultat refusé (valeurs invalides).' };
+  /* Fin du tour : on enregistre automatiquement, sans afficher la bonne réponse */
+  function rendreBilanDefi() {
+    if (document.getElementById('defiSuivi')) return;        // déjà affiché
+    if (!voile.hidden) fermerModale();
+    var d = etat.defi, t = etat.defiTour, r = etat.defiRes;
+    app.innerHTML = '<section class="bilan"><div class="accueil"><div class="big" aria-hidden="true">🏆</div></div><h2>Merci ' + esc(t.joueur) + ' !</h2>' +
+      '<p class="sous" id="defiMsg" style="text-align:center">Envoi de votre réponse…</p><div id="defiSuivi"></div>' +
+      '<div class="actions"><button class="bt bt-second" id="btnDefiEncore" type="button" hidden>🔁 <span>Réessayer l\'envoi</span></button>' +
+      '<button class="bt bt-gros" id="btnDefiBack" type="button" hidden>Retour au défi</button></div></section>';
+    window.scrollTo(0, 0);
+    var msg = document.getElementById('defiMsg');
+    on('btnDefiBack', function () { fermerCanal(); oublier(); config.defi = d; config.coop = true; config.public = 'equipe'; config.chrono = 60; etat = null; hote = true; ecranTourDefi(''); });
+    async function envoyer() {
+      document.getElementById('btnDefiEncore').hidden = true;
+      msg.textContent = 'Envoi de votre réponse…';
+      if (!r) { msg.textContent = 'Votre tour n\'a pas été terminé : rien n\'a été enregistré.'; document.getElementById('btnDefiBack').hidden = false; return; }
+      try {
+        var rep = await rpcDefi('kk_jeu_defi_jouer', { p_code: d.code, p_creche: d.creche, p_joueur: t.joueur, p_rang: t.rang, p_case_avant: t.caseAvant,
+          p_de: etat.defiDe || 1, p_case_apres: Math.min(FIN, etat.joueurs[0].pos), p_cat: r.cat, p_carte_id: r.id, p_ok: r.ok, p_temps: r.temps });
+        msg.textContent = MSG_TOUR[rep] || ('Réponse inattendue : ' + rep);
+        if (rep === 'ok') {
+          essayer(function () { localStorage.removeItem(CLE); });
+          var suivi = await rpcDefi('kk_jeu_defi_suivi', { p_code: d.code }) || [];
+          document.getElementById('defiSuivi').innerHTML = '<div class="bloc"><h3>Suivi du défi</h3>' + defiSuiviHtml(suivi) + '</div>';
+        }
+        document.getElementById('btnDefiBack').hidden = false;
+      } catch (e) {
+        msg.textContent = 'Envoi impossible (' + e.message + '). Votre réponse est gardée : réessayez.';
+        document.getElementById('btnDefiEncore').hidden = false;
+      }
+    }
+    on('btnDefiEncore', envoyer);
+    envoyer();
   }
   function blocFacon() {
     function b(coop, ico, titre, desc) {
@@ -609,7 +668,7 @@
   }
   function changerNb(d) {
     lireChamps();
-    config.nb = Math.max(2, Math.min(config.defi ? MAX_LIGNE : MAX_LOCAL, config.nb + d));
+    config.nb = Math.max(2, Math.min(MAX_LOCAL, config.nb + d));
     document.getElementById('nb').textContent = config.nb;
     dessinerNoms();
   }
@@ -617,7 +676,7 @@
     var h = '';
     for (var i = 0; i < config.nb; i++) {
       h += '<label><span class="pion" aria-hidden="true">' + PIONS[i] + '</span><span style="position:absolute;left:-9999px">Nom de l\'équipe ' + (i + 1) + '</span>' +
-        '<input type="text" maxlength="24" value="' + esc(config.noms[i] || '') + '" placeholder="' + (config.defi ? 'Joueur·se ' : 'Équipe ') + (i + 1) + '" autocomplete="off"></label>';
+        '<input type="text" maxlength="24" value="' + esc(config.noms[i] || '') + '" placeholder="Équipe ' + (i + 1) + '" autocomplete="off"></label>';
     }
     document.getElementById('noms').innerHTML = h;
   }
@@ -626,12 +685,11 @@
     lireChamps();
     var joueurs = [];
     for (var i = 0; i < config.nb; i++) {
-      var nom = (config.noms[i] || '').trim() || ((config.defi ? 'Joueur·se ' : 'Équipe ') + (i + 1));
+      var nom = (config.noms[i] || '').trim() || ('Équipe ' + (i + 1));
       joueurs.push({ id: 'l' + i, nom: nom, pion: PIONS[i], pos: 0, feuilles: 0, passe: false });
     }
     hote = true;
     etat = nouvelEtat({ public: config.public, joueurs: joueurs });
-    if (config.defi) etat.budget = joueurs.length;           // défi : un tour, donc une question, par membre de l'équipe
     garderEveille();
     maj();
     boucle();
@@ -681,7 +739,6 @@
     if (!hote || etat.phase !== 'lobby' || etat.joueurs.length < 2) return;
     etat.phase = 'jeu';
     etat.tour = 0;
-    if (etat.defi) etat.budget = etat.joueurs.length;        // défi : une question par membre de l'équipe
     maj();
     boucle();
   }
@@ -730,9 +787,9 @@
   /* ───────── Affichage ───────── */
   function rendre() {
     if (!etat) return;
-    btnFin.hidden = !(etat.phase === 'jeu' && estAnimateur());
+    btnFin.hidden = !(etat.phase === 'jeu' && estAnimateur() && !enDefi());
     if (etat.phase === 'lobby') { rendreLobby(); return; }
-    if (etat.phase === 'bilan') { rendreBilan(); return; }
+    if (etat.phase === 'bilan') { if (etat.defiTour) rendreBilanDefi(); else rendreBilan(); return; }
     rendreJeu();
   }
 
@@ -834,7 +891,7 @@
     var occupe = !!(etat.de || etat.carte) || (!actif);
     document.getElementById('tour').innerHTML = '<div class="qui">' + j.pion + ' ' + esc(j.nom) + (ligne && actif ? ' <small>(vous)</small>' : '') + '</div>' +
       '<div class="msg" aria-live="polite">' + esc(msg) + '</div>' +
-      (etat.coop ? '<div class="coop-info">🤝 En collaboration · ☀️ Tours restants : <b>' + Math.max(0, etat.budget - etat.nbTours) + '</b> · 🌿 Groupe : <b>' +
+      (etat.defiTour ? '<div class="coop-info">🏆 Défi · tour de ' + esc(j.nom) + ' · ' + esc(etat.defi.creche) + '</div>' : etat.coop ? '<div class="coop-info">🤝 En collaboration · ☀️ Tours restants : <b>' + Math.max(0, etat.budget - etat.nbTours) + '</b> · 🌿 Groupe : <b>' +
         etat.joueurs.reduce(function (t, x) { return t + x.feuilles; }, 0) + '</b></div>' : '') +
       '<div class="de-zone"><div class="de' + (etat.de && etat.de.roule ? ' roule' : '') + '" id="de" role="img" aria-label="Dé">' + face + '</div>' +
       '<button class="bt bt-gros" data-act="lancer" type="button"' + (occupe ? ' disabled' : '') + '>🎲 <span>Lancer le dé</span></button></div>' +
@@ -871,7 +928,7 @@
       c.ordre.forEach(function (idx, i) {
         var texte = idx === 0 ? q.bon : q.mauvaises[idx - 1];
         var cls = 'opt', verdict = '';
-        if (c.rep !== null) {
+        if (c.rep !== null && !enDefi()) {
           if (idx === 0) { cls += ' bon'; verdict = '<span class="verdict" aria-hidden="true">✓</span>'; }
           else if (i === c.rep) { cls += ' faux'; verdict = '<span class="verdict" aria-hidden="true">✗</span>'; }
         }
@@ -881,7 +938,9 @@
       h += '</div>';
       if (c.rep !== null) {
         var bon = c.rep >= 0 && c.ordre[c.rep] === 0;
-        h += '<div class="resultat ' + (bon ? 'ok' : 'ko') + '" role="status">' + (bon ? 'Bravo ! +1 🌿' : (c.rep === -1 ? 'Temps écoulé ⏱' : 'Pas tout à fait…') + (c.retour != null ? ' Retour ' + libelleCase(c.retour) + '.' : '')) + '</div>' +
+        if (enDefi()) h += '<div class="resultat ok" role="status">' + (c.rep === -1 ? 'Temps écoulé ⏱ : ' : '') + 'Réponse enregistrée. Les bonnes réponses seront communiquées à la fin du défi.</div>' +
+          '<div class="pied">' + (actif ? '<button class="bt" type="button" data-act="continuer" id="cont">Terminer mon tour</button>' : '') + '</div>';
+        else h += '<div class="resultat ' + (bon ? 'ok' : 'ko') + '" role="status">' + (bon ? 'Bravo ! +1 🌿' : (c.rep === -1 ? 'Temps écoulé ⏱' : 'Pas tout à fait…') + (c.retour != null ? ' Retour ' + libelleCase(c.retour) + '.' : '')) + '</div>' +
           '<div class="retenir"><b>À retenir.</b> ' + esc(q.retenir) + '</div>' +
           '<div class="pied">' + (actif ? '<button class="bt" type="button" data-act="continuer" id="cont">Continuer</button>' : '<span class="aide">En attente de ' + esc(j.nom) + '…</span>') + '</div>';
       }
