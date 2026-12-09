@@ -3,14 +3,15 @@
 -- Source : règlement intérieur des crèches, version de décembre 2026.
 -- Même format que les autres quiz de validation : mode « score », corrigé immédiat,
 -- seuil de réussite de 80 % (appliqué côté gestion-stock).
--- 15 questions (dont 5 à réponses multiples) qui font ressortir ce que le règlement
+-- 16 questions (dont 5 à réponses multiples) qui font ressortir ce que le règlement
 -- impose aux salariées : présence et ratio, absences, clés, tenue, relation avec les
 -- familles, signalement de maltraitance, téléphone, repas, accident, matériel, tabac et
--- alcool, sécurité incendie, santé, procédure disciplinaire et délai de poursuite.
+-- alcool, sécurité incendie, santé, procédure disciplinaire et délai de poursuite, plus un cas pratique sur le renfort à organiser
+-- quand une salariée doit partir.
 -- LE QUIZ EST CRÉÉ NON PUBLIÉ et n'est rattaché à aucun thème : la partie 40.4
 -- (publication) est à exécuter seulement après relecture. Un lien vers un thème se fait
 -- ensuite depuis l'administration ou par un update de theme.quiz_id.
--- À EXÉCUTER UNE PARTIE À LA FOIS, dans l'ordre : 40.1, 40.2, 40.3, 40c, puis (après
+-- À EXÉCUTER UNE PARTIE À LA FOIS, dans l'ordre : 40.1, 40.2, 40.3, 40.3b, 40c, puis (après
 -- relecture) 40.4 et 40d. Chaque partie est relançable sans doublon.
 -- ============================================================================
 
@@ -22,7 +23,7 @@ begin
   if not exists (select 1 from public.quiz where titre = $kk$Quiz : règlement intérieur, les obligations des salariées$kk$) then
     insert into public.quiz(titre, description, publie, mode)
     values ($kk$Quiz : règlement intérieur, les obligations des salariées$kk$,
-            $kk$À faire après la lecture du règlement intérieur des crèches (version de décembre 2026). 15 questions, corrigé immédiat. Seuil de réussite : 80 %.$kk$,
+            $kk$À faire après la lecture du règlement intérieur des crèches (version de décembre 2026). 16 questions, corrigé immédiat. Seuil de réussite : 80 %.$kk$,
             false, 'score');
   end if;
 end
@@ -81,7 +82,27 @@ $do$;
 -- FIN 40.3
 
 -- ---------------------------------------------------------------------------
--- 40c Contrôle (lecture seule). Attendu : 1 quiz, mode score, 15 questions dont 5 à
+-- 40.3b Question 16 : cas pratique du ratio quand une salariée doit partir
+-- (la direction organise le renfort). Attendu : aucune ligne retournée.
+-- ---------------------------------------------------------------------------
+do $do$
+declare qid public.quiz.id%type;
+begin
+  select id into qid from public.quiz where titre = $kk$Quiz : règlement intérieur, les obligations des salariées$kk$;
+  if qid is null then raise notice '40.3b : quiz introuvable, exécuter 40.1'; return; end if;
+
+  insert into public.questions(quiz_id, ordre, enonce, options, reponses, multi)
+  select qid, v.ordre, v.enonce, v.options, v.reponses, v.multi
+  from (values
+  (15, $kk$Il y a 12 enfants dans la crèche. Une salariée se sent mal et doit aller chez le médecin. Si elle part, il ne reste qu'une seule professionnelle pour la fermeture, car les deux autres terminent à 14 h 30 et à 15 h 30. Que doit faire la direction ?$kk$, $kk$["Demander à la salariée de tenir jusqu'à la fin de la journée : on ne quitte pas son poste en cours de service, quel que soit son état.", "La laisser partir et confier les 12 enfants à la dernière professionnelle, qui gérera seule jusqu'à la fermeture.", "Organiser sans attendre un renfort (remplaçante, collègue ou direction comptée dans le ratio) pour que le ratio soit respecté à chaque instant, et libérer la salariée dès qu'il est en place.", "Annoncer aux parents que la crèche fermera plus tôt, pour ne pas avoir à chercher de renfort."]$kk$::jsonb, '[2]'::jsonb, false)
+  ) as v(ordre, enonce, options, reponses, multi)
+  where not exists (select 1 from public.questions q where q.quiz_id = qid and q.ordre = v.ordre);
+end
+$do$;
+-- FIN 40.3b
+
+-- ---------------------------------------------------------------------------
+-- 40c Contrôle (lecture seule). Attendu : 1 quiz, mode score, 16 questions dont 5 à
 -- réponses multiples, publie = false, themes_rattaches = 0.
 -- ---------------------------------------------------------------------------
 select q.titre, q.mode, q.publie, count(s.id) as questions,
