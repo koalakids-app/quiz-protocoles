@@ -527,7 +527,8 @@
     h += '<div class="bloc"><h3>' + esc(d.titre) + '</h3><p>Du ' + esc(dateFr(d.debut)) + ' au ' + esc(dateFr(d.fin)) + '. Quelle est votre crèche ?</p><div class="choix-liste" role="group" aria-label="Crèche">' +
       d.creches.map(function (c, i) {
         return '<button class="choix" type="button" data-creche="' + i + '"><span class="ic" aria-hidden="true">🏠</span><span><b>' + esc(c) + '</b></span></button>';
-      }).join('') + '</div></div><div class="actions"><button class="bt bt-second" id="btnDefiRetour" type="button">Retour</button></div></section>';
+      }).join('') + '</div></div><div class="actions"><button class="bt bt-second" id="btnDefiRetour" type="button">Retour</button>' +
+      '<a class="bt bt-second" href="jeu-defi-generique.html?code=' + encodeURIComponent(d.code || '') + '" target="_blank" rel="noopener">🎬 <span>Voir le générique</span></a></div></section>';
     app.innerHTML = h;
     on('btnDefiRetour', function () { ecranDefi(null, ''); });
     app.querySelectorAll('[data-creche]').forEach(function (b) {
@@ -1134,7 +1135,13 @@
   /* ───────── Démarrage ───────── */
   var paramCode = (new URLSearchParams(location.search).get('code') || '').toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5);
   if (paramCode && EN_LIGNE_DISPO) { config.mode = 'rejoindre'; config.code = paramCode; }
+  var paramDefi = (new URLSearchParams(location.search).get('defi') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12);
   var partie = chargerSauvegarde();
-  if (partie && partie.phase === 'bilan' && !paramCode) { etat = partie; hote = true; rendre(); }
+  if (paramDefi && CFG && !MODE_TEST) {                 // lien du générique : on ouvre directement le défi avec son code
+    ecranDefi(null, '');
+    document.getElementById('codeDefi').value = paramDefi;
+    document.getElementById('btnDefiOk').click();
+  }
+  else if (partie && partie.phase === 'bilan' && !paramCode) { etat = partie; hote = true; rendre(); }
   else ecranAccueil();
 })();
