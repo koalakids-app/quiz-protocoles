@@ -142,6 +142,96 @@ textarea.form-input{font-family:inherit;line-height:1.5}
 .bloc-pos{box-shadow:0 0 0 2px var(--purple)}
 .addbar{display:flex;flex-wrap:wrap;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:10px;margin-bottom:1.25rem;position:sticky;top:74px;z-index:50}
 .btn.addb{padding:6px 12px;font-size:12px;gap:5px}
+/* ===== MISE EN PAGE : navigation latérale, tableaux, tiroir (maquette-quiz-formations.html) ===== */
+.k-shell{display:grid;grid-template-columns:232px minmax(0,1fr);align-items:start;min-height:calc(100vh - 74px)}
+.k-shell.sans-nav{display:block}.k-shell.sans-nav .k-side{display:none}
+.k-side{background:#fff;border-right:1px solid var(--border);padding:16px 12px;position:sticky;top:74px;min-height:calc(100vh - 74px);display:flex;flex-direction:column;gap:3px}
+.k-main{padding:1.5rem 1.75rem 6rem;min-width:0}
+.k-shell.sans-nav .k-main{padding:1.5rem 1rem 4rem}
+.k-shell.sans-nav #app{max-width:700px;margin:0 auto}
+#app{max-width:900px}#app[data-larg="1"]{max-width:1120px}
+.k-cta{background:var(--orange);color:#fff;border:0;border-radius:12px;padding:11px 12px;font:inherit;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;margin:0 4px 12px;cursor:pointer}
+.k-cta:hover{background:#cf5413}
+.k-nt{font-size:11px;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:.6px;padding:12px 10px 4px}
+.k-nb{width:100%;text-align:left;border:0;background:none;padding:10px;border-radius:11px;display:flex;align-items:center;gap:10px;font:inherit;font-weight:700;color:var(--text-muted);cursor:pointer}
+.k-nb:hover{background:#F6F3FB}.k-nb.on{background:var(--purple-light);color:var(--purple)}
+.k-nb .k-n{margin-left:auto;background:#C23B33;color:#fff;font-size:11px;font-weight:800;border-radius:20px;padding:1px 7px}
+.k-nb .k-n.o{background:#FFF3DC;color:#B25E00}.k-nb .k-n:empty{display:none}
+.k-ic{flex:none;vertical-align:middle}
+.k-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:1.1rem}
+.k-head h1{font-size:24px;color:var(--purple);line-height:1.15}.k-head p{color:var(--text-muted);font-size:13.5px;margin-top:2px}
+.k-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.k-row.nw{flex-wrap:nowrap}
+.k-seg{display:inline-flex;background:#F1EFF7;border-radius:12px;padding:3px;margin-bottom:1rem}
+.k-seg button{border:0;background:none;padding:7px 18px;border-radius:9px;font:inherit;font-weight:800;color:var(--text-muted);cursor:pointer}
+.k-seg button.on{background:#fff;color:var(--purple);box-shadow:0 1px 4px rgba(43,39,64,.14)}
+.k-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.k-tools .form-input{flex:1;min-width:180px;width:auto}.k-tools .form-select{width:auto}
+.k-tbw{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:auto;margin-bottom:12px}
+.k-tb{border-collapse:collapse;width:100%}
+.k-tb th{font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);text-align:left;padding:10px 12px;background:#FAF8FD;border-bottom:1px solid var(--border);white-space:nowrap}
+.k-tb td{padding:11px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+.k-tb tbody tr:last-child td{border-bottom:0}
+.k-tb tr.k-clic{cursor:pointer}.k-tb tr.k-clic:hover td{background:#FCFAFF}.k-tb tr.sel td{background:var(--purple-light)}
+.k-tb td.t b{display:block;line-height:1.3}.k-tb td.t small{display:block;color:var(--text-muted);font-size:12px}
+.k-tb input[type=checkbox]{width:18px;height:18px;accent-color:var(--purple);cursor:pointer}
+.k-acts{display:flex;gap:6px;justify-content:flex-end;align-items:center}
+.btn.k-s{padding:6px 11px;font-size:12.5px}.btn.k-ib{padding:6px 8px}
+.k-badge{font-size:11.5px;font-weight:800;border-radius:20px;padding:2px 9px;white-space:nowrap;display:inline-block}
+.k-badge.g{background:var(--success-bg);color:var(--success-text)}.k-badge.a{background:#FFF3DC;color:#B25E00}.k-badge.v{background:var(--purple-light);color:var(--purple)}.k-badge.r{background:var(--danger-bg);color:var(--danger-text)}.k-badge.n{background:#F1EFF7;color:var(--text-muted)}
+.k-sw{position:relative;width:38px;height:22px;border-radius:20px;background:#D5D1E3;border:0;flex:none;cursor:pointer;transition:background .15s}
+.k-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.k-sw.on{background:#2EBD6A}.k-sw.on::after{transform:translateX(16px)}
+.k-menu{position:fixed;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 10px 30px rgba(43,39,64,.18);padding:5px;min-width:210px;z-index:200;display:none}
+.k-menu.on{display:block}
+.k-menu button{display:flex;gap:9px;align-items:center;width:100%;text-align:left;border:0;background:none;padding:9px 10px;border-radius:8px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;color:var(--text)}
+.k-menu button:hover{background:#F6F3FB}.k-menu button.danger{color:var(--danger-text)}.k-menu hr{border:0;border-top:1px solid var(--border);margin:4px 0}
+.k-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.k-card h2{font-size:17px;color:var(--purple);margin-bottom:10px}
+.k-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.k-kpi{display:flex;gap:12px;align-items:center;text-align:left;width:100%;background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 16px;font:inherit;cursor:pointer;color:var(--text)}
+.k-kpi:hover{border-color:var(--purple)}.k-kpi b{font-size:28px;line-height:1;display:block}.k-kpi small{font-size:12.5px;color:var(--text-muted)}
+.k-kpi i{font-style:normal;width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none}
+.k-cols{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}
+.k-todo{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}.k-todo:last-child{border-bottom:0}
+.k-todo i{font-style:normal;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.k-todo p{flex:1;min-width:0;font-size:13px;color:var(--text-muted)}.k-todo p b{display:block;color:var(--text);font-size:14px}
+.k-tl{display:flex;overflow-x:auto;padding:6px 2px 4px}
+.k-st{flex:1;min-width:92px;text-align:center;position:relative;padding:0 4px;background:none;border:0;font:inherit;cursor:pointer;color:var(--text)}
+.k-st::before{content:"";position:absolute;top:17px;left:-50%;width:100%;height:3px;background:#E3DEEE}.k-st:first-child::before{display:none}
+.k-st.d::before,.k-st.c::before{background:#2EBD6A}
+.k-st .p{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;margin:0 auto 6px;background:#fff;border:3px solid #E3DEEE;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--text-muted);font-size:13px}
+.k-st.d .p{background:#2EBD6A;border-color:#2EBD6A;color:#fff}.k-st.c .p{border-color:var(--orange);color:var(--orange);box-shadow:0 0 0 5px var(--orange-light)}
+.k-st small{display:block;color:var(--text-muted);font-size:11.5px}.k-st b{font-size:12.5px}
+.k-act{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);align-items:center}.k-act:last-child{border-bottom:0}
+.k-av{width:32px;height:32px;border-radius:50%;background:var(--purple-light);color:var(--purple);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.k-bar{height:7px;background:#F1EFF7;border-radius:5px;overflow:hidden;min-width:60px}.k-bar>i{display:block;height:100%;border-radius:5px;background:#2EBD6A}.k-bar.v>i{background:var(--purple)}
+.k-focus{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.k-mx th,.k-mx td{text-align:center;padding:8px 6px}
+.k-mx th:first-child,.k-mx td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:2;min-width:190px;padding-left:14px}
+.k-mx th:first-child{background:#FAF8FD}.k-mx tr.sel td:first-child{background:var(--purple-light)}
+.k-mx th.now{color:var(--orange);background:var(--orange-light)}
+.k-c{display:inline-flex;width:30px;height:30px;border-radius:9px;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.k-c.c2{background:var(--success-bg);color:var(--success-text)}.k-c.c1{background:#FFF3DC;color:#B25E00}.k-c.c0{background:var(--danger-bg);color:var(--danger-text)}.k-c.cn{background:#F1EFF7;color:#9893B2}
+.k-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--text-muted);align-items:center}.k-leg .k-c{width:22px;height:22px;font-size:11px;border-radius:7px;margin-right:4px}
+.k-fbar{position:fixed;left:232px;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);padding:12px 28px;display:flex;gap:10px;align-items:center;justify-content:flex-end;z-index:90;box-shadow:0 -6px 20px rgba(43,39,64,.08)}
+.k-fbar[hidden]{display:none}.k-fbar .g{flex:1;font-weight:800}
+.k-ov{position:fixed;inset:0;background:rgba(43,39,64,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:210}.k-ov.on{opacity:1;pointer-events:auto}
+.k-dr{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#fff;z-index:211;transform:translateX(105%);transition:transform .22s;display:flex;flex-direction:column;box-shadow:-10px 0 40px rgba(43,39,64,.18)}.k-dr.on{transform:none}
+.k-dr header{padding:18px 20px 12px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start;position:static;background:#fff;color:var(--text);box-shadow:none}
+.k-dr header h3{font-size:19px;color:var(--purple);line-height:1.25;flex:1}
+.k-dr .bd{padding:16px 20px;overflow:auto;flex:1}
+.k-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.k-stats div{background:#FAF8FD;border-radius:12px;padding:10px;text-align:center}.k-stats b{font-size:22px;display:block;line-height:1.1}.k-stats span{font-size:11.5px;color:var(--text-muted)}
+.k-lien{display:flex;gap:8px;background:#F6F3FB;border-radius:11px;padding:8px 10px;align-items:center;font-size:12.5px;color:var(--text-muted)}.k-lien span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.k-g2 .btn{justify-content:flex-start}
+@media(max-width:1040px){.k-kpis{grid-template-columns:1fr 1fr}.k-cols,.k-focus{grid-template-columns:1fr}}
+@media(max-width:860px){
+  .k-shell{display:block}
+  .k-side{position:static;min-height:0;flex-direction:row;overflow-x:auto;padding:8px;align-items:center;border-right:0;border-bottom:1px solid var(--border)}
+  .k-side nav{display:flex;flex-direction:row;gap:3px}.app-header{flex-wrap:wrap;padding:.7rem .9rem;gap:8px}.app-header .header-title{min-width:120px}
+  .k-nt{display:none}.k-cta{margin:0;white-space:nowrap;flex:none}.k-nb{width:auto;white-space:nowrap;flex:none;padding:9px 10px}
+  .k-main{padding:1rem .75rem 6rem}.k-fbar{left:0;padding:10px 14px}.k-hm{display:none}.k-g2{grid-template-columns:1fr}
+}
+@media(max-width:520px){.k-kpis{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -155,9 +245,24 @@ textarea.form-input{font-family:inherit;line-height:1.5}
   <button id="pwd-btn" class="btn" style="display:none;padding:6px 14px;font-size:13px" onclick="view='setpwd';render()">Mot de passe</button>
   <button id="logout-btn" class="btn" style="display:none;padding:6px 14px;font-size:13px" onclick="logout()">Déconnexion</button>
 </header>
-<div class="container" style="max-width:900px">
-  <div id="app"><div class="center-msg"><div class="spinner"></div>Chargement…</div></div>
+<div class="k-shell sans-nav" id="k-shell">
+  <aside class="k-side" aria-label="Navigation du module">
+    <button class="k-cta" onclick="nouvelEnvoi()">✉ Nouvel envoi</button>
+    <nav aria-label="Sections">
+      <button class="k-nb" data-nav="accueil" onclick="goTab('accueil')"><i data-ic="home" style="display:inline-flex"></i>Accueil<span class="k-n" id="k-nn"></span></button>
+      <button class="k-nb" data-nav="contenus" onclick="goTab('quiz')"><i data-ic="list" style="display:inline-flex"></i>Contenus<span class="k-n o" id="k-nb"></span></button>
+      <button class="k-nb" data-nav="parcours" onclick="goTab('parcours')"><i data-ic="route" style="display:inline-flex"></i>Parcours &amp; suivi</button>
+      <div class="k-nt">Animer</div>
+      <button class="k-nb" data-nav="seances" onclick="goTab('seances')"><i data-ic="cal" style="display:inline-flex"></i>Séances</button>
+      <button class="k-nb" data-nav="echanges" onclick="goTab('echanges')"><i data-ic="chat" style="display:inline-flex"></i>Échanges</button>
+      <button class="k-nb" data-nav="jeu" onclick="goTab('jeu')"><i data-ic="game" style="display:inline-flex"></i>Jeu</button>
+    </nav>
+  </aside>
+  <main class="k-main"><div id="app"><div class="center-msg"><div class="spinner"></div>Chargement…</div></div></main>
 </div>
+<div class="k-fbar" id="k-bar" hidden></div>
+<div class="k-ov" id="k-ov" onclick="kFermerDrawer()"></div>
+<aside class="k-dr" id="k-dr" aria-hidden="true" aria-label="Détail"></aside>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -185,10 +290,11 @@ async function boot(){
   const{data}=await db.auth.getSession();
   if(data.session&&data.session.user.id!==ADMIN_UID&&!recoveryMode){await db.auth.signOut();view='login';render();return;}
   if(data.session&&recoveryMode){view='setpwd';render();}
-  else if(data.session){view='list';await loadQuizzes();}
+  else if(data.session){await loadAccueil();}
   else{view='login';render();}
 }
 function render(){
+  navMaj();majBadges();
   const nonAuth=view==='login'||view==='forgot';
   document.getElementById('logout-btn').style.display=nonAuth?'none':'inline-flex';
   document.getElementById('pwd-btn').style.display=(nonAuth||view==='setpwd')?'none':'inline-flex';
@@ -208,6 +314,7 @@ function render(){
   else if(view==='echanges')renderEchanges();
   else if(view==='parcours')renderParcours();
   else if(view==='jeu')renderJeu();
+  else if(view==='accueil')renderAccueil();
 }
 
 /* ===== ENVOI DIRECT PAR MAIL (quiz et modules) ===== */
@@ -274,7 +381,7 @@ async function chargerEnvoi(){
 }
 function quitterEnvoi(){retourEnvoi();}
 function retourEnvoi(){
-  const kind=ENV?ENV.kind:'quiz',sem=ENV&&ENV.semaine;ENV=null;
+  const kind=ENV?ENV.kind:'quiz',sem=ENV&&(ENV.semaine||ENV.retour);ENV=null;
   if(sem){loadParcours();return;}
   if(kind==='module'){view='modules';render();}else{view='list';loadQuizzes();}
 }
@@ -578,44 +685,33 @@ let parcEnvois=[],parcEnvoisOk=false,parcIgnores=[];
 /* Personnes à exclure à la main du suivi (prénom|nom sans accents ni majuscules). */
 const EXCLUS_PARCOURS=['david|teste'];
 const estTest=r=>/\btest\b/.test(normNom((r.prenom||'')+' '+(r.nom||'')))||EXCLUS_PARCOURS.includes(cleP(r));
-async function loadParcours(){
-  view='parcours';
-  app().innerHTML=`${tabs('parcours')}<div class="center-msg"><div class="spinner"></div>Chargement du parcours…</div>`;
+let parcLoadedOnce=false;
+async function chargerParcours(){
   parcErr='';
   const q=await db.from('quiz').select('*').order('cree_le',{ascending:false});
   if(q.error){parcErr=q.error.message;quizzes=[];}else quizzes=q.data||[];
+  quizzes.forEach(x=>{x._c=x._c||{q:0,r:0,si:0};});
   parcRes=[];
   const r=await db.from('resultats').select('quiz_id,prenom,nom,creche,passe_le,ref,score,total,pourcentage,detail').limit(10000);
   if(r.error)parcErr=parcErr||r.error.message;else parcRes=r.data||[];
   parcEnvois=[];
   const en=await db.from('envois_quiz').select('ref,prenom,nom,creche,statut,item_id,envoye_le').eq('kind','quiz').order('envoye_le',{ascending:true}).limit(10000);
   if(!en.error)parcEnvois=en.data||[];
+}
+async function loadParcours(){
+  view='parcours';navMaj();
+  app().innerHTML=`${tabs('parcours')}<div class="center-msg"><div class="spinner"></div>Chargement du parcours…</div>`;
+  await chargerParcours();
   render();
 }
-function renderParcours(){
+/* Données du suivi : une personne par ligne, une case par semaine. Partagé par Accueil et Parcours & suivi. */
+function suiviDonnees(filtreCreche){
   const semaines=PLAN_PARCOURS.map(w=>({...w,qp:quizDuTheme('pedagogie',w.ped),qr:quizDuTheme('protocoles',w.pro)}));
   const qReg=quizReglement();
   const tous=semaines.flatMap(w=>[w.qp,w.qr]).filter(Boolean);
   const tousSuivi=qReg?tous.concat(qReg):tous;
   const manquants=semaines.reduce((a,w)=>a+(w.qp?0:1)+(w.qr?0:1),0);
   const brouillons=tous.filter(q=>!q.publie);
-  const nbRes=id=>parcRes.filter(r=>r.quiz_id===id).length;
-  const ligne=(lib,t,q)=>`<div style="font-size:13px;margin-top:6px"><span style="color:var(--text-muted)">${lib} · thème ${t} :</span> ${q
-    ?`<b>${esc(q.titre)}</b> <span style="color:${q.publie?'var(--success-text)':'var(--danger-text)'};font-weight:700">${q.publie?'● publié':'○ brouillon'}</span> <span style="color:var(--text-light)">· ${nbRes(q.id)} résultat${nbRes(q.id)>1?'s':''}</span>`
-    :'<span style="color:var(--danger-text);font-weight:700">⚠ quiz introuvable</span>'}</div>`;
-  const cartes=semaines.map(w=>{
-    const pret=w.qp&&w.qr&&w.qp.publie&&w.qr.publie;
-    return `<div class="question-card" style="margin-bottom:12px">
-      <h3 style="font-size:16px;font-weight:700">Semaine ${w.n} <span style="font-weight:500;color:var(--text-muted);font-size:13px">· ${w.dates}${w.note?' ('+w.note+')':''}</span></h3>
-      ${ligne('Pédagogie',w.ped,w.qp)}${ligne('Protocoles',w.pro,w.qr)}
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn primary" style="padding:7px 14px;font-size:13px" onclick="envoyerSemaine(${w.n})" ${pret?'':'disabled title="Les deux quiz doivent exister et être publiés."'}>✉ Envoyer la semaine</button>
-      </div></div>`;}).join('');
-  const rattrapage=`<div class="question-card" style="margin-bottom:12px">
-    <h3 style="font-size:16px;font-weight:700">Semaine 9 <span style="font-weight:500;color:var(--text-muted);font-size:13px">· 21 – 24 déc. (ven. 25 déc. férié)</span></h3>
-    <p style="font-size:13px;color:var(--text-muted);margin-top:6px">Rattrapage et bilan : pas de nouveau quiz « Thème ». Les personnes en retard se repèrent dans le tableau de suivi ci-dessous : relancez-les quiz par quiz (« Envoyer par mail », puis « Relancer »). Cette semaine, envoyez aussi le quiz sur le règlement intérieur.</p>
-    ${qReg?`<div style="font-size:13px;margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><span style="color:var(--text-muted)">Règlement intérieur :</span> <b>${esc(qReg.titre)}</b> <span style="color:${qReg.publie?'var(--success-text)':'var(--danger-text)'};font-weight:700">${qReg.publie?'● publié':'○ brouillon'}</span> <span style="color:var(--text-light)">· ${nbRes(qReg.id)} résultat${nbRes(qReg.id)>1?'s':''}</span></span>
-      <button class="btn primary" style="padding:7px 14px;font-size:13px" onclick="envoyerReglement()" ${qReg.publie?'':'disabled title="Le quiz doit être publié."'}>✉ Envoyer le quiz</button></div>`:'<p style="font-size:13px;color:var(--danger-text);font-weight:700;margin-top:8px">⚠ Quiz du règlement intérieur introuvable.</p>'}</div>`;
   // Suivi : une ligne par personne, une case par semaine (✔ = les deux quiz passés, ½ = un seul).
   const parQuiz={};tousSuivi.forEach(q=>{parQuiz[q.id]=true;});
   const pers={},parRef={},parNom={},ign={};
@@ -644,50 +740,122 @@ function renderParcours(){
   });
   parcIgnores=Object.values(ign);
   const creches=[...new Set([...SITES,...Object.values(pers).map(p=>p.creche).filter(Boolean)])].sort();
-  const liste=Object.values(pers).filter(p=>!parcCreche||p.creche===parcCreche)
+  Object.entries(pers).forEach(([k,p])=>{p.k=k;});
+  const liste=Object.values(pers).filter(p=>!filtreCreche||p.creche===filtreCreche)
     .sort((a,b)=>(a.nom||'').localeCompare(b.nom||'','fr')||(a.prenom||'').localeCompare(b.prenom||'','fr'));
-  const case_=(p,w)=>{
-    const n=(w.qp&&p.ids.has(w.qp.id)?1:0)+(w.qr&&p.ids.has(w.qr.id)?1:0);
-    const c=n===2?['✔','var(--success-text)']:n===1?['½','var(--orange)']:['·','var(--text-light)'];
-    return `<td style="padding:7px 6px;text-align:center;font-weight:700;color:${c[1]}">${c[0]}</td>`;
-  };
-  const caseReglement=(p,q)=>{
-    const ok=q&&p.ids.has(q.id);
-    return `<td style="padding:7px 6px;text-align:center;font-weight:700;color:${ok?'var(--success-text)':'var(--text-light)'}" title="Quiz du règlement intérieur">${ok?'✔':'·'}</td>`;
-  };
-  const tauxCase=p=>{
-    if(!p.pcts.length)return '<td style="padding:7px 10px;text-align:center;color:var(--text-light)" title="Aucun résultat exploitable">—</td>';
-    const m=Math.round(p.pcts.reduce((a,b)=>a+b,0)/p.pcts.length);
-    return `<td style="padding:7px 10px;text-align:center;font-weight:700;color:${m>=80?'var(--success-text)':m>=60?'var(--purple)':'var(--danger-text)'}">${m}%</td>`;
-  };
-  const suivi=liste.length?`<div class="question-card" style="padding:0;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
-    <tr style="border-bottom:2px solid var(--border)"><th style="padding:8px 12px;text-align:left">Personne</th>${semaines.map(w=>`<th style="padding:8px 6px">S${w.n}</th>`).join('')}<th style="padding:8px 6px" title="Quiz du règlement intérieur (rattrapage)">S9</th><th style="padding:8px 10px;white-space:nowrap" title="Quiz notés : moyenne des notes. Quiz « profil » (sans note) : part des axes en « point d'appui »">Taux de réussite</th></tr>
-    ${liste.map(p=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px">${p.ref?`<a href="https://koalakids-app.github.io/gestion-stock/employes.html?employe=${encodeURIComponent(p.ref)}" target="_blank" rel="noopener" style="color:var(--purple);font-weight:700" title="Ouvrir la fiche">${esc(p.prenom)} ${esc(p.nom)}</a>`:`<b>${esc(p.prenom)} ${esc(p.nom)}</b>`}${(p.creche||(p.statut&&p.statut!=='Salarié(e) en poste'))?'<br><span style="font-size:12px;color:var(--text-muted)">'+esc([p.creche,p.statut&&p.statut!=='Salarié(e) en poste'?p.statut:''].filter(Boolean).join(' · '))+'</span>':''}</td>${semaines.map(w=>case_(p,w)).join('')}${caseReglement(p,qReg)}${tauxCase(p)}</tr>`).join('')}
-    </table></div>`
-    :'<div class="question-card"><p style="font-size:13px;color:var(--text-muted)">Aucune personne dans le parcours pour l\'instant (aucun envoi ni résultat).</p></div>';
-  const ignores=parcIgnores.length?`<details class="question-card" style="margin-top:10px;font-size:13px"><summary style="cursor:pointer"><b>${parcIgnores.reduce((a,o)=>a+o.n,0)} résultat${parcIgnores.reduce((a,o)=>a+o.n,0)>1?'s':''} ignoré${parcIgnores.reduce((a,o)=>a+o.n,0)>1?'s':''}</b> : ${parcIgnores.length} nom${parcIgnores.length>1?'s':''} non rattaché${parcIgnores.length>1?'s':''} à un envoi du parcours (comptes de test, liens partagés…)</summary><ul style="margin:8px 0 0 18px">${parcIgnores.map(o=>'<li>'+esc(o.prenom+' '+o.nom)+(o.creche?' · '+esc(o.creche):'')+' ('+o.n+')</li>').join('')}</ul></details>`:'';
-  app().innerHTML=`
-    ${tabs('parcours')}
-    <h2 style="font-size:20px;color:var(--purple);margin-bottom:.25rem">Parcours quiz</h2>
-    <p style="font-size:13px;color:var(--text-muted);margin-bottom:1rem">16 quiz, deux par semaine, du 26 octobre au 18 décembre 2026, puis le quiz du règlement intérieur en semaine 9 (rattrapage).</p>
-    ${parcErr?`<div class="question-card" style="color:var(--danger-text);font-size:13px">⚠ ${esc(parcErr)}</div>`:''}
-    ${manquants?`<div class="question-card" style="font-size:13px"><b style="color:var(--danger-text)">⚠ ${manquants} quiz du planning sont introuvables.</b> Un quiz est reconnu à son titre, qui doit commencer par « Thème N » (comme dans Mon espace).</div>`:''}
-    ${brouillons.length?`<div class="question-card" style="font-size:13px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
-      <span><b>${brouillons.length} quiz du parcours sont encore en brouillon</b> : leur lien ne fonctionne pas tant qu'ils ne sont pas publiés.</span>
-      <button class="btn purple" style="padding:7px 14px;font-size:13px" onclick="publierParcours()">Publier les ${brouillons.length} quiz</button></div>`:''}
-    ${blocBilan(liste,semaines,qReg)}
-    <h3 style="font-size:16px;color:var(--purple);margin:1.25rem 0 .75rem">Semaine par semaine</h3>
-    ${cartes}${rattrapage}
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:1.5rem 0 .75rem">
-      <h3 style="font-size:16px;color:var(--purple)">Suivi <span style="font-weight:500;font-size:13px;color:var(--text-muted)">· ✔ les deux quiz passés · ½ un seul${parcEnvoisOk?' · personnes à qui le parcours a été envoyé':''}</span></h3>
-      <select class="form-select" style="max-width:240px" onchange="parcCreche=this.value;renderParcours()">
-        <option value="">Toutes les crèches</option>${creches.map(c=>`<option value="${esc(c)}" ${c===parcCreche?'selected':''}>${esc(c)}</option>`).join('')}
-      </select>
-    </div>
-    ${suivi}
-    ${ignores}
-    ${blocRetardataires(liste,semaines,qReg)}`;
+  const ignoresHtml=parcIgnores.length?`<details class="question-card" style="margin-top:10px;font-size:13px"><summary style="cursor:pointer"><b>${parcIgnores.reduce((a,o)=>a+o.n,0)} résultat${parcIgnores.reduce((a,o)=>a+o.n,0)>1?'s':''} ignoré${parcIgnores.reduce((a,o)=>a+o.n,0)>1?'s':''}</b> : ${parcIgnores.length} nom${parcIgnores.length>1?'s':''} non rattaché${parcIgnores.length>1?'s':''} à un envoi du parcours (comptes de test, liens partagés…)</summary><ul style="margin:8px 0 0 18px">${parcIgnores.map(o=>'<li>'+esc(o.prenom+' '+o.nom)+(o.creche?' · '+esc(o.creche):'')+' ('+o.n+')</li>').join('')}</ul></details>`:'';
+  return {semaines,qReg,tous,tousSuivi,manquants,brouillons,liste,creches,ignoresHtml};
 }
+/* ===== PARCOURS & SUIVI : semaine en cours, matrice personnes × semaines, relance de la sélection ===== */
+let parcMode='tous',parcSel=new Set(),PARC_D=null;
+const parcSemaineCourante=()=>{const a=parcAujourdhui();return PLAN_PARCOURS.find(w=>a>=w.debut&&a<=w.fin)||null;};
+function parcCellule(p,w){
+  const auj=parcAujourdhui(),qs=[w.qp,w.qr];
+  const n=qs.filter(q=>q&&p.ids.has(q.id)).length;
+  const dus=qs.filter(q=>q&&q.publie&&auj>=w.debut&&(!parcEnvoisOk||p.ids.has(q.id)||p.envoyes.has(q.id))).length;
+  if(n===2)return['c2','✔','Deux quiz passés'];
+  if(n===1)return['c1','½','Un quiz sur deux'];
+  if(dus&&auj>w.fin)return['c0','–','En retard'];
+  return['cn','·',dus?'À faire cette semaine':'Pas encore envoyé'];
+}
+function renderParcours(){
+  const D=PARC_D=suiviDonnees(parcCreche);
+  const{semaines,qReg,manquants,brouillons,liste,creches}=D;
+  const auj=parcAujourdhui(),wc=parcSemaineCourante();
+  const nbRes=q=>q?liste.filter(p=>p.ids.has(q.id)).length:0;
+  const den=q=>parcEnvoisOk?liste.filter(p=>p.envoyes.has(q.id)||p.ids.has(q.id)).length:liste.length;
+  const carteQuiz=(lib,t,q)=>`<div class="k-card" style="margin:0"><div style="font-size:12.5px;font-weight:800;color:var(--text-muted)">${lib}</div>
+    <b style="display:block;margin:2px 0 8px;line-height:1.3">${q?esc(q.titre):'<span style="color:var(--danger-text)">⚠ quiz introuvable (thème '+t+')</span>'}</b>
+    ${q?`<div class="k-row nw"><div class="k-bar" style="flex:1"><i style="width:${den(q)?Math.round(nbRes(q)/den(q)*100):0}%"></i></div><span style="font-size:12.5px"><b>${nbRes(q)}</b>/${den(q)}</span></div>
+    <span class="k-badge ${q.publie?'g':'a'}" style="margin-top:8px">${q.publie?'Publié':'Brouillon'}</span>`:''}</div>`;
+  const wf=wc||PLAN_PARCOURS.find(w=>w.debut>auj)||PLAN_PARCOURS[PLAN_PARCOURS.length-1];
+  const sw=semaines.find(x=>x.n===wf.n);
+  const pret=sw.qp&&sw.qr&&sw.qp.publie&&sw.qr.publie;
+  const focus=`<div class="k-focus">${carteQuiz('Semaine '+wf.n+(wc?' · en cours':' · '+wf.dates)+' · pédagogie',wf.ped,sw.qp)}${carteQuiz('Semaine '+wf.n+' · protocoles',wf.pro,sw.qr)}
+    <div class="k-card" style="margin:0;background:var(--orange-light);border-color:rgba(232,98,26,.3)"><div style="font-size:12.5px;font-weight:800;color:#B25E00">Envoyer</div>
+      <b style="display:block;margin:2px 0 8px;line-height:1.3">Semaine ${wf.n} · ${wf.dates}</b>
+      <button class="btn primary" onclick="envoyerSemaine(${wf.n})" ${pret?'':'disabled title="Les deux quiz doivent exister et être publiés."'}>${ic('send',16)} Envoyer la semaine</button></div></div>`;
+  const aide=(manquants?`<div class="k-card" style="font-size:13px"><b style="color:var(--danger-text)">⚠ ${manquants} quiz du planning sont introuvables.</b> Un quiz est reconnu à son titre, qui doit commencer par « Thème N » (comme dans Mon espace).</div>`:'')
+    +(brouillons.length?`<div class="k-card" style="font-size:13px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap"><span><b>${pluriel(brouillons.length,'quiz du parcours')} ${brouillons.length>1?'sont':'est'} encore en brouillon</b> : leur lien ne fonctionne pas tant qu'ils ne sont pas publiés.</span><button class="btn purple" onclick="publierParcours()">Publier les ${brouillons.length} quiz</button></div>`:'')
+    +(parcErr?`<div class="k-card" style="color:var(--danger-text);font-size:13px">⚠ ${esc(parcErr)}</div>`:'');
+  const planEnvois=`<details class="k-card" style="padding:0"><summary style="cursor:pointer;padding:14px 18px;font-weight:700;color:var(--purple)">Envois semaine par semaine</summary>
+    <div class="k-tbw" style="border:0;border-top:1px solid var(--border);border-radius:0;margin:0"><table class="k-tb"><tbody>${semaines.map(w=>{const ok=w.qp&&w.qr&&w.qp.publie&&w.qr.publie;
+      return `<tr><td style="white-space:nowrap"><b>Semaine ${w.n}</b><small style="display:block;color:var(--text-muted)">${w.dates}${w.note?' ('+w.note+')':''}</small></td>
+      <td class="t" style="font-size:13px">${w.qp?esc(w.qp.titre):'<span style="color:var(--danger-text)">⚠ introuvable</span>'}<small>${w.qr?esc(w.qr.titre):'⚠ introuvable'}</small></td>
+      <td style="text-align:right"><button class="btn k-s primary" onclick="envoyerSemaine(${w.n})" ${ok?'':'disabled title="Les deux quiz doivent exister et être publiés."'}>${ic('send',15)} Envoyer</button></td></tr>`;}).join('')}
+      <tr><td style="white-space:nowrap"><b>Semaine 9</b><small style="display:block;color:var(--text-muted)">21 – 24 déc. (rattrapage)</small></td>
+      <td class="t" style="font-size:13px">${qReg?esc(qReg.titre):'<span style="color:var(--danger-text)">⚠ quiz du règlement intérieur introuvable</span>'}<small>${qReg?(qReg.publie?'Publié':'Brouillon'):''}</small></td>
+      <td style="text-align:right"><button class="btn k-s primary" onclick="envoyerReglement()" ${qReg&&qReg.publie?'':'disabled'}>${ic('send',15)} Envoyer</button></td></tr></tbody></table></div></details>`;
+  app().innerHTML=`${tabs('parcours')}
+    <div class="k-head"><div><h1>Parcours &amp; suivi</h1><p>16 quiz, deux par semaine, du 26 octobre au 18 décembre 2026, puis le quiz du règlement intérieur en semaine 9 (rattrapage).</p></div></div>
+    ${aide}${focus}
+    <div class="k-tools">
+      <div class="k-seg" style="margin:0"><button id="k-m-tous" class="${parcMode==='tous'?'on':''}" onclick="parcSetMode('tous')">Tout le monde</button><button id="k-m-retard" class="${parcMode==='retard'?'on':''}" onclick="parcSetMode('retard')">En retard</button></div>
+      <select class="form-select" aria-label="Crèche" onchange="parcCreche=this.value;renderParcours()"><option value="">Toutes les crèches</option>${creches.map(c=>`<option value="${esc(c)}" ${c===parcCreche?'selected':''}>${esc(c)}</option>`).join('')}</select>
+      <div class="k-leg" style="margin-left:auto"><span><span class="k-c c2">✔</span>deux quiz</span><span><span class="k-c c1">½</span>un seul</span><span><span class="k-c c0">–</span>en retard</span><span><span class="k-c cn">·</span>à venir</span></div>
+    </div>
+    <div id="k-mx"></div>
+    <p style="font-size:12px;color:var(--text-muted);margin:-4px 0 14px">Cochez des personnes pour les relancer : le mail part avec les quiz qui leur manquent.</p>
+    ${planEnvois}
+    <details class="k-card" style="padding:0"><summary style="cursor:pointer;padding:14px 18px;font-weight:700;color:var(--purple)">Bilan détaillé</summary><div style="padding:0 18px 14px">${blocBilan(liste,semaines,qReg)}</div></details>
+    <details class="k-card" style="padding:0"><summary style="cursor:pointer;padding:14px 18px;font-weight:700;color:var(--purple)">Retardataires par crèche (liste à copier)</summary><div style="padding:0 18px 14px">${blocRetardataires(liste,semaines,qReg)}</div></details>
+    ${D.ignoresHtml}`;
+  majMatrice();
+}
+function parcSetMode(m){parcMode=m;['tous','retard'].forEach(x=>document.getElementById('k-m-'+x).classList.toggle('on',x===m));majMatrice();}
+function majMatrice(){
+  const D=PARC_D,box=document.getElementById('k-mx');if(!box)return;
+  const{semaines,qReg,liste}=D,auj=parcAujourdhui();
+  const lignes=calculerRetards(liste,semaines,qReg),retard=new Set(lignes.filter(l=>l.retard.length).map(l=>l.p.k));
+  const l=liste.filter(p=>parcMode==='tous'||retard.has(p.k));
+  [...parcSel].forEach(k=>{if(!liste.some(p=>p.k===k))parcSel.delete(k);});
+  const wc=parcSemaineCourante();
+  box.innerHTML=liste.length?`<div class="k-tbw"><table class="k-tb k-mx"><thead><tr>
+    <th><label style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" aria-label="Tout sélectionner" ${l.length&&l.every(p=>parcSel.has(p.k))?'checked':''} onchange="parcSelTout(this.checked)"> Personne</label></th>
+    ${semaines.map(w=>`<th class="${wc&&wc.n===w.n?'now':''}" title="${esc(w.dates)}">S${w.n}</th>`).join('')}<th title="Quiz du règlement intérieur (rattrapage)">S9</th><th>Réussite</th></tr></thead><tbody>
+    ${l.map(p=>{const pcts=p.pcts,m=pcts.length?Math.round(pcts.reduce((a,b)=>a+b,0)/pcts.length):null,ls=lignes.find(x=>x.p===p);
+      return `<tr class="${parcSel.has(p.k)?'sel':''}"><td><label style="display:flex;gap:10px;align-items:center;cursor:pointer;margin:0"><input type="checkbox" aria-label="Sélectionner ${esc(p.prenom+' '+p.nom)}" ${parcSel.has(p.k)?'checked':''} onchange="parcSelPers('${esc(p.k).replace(/'/g,"\\'")}',this.checked)">
+        <span style="line-height:1.25"><b>${p.ref?`<a href="https://koalakids-app.github.io/gestion-stock/employes.html?employe=${encodeURIComponent(p.ref)}" target="_blank" rel="noopener" style="color:var(--purple)" onclick="event.stopPropagation()">${esc(p.prenom)} ${esc(p.nom)}</a>`:esc(p.prenom)+' '+esc(p.nom)}</b><small style="display:block;color:var(--text-muted);font-size:12px">${esc(p.creche||'—')}</small></span></label></td>
+      ${semaines.map(w=>{const c=parcCellule(p,w);return `<td><span class="k-c ${c[0]}" title="${c[2]}">${c[1]}</span></td>`;}).join('')}
+      <td><span class="k-c ${qReg&&p.ids.has(qReg.id)?'c2':'cn'}" title="Quiz du règlement intérieur">${qReg&&p.ids.has(qReg.id)?'✔':'·'}</span></td>
+      <td>${m===null?'<span style="color:var(--text-light)">—</span>':`<b style="color:${m>=80?'var(--success-text)':m>=60?'var(--purple)':'var(--danger-text)'}">${m} %</b>`}</td></tr>`;}).join('')||`<tr><td colspan="${semaines.length+3}" style="text-align:center;color:var(--text-muted);padding:24px">Personne n’est en retard dans cette sélection.</td></tr>`}
+    </tbody></table></div>`:'<div class="k-card"><p style="font-size:13px;color:var(--text-muted)">Aucune personne dans le parcours pour l’instant (aucun envoi ni résultat).</p></div>';
+  parcBar();
+}
+function parcSelPers(k,on){on?parcSel.add(k):parcSel.delete(k);majMatrice();}
+function parcSelTout(on){
+  const D=PARC_D,retard=new Set(calculerRetards(D.liste,D.semaines,D.qReg).filter(l=>l.retard.length).map(l=>l.p.k));
+  D.liste.filter(p=>parcMode==='tous'||retard.has(p.k)).forEach(p=>on?parcSel.add(p.k):parcSel.delete(p.k));majMatrice();
+}
+function parcBar(){
+  if(view!=='parcours'||!parcSel.size)return kBarOff();
+  kBar(pluriel(parcSel.size,'personne')+' à relancer',`<button class="btn primary" onclick="relancerSelection()">${ic('bell',16)} Relancer la sélection</button><button class="btn" onclick="parcSel.clear();majMatrice()">Annuler</button>`);
+}
+/* Relance : pour les personnes cochées, on regroupe les quiz qu'il leur manque. Un seul quiz manquant
+   en commun : l'écran d'envoi s'ouvre directement ; plusieurs : on choisit lequel relancer d'abord. */
+function relancerSelection(){
+  const D=PARC_D,par={};
+  calculerRetards(D.liste,D.semaines,D.qReg).filter(l=>parcSel.has(l.p.k)).forEach(l=>{
+    [...l.retard,...l.cours].forEach(r=>{(par[r.id]=par[r.id]||{titre:r.titre,sem:r.sem,pers:[]}).pers.push(l.p);});});
+  const ids=Object.keys(par).sort((a,b)=>par[a].sem-par[b].sem);
+  if(!ids.length)return alert('Aucun quiz à relancer pour ces personnes : elles ont tout passé, ou rien ne leur a encore été envoyé.');
+  if(ids.length===1)return relancerQuiz(ids[0],par[ids[0]].pers);
+  parcRelance=par;
+  kDrawer(kDrEntete('',"Relancer la sélection")+`<div class="bd"><p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">Ces personnes n’ont pas passé plusieurs quiz. Un envoi se fait quiz par quiz : choisissez celui à relancer.</p>
+    ${ids.map(id=>`<button class="btn" style="width:100%;justify-content:space-between;margin-bottom:8px;padding:12px 14px;text-align:left" onclick="relancerQuiz('${id}',parcRelance['${id}'].pers)"><span><b style="display:block">${esc(par[id].titre)}</b><span style="font-weight:500;font-size:12.5px;color:var(--text-muted)">Semaine ${par[id].sem}</span></span><span class="k-badge r">${pluriel(par[id].pers.length,'personne')}</span></button>`).join('')}</div>`);
+}
+let parcRelance={};
+async function relancerQuiz(id,pers){
+  kFermerDrawer();
+  await openEnvoi('quiz',id);
+  if(!ENV)return;
+  ENV.retour='parcours';
+  const refs=new Set(pers.map(p=>p.ref).filter(Boolean)),noms=new Set(pers.map(cleP));
+  ENV.sel=new Set(personnes().filter(p=>(p.ref&&refs.has(p.ref))||noms.has(cleP(p))).map(p=>p.email));
+  envMajListe();
+}
+
+
 /* Bilan : chiffres agrégés (aucun nom) sur les personnes affichées par le filtre de crèche.
    Le taux de participation d'une semaine = personnes ayant passé le quiz / personnes ayant
    passé au moins un quiz du parcours (l'effectif attendu n'est pas connu de cette page). */
@@ -744,8 +912,8 @@ function calculerRetards(liste,semaines,qReg){
       if(!q||!q.publie||auj<debut)return;
       const fait=p.ids.has(q.id);
       if(parcEnvoisOk&&!fait&&!p.envoyes.has(q.id))return;
-      if(auj>fin){dus++;if(!fait)retard.push({sem,titre:q.titre});}
-      else if(!fait)cours.push({sem,titre:q.titre});
+      if(auj>fin){dus++;if(!fait)retard.push({sem,titre:q.titre,id:q.id});}
+      else if(!fait)cours.push({sem,titre:q.titre,id:q.id});
     };
     semaines.forEach(w=>{voir(w.qp,w.n,w.debut,w.fin);voir(w.qr,w.n,w.debut,w.fin);});
     voir(qReg,9,REGLEMENT_DEBUT,REGLEMENT_FIN);
@@ -980,21 +1148,6 @@ async function jeuCopierLien(){
   catch(e){m.className='save-status';m.textContent=url;}
 }
 
-/* ===== NAVIGATION ONGLETS ===== */
-function tabs(active){
-  const t=(id,label)=>`<button class="tab ${active===id?'on':''}" onclick="goTab('${id}')">${label}</button>`;
-  return `<div class="tabs">${t('quiz','Quiz')}${t('parcours','Parcours quiz')}${t('formations','Formations')}${t('seances','Séances')}${t('echanges','Échanges')}${t('jeu','Jeu')}</div>`;
-}
-function goTab(id){
-  if(id==='quiz'){view='list';loadQuizzes();}
-  else if(id==='parcours'){loadParcours();}
-  else if(id==='seances'){loadTraces();}
-  else if(id==='sites'){loadSites();}
-  else if(id==='echanges'){loadEchanges();}
-  else if(id==='jeu'){view='jeu';render();}
-  else{view='themes';loadThemes();}
-}
-
 function renderLogin(){
   app().innerHTML=`
   <div class="start-screen" style="max-width:420px;margin:2rem auto">
@@ -1100,58 +1253,113 @@ async function loadQuizzes(){
   render();
 }
 
+/* ===== CONTENUS › QUIZ : tableau, publication en un clic, actions groupées, tiroir ===== */
+let kfQ='',kfBloc='',kfPub='',kSel=new Set();
+const blocLib=b=>b==='pedagogie'?'Pédagogie':b==='protocoles'?'Protocoles':'Autre';
 function renderList(){
   const base=quizBase();
-  const carte=q=>`
-    <div class="question-card" style="margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-        <div style="flex:1;min-width:200px">
-          <h3 style="font-size:16px;font-weight:700">${esc(q.titre)}</h3>
-          <p style="font-size:13px;color:var(--text-muted);margin-top:2px">${esc(q.description)}</p>
-          <p style="font-size:12px;color:var(--text-light);margin-top:6px">
-            ${q._c.q} question${q._c.q>1?'s':''}${q._c.si?` (<span style="color:var(--orange);font-weight:600">${q._c.si} sans image</span>)`:''} · ${q._c.r} résultat${q._c.r>1?'s':''} ·
-            ${q.mode==='profil'?'<span style="color:var(--purple);font-weight:600">Profil sans note</span> · ':''}<span style="color:${q.publie?'var(--success-text)':'var(--text-light)'}">${q.publie?'● Publié':'○ Brouillon'}</span>
-          </p>
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="openQuiz('${q.id}')">Modifier</button>
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="openResults('${q.id}')">Résultats (${q._c.r})</button>
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="togglePublish('${q.id}',${q.publie})">${q.publie?'Dépublier':'Publier'}</button>
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="copyLink('${q.id}')">Copier le lien</button>
-        ${PARTAGE_OK?`<button class="btn" style="padding:7px 14px;font-size:13px" onclick="copyLink('${q.id}',true)">↗ Partager…</button>`:''}
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="openEnvoi('quiz','${q.id}')">✉ Envoyer par mail</button>
-        <button class="btn" style="padding:7px 14px;font-size:13px;color:var(--danger-text)" onclick="deleteQuiz('${q.id}')">Supprimer</button>
-      </div>
-    </div>`;
-  const liste=filtreSansImage?quizzes.filter(q=>(q._c.si||0)>0):quizzes;
   const totalSansImage=quizzes.reduce((a,q)=>a+(q._c.si||0),0);
-  const GROUPES=[['pedagogie','Projet pédagogique'],['protocoles','Protocoles']];
-  const rang=q=>Number.isInteger(q.ordre)?q.ordre:9999;
-  const sections=GROUPES.map(([code,nom])=>[nom,liste.filter(q=>q.bloc===code).sort((x,y)=>rang(x)-rang(y))]);
-  const autres=liste.filter(q=>!GROUPES.some(([c])=>c===q.bloc));
-  if(autres.length)sections.push([sections.some(([,l])=>l.length)?'Autres quiz':'Mes quiz',autres]);
-  const items=liste.length?sections.filter(([,l])=>l.length).map(([nom,l])=>`
-    <h3 style="font-size:15px;font-weight:700;color:var(--purple);margin:1.5rem 0 .75rem;padding-bottom:6px;border-bottom:2px solid var(--purple-light)">${esc(nom)} <span style="font-weight:500;color:var(--text-light);font-size:13px">· ${l.length} quiz</span></h3>${l.map(carte).join('')}`).join(''):`<div class="center-msg">Aucun quiz. Créez le premier.</div>`;
   app().innerHTML=`
     ${tabs('quiz')}
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;gap:12px;flex-wrap:wrap">
-      <h2 style="font-size:20px;color:var(--purple)">Mes quiz</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <div class="k-head">
+      <div><h1>Contenus</h1><p>Les quiz et les formations de l’équipe, au même endroit.</p></div>
+      <div class="k-row">
         <input type="file" accept="application/json" id="import-json-input" style="display:none" onchange="importQuizJSON(this)">
         <button class="btn" onclick="toggleSansImage()" title="N'afficher que les quiz dont des questions n'ont pas d'image">${filtreSansImage?'✓ ':''}Questions sans image (${totalSansImage})</button>
         <button class="btn" onclick="document.getElementById('import-json-input').click()">⇪ Importer JSON</button>
         <button class="btn purple" onclick="newQuiz()">+ Nouveau quiz</button>
       </div>
     </div>
-    <p style="font-size:12px;color:var(--text-light);margin:-1rem 0 1.25rem">
+    <div class="k-tools">
+      <input class="form-input" id="k-q" type="search" placeholder="Rechercher un quiz…" aria-label="Rechercher un quiz" value="${esc(kfQ)}" oninput="kfQ=this.value.trim().toLowerCase();kMajListe()">
+      <select class="form-select" aria-label="Filtrer par bloc" onchange="kfBloc=this.value;kMajListe()">
+        <option value="">Tous les blocs</option>${[['pedagogie','Pédagogie'],['protocoles','Protocoles'],['autre','Autres']].map(([v,l])=>`<option value="${v}" ${kfBloc===v?'selected':''}>${l}</option>`).join('')}</select>
+      <select class="form-select" aria-label="Filtrer par statut" onchange="kfPub=this.value;kMajListe()">
+        <option value="">Tous les statuts</option><option value="1" ${kfPub==='1'?'selected':''}>Publiés</option><option value="0" ${kfPub==='0'?'selected':''}>Brouillons</option></select>
+    </div>
+    <div id="k-liste"></div>
+    <details style="margin:.75rem 0">
+      <summary style="cursor:pointer;font-size:13px;font-weight:700;color:var(--purple)">Format du fichier JSON à importer</summary>
+      <p style="font-size:12px;color:var(--text-light);margin:.5rem 0">
       Format JSON attendu : un quiz — <code>{"titre","description","questions":[{"enonce","options":[...],"reponses":[0],"multi":false}]}</code>
       — ou un tableau de plusieurs quiz. Quiz de profil (sans note) : ajouter <code>"mode":"profil"</code>, <code>"axes":[{"code","libelle","texte_appui","texte_construction","texte_accompagner"}]</code> et, pour chaque question, <code>"type_question"</code>, <code>"axe"</code> et <code>"lectures"</code> (une valeur « appui », « construction » ou « accompagner » par option) à la place de <code>reponses</code>. <code>reponses</code> contient les index (à partir de 0) des bonnes options.
-    </p>${items}
+    </p>
+    </details>
     <p style="font-size:12px;color:var(--text-light);margin-top:1rem">Lien salariées : ${esc(base)}?quiz=IDENTIFIANT</p>`;
+  kMajListe();
 }
 
 function toggleSansImage(){filtreSansImage=!filtreSansImage;render();}
+function kQuizFiltres(){
+  const rang=q=>Number.isInteger(q.ordre)?q.ordre:9999,grp=q=>q.bloc==='pedagogie'?0:q.bloc==='protocoles'?1:2;
+  return quizzes.filter(q=>(!kfQ||((q.titre||'')+' '+(q.description||'')).toLowerCase().includes(kfQ))
+    &&(!kfBloc||(q.bloc==='pedagogie'||q.bloc==='protocoles'?q.bloc:'autre')===kfBloc)
+    &&(kfPub===''||String(+!!q.publie)===kfPub)&&(!filtreSansImage||(q._c.si||0)>0))
+    .sort((a,b)=>grp(a)-grp(b)||rang(a)-rang(b));
+}
+function kMajListe(){
+  const box=document.getElementById('k-liste');if(!box)return;
+  const l=kQuizFiltres();kSel.forEach(id=>{if(!quizzes.some(q=>q.id===id))kSel.delete(id);});
+  box.innerHTML=l.length?`<div class="k-tbw"><table class="k-tb"><thead><tr>
+    <th style="width:34px"><input type="checkbox" id="k-all" aria-label="Tout sélectionner" ${l.every(q=>kSel.has(q.id))?'checked':''} onchange="kSelTout(this.checked)"></th>
+    <th>Quiz</th><th class="k-hm">Bloc</th><th>Statut</th><th class="k-hm">Résultats</th><th></th></tr></thead><tbody>${l.map(q=>`
+    <tr class="k-clic ${kSel.has(q.id)?'sel':''}" onclick="kDrawerQuiz('${q.id}')">
+      <td onclick="event.stopPropagation()"><input type="checkbox" aria-label="Sélectionner ${esc(q.titre)}" ${kSel.has(q.id)?'checked':''} onchange="kSelQuiz('${q.id}',this.checked)"></td>
+      <td class="t"><b>${esc(q.titre)}</b><small>${pluriel(q._c.q,'question')}${q._c.si?` · <span style="color:var(--orange);font-weight:700">${q._c.si} sans image</span>`:''}${q.mode==='profil'?' · <span style="color:var(--purple);font-weight:700">Profil sans note</span>':''}</small></td>
+      <td class="k-hm"><span class="k-badge v">${blocLib(q.bloc)}</span></td>
+      <td onclick="event.stopPropagation()"><div class="k-row nw"><button class="k-sw ${q.publie?'on':''}" role="switch" aria-checked="${!!q.publie}" aria-label="${q.publie?'Dépublier':'Publier'} ${esc(q.titre)}" onclick="kPublier('${q.id}')"></button><span class="k-badge k-hm ${q.publie?'g':'a'}">${q.publie?'Publié':'Brouillon'}</span></div></td>
+      <td class="k-hm">${q._c.r}</td>
+      <td onclick="event.stopPropagation()"><div class="k-acts"><button class="btn k-s k-hm" onclick="openEnvoi('quiz','${q.id}')" ${q.publie?'':'disabled title="Publiez le quiz pour pouvoir l’envoyer"'}>${ic('send',15)} Envoyer</button>${kMenu(kItemsQuiz(q))}</div></td>
+    </tr>`).join('')}</tbody></table></div>`:'<div class="center-msg">Aucun quiz ne correspond à ces filtres.</div>';
+  kBarQuiz();
+}
+function kItemsQuiz(q){
+  return [['Modifier',`openQuiz('${q.id}')`,'pencil'],['Résultats ('+q._c.r+')',`openResults('${q.id}')`,'chart'],['Copier le lien',`copyLink('${q.id}')`,'link'],
+    ...(PARTAGE_OK?[['Partager…',`copyLink('${q.id}',true)`,'share']]:[]),'-',['Supprimer',`deleteQuiz('${q.id}')`,'trash',true]];
+}
+async function kPublier(id){
+  const q=quizzes.find(x=>x.id===id);if(!q)return;
+  const{error}=await db.from('quiz').update({publie:!q.publie}).eq('id',id);
+  if(error)return alert('Erreur : '+error.message);
+  q.publie=!q.publie;kMajListe();majBadges();
+}
+function kSelQuiz(id,on){on?kSel.add(id):kSel.delete(id);kMajListe();}
+function kSelTout(on){kQuizFiltres().forEach(q=>on?kSel.add(q.id):kSel.delete(q.id));kMajListe();}
+function kBarQuiz(){
+  if(view!=='list'||!kSel.size)return kBarOff();
+  kBar(pluriel(kSel.size,'quiz sélectionné'),
+    `<button class="btn" onclick="kLotPublier(true)">${ic('eye',16)} Publier</button><button class="btn" onclick="kLotPublier(false)">${ic('eyeoff',16)} Dépublier</button><button class="btn" onclick="kSel.clear();kMajListe()">Annuler</button>`);
+}
+async function kLotPublier(v){
+  const ids=[...kSel];if(!ids.length)return;
+  if(!confirm((v?'Publier ':'Dépublier ')+pluriel(ids.length,'quiz')+' ?\n\nAucun mail ne part : l’envoi se fait séparément.'))return;
+  const{error}=await db.from('quiz').update({publie:v}).in('id',ids);
+  if(error)return alert('Erreur : '+error.message);
+  quizzes.forEach(q=>{if(kSel.has(q.id))q.publie=v;});kSel.clear();kMajListe();majBadges();
+}
+async function kDrawerQuiz(id){
+  const q=quizzes.find(x=>x.id===id);if(!q)return;
+  const lien=quizBase()+'?quiz='+id;
+  kDrawer(kDrEntete(`<span class="k-badge v">${blocLib(q.bloc)}</span><span class="k-badge ${q.publie?'g':'a'}">${q.publie?'Publié':'Brouillon'}</span>`,q.titre)+`<div class="bd">
+    <div class="k-stats"><div><b>${q._c.q}</b><span>questions</span></div><div><b>${q._c.r}</b><span>résultat${q._c.r>1?'s':''}</span></div><div><b>${q.mode==='profil'?'Profil':'Noté'}</b><span>${q.mode==='profil'?'sans note':'avec score'}</span></div></div>
+    <label class="form-label">Lien à partager</label>
+    <div class="k-lien">${ic('link',16)}<span>${esc(lien)}</span><button class="btn k-s" onclick="copierLien('${esc(lien)}');this.textContent='Copié'">Copier</button></div>
+    ${q.publie?'':'<p style="font-size:12.5px;margin-top:8px;color:#B25E00">⚠ Brouillon : le lien ne fonctionne pas tant que le quiz n’est pas publié.</p>'}
+    <div class="k-g2">
+      <button class="btn purple" onclick="kFermerDrawer();openEnvoi('quiz','${q.id}')" ${q.publie?'':'disabled'}>${ic('send',16)} Envoyer par mail</button>
+      <button class="btn" onclick="kFermerDrawer();openQuiz('${q.id}')">${ic('pencil',16)} Modifier</button>
+      <button class="btn" onclick="kPublier('${q.id}').then(()=>kDrawerQuiz('${q.id}'))">${ic(q.publie?'eyeoff':'eye',16)} ${q.publie?'Dépublier':'Publier'}</button>
+      ${PARTAGE_OK?`<button class="btn" onclick="copyLink('${q.id}',true)">${ic('share',16)} Partager…</button>`:`<button class="btn" onclick="kFermerDrawer();openResults('${q.id}')">${ic('chart',16)} Résultats</button>`}
+    </div>
+    <h4 style="font-size:15px;color:var(--purple);margin:20px 0 6px">Derniers résultats</h4><div id="k-dr-res" style="font-size:13px;color:var(--text-muted)">Chargement…</div>
+    <button class="btn k-s" style="margin-top:10px" onclick="kFermerDrawer();openResults('${q.id}')">Voir tous les résultats</button>
+    <hr style="border:0;border-top:1px solid var(--border);margin:18px 0 12px"><button class="btn k-s" style="color:var(--danger-text)" onclick="kFermerDrawer();deleteQuiz('${q.id}')">${ic('trash',15)} Supprimer ce quiz</button></div>`);
+  const{data,error}=await db.from('resultats').select('prenom,nom,creche,passe_le,total,pourcentage,detail').eq('quiz_id',id).order('passe_le',{ascending:false}).limit(5);
+  const el=document.getElementById('k-dr-res');if(!el)return;
+  el.innerHTML=error?'⚠ '+esc(error.message):(data&&data.length)?data.map(r=>`<div class="k-act"><span class="k-av">${esc(((r.prenom||'?')[0]+((r.nom||'')[0]||'')).toUpperCase())}</span><div style="flex:1;min-width:0"><b style="color:var(--text)">${esc(r.prenom)} ${esc(r.nom)}</b><span style="display:block;font-size:12px">${esc(r.creche||'—')} · ${esc(dfrCourt(r.passe_le))}</span></div><span class="k-badge g">${r.total>0?r.pourcentage+' %':resumeProfil(r)}</span></div>`).join(''):'Aucun résultat pour l’instant.';
+}
+const resumeProfil=r=>{const a=axesDe(r);return a.length?a.filter(x=>x.niveau==='appui').length+'/'+a.length+' appuis':'profil';};
+
 
 function quizBase(){
   let u=location.href.split('?')[0].split('#')[0];
@@ -1875,11 +2083,9 @@ function renderThemes(){
           <button class="btn" style="padding:4px 9px;font-size:12px" onclick="moveTheme(${i},1)" ${i===themes.length-1?'disabled':''}>↓</button>
         </div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn primary" style="padding:7px 14px;font-size:13px" onclick="openTheme('${t.id}')">Ouvrir (${t._n})</button>
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="editTheme('${t.id}')">Renommer</button>
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="copyThemeLink('${t.id}')">🔗 Lien du parcours</button>
-        <button class="btn" style="padding:7px 14px;font-size:13px;color:var(--danger-text)" onclick="deleteTheme('${t.id}')">Supprimer</button>
+      <div class="k-row" style="margin-top:12px">
+        <button class="btn primary k-s" onclick="openTheme('${t.id}')">Ouvrir (${t._n})</button>
+        ${kMenu([['Renommer',`editTheme('${t.id}')`,'pencil'],['Copier le lien du parcours',`copyThemeLink('${t.id}')`,'link'],'-',['Supprimer',`deleteTheme('${t.id}')`,'trash',true]])}
       </div>
     </div>`;
   /* Les thèmes d'un même programme (colonne theme.programme) sont rassemblés dans un bloc repliable,
@@ -1901,7 +2107,7 @@ function renderThemes(){
   app().innerHTML=`
     ${tabs('formations')}
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;gap:12px;flex-wrap:wrap">
-      <h2 style="font-size:20px;color:var(--purple)">Thèmes de formation</h2>
+      <h1 style="font-size:24px;color:var(--purple)">Thèmes de formation</h1>
       <button class="btn purple" onclick="newTheme()">+ Nouveau thème</button>
     </div>
     ${themes.length>3?barreFiltre('Rechercher un thème…',false):''}
@@ -1973,44 +2179,24 @@ async function loadModules(){
 }
 
 function renderModules(){
-  const items=curModules.length?curModules.map((m,i)=>`
-    <div class="question-card carte-filtrable" data-q="${esc((m.titre+' '+(m.accroche||'')).toLowerCase())}" data-pub="${m.publie?'1':'0'}" style="margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
-        <div style="flex:1;min-width:200px">
-          <h3 style="font-size:16px;font-weight:700"><span style="color:var(--orange);margin-right:6px">${i+1}.</span>${esc(m.titre)}</h3>
-          <p style="font-size:13px;color:var(--text-muted);margin-top:2px">${esc(m.accroche)||'<em style="color:var(--text-light)">Aucune accroche</em>'}</p>
-          <p style="font-size:12px;color:var(--text-light);margin-top:6px">
-            ${m._b} bloc${m._b>1?'s':''} ·
-            <span style="color:${m.publie?'var(--success-text)':'var(--text-light)'}">${m.publie?'● Publié':'○ Brouillon'}</span>
-          </p>
-        </div>
-        <div style="display:flex;gap:6px">
-          <button class="btn" style="padding:4px 9px;font-size:12px" onclick="moveModule(${i},-1)" ${i===0?'disabled':''}>↑</button>
-          <button class="btn" style="padding:4px 9px;font-size:12px" onclick="moveModule(${i},1)" ${i===curModules.length-1?'disabled':''}>↓</button>
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <button class="btn primary" style="padding:7px 14px;font-size:13px" onclick="editContent('${m.id}')">Modifier le contenu</button>
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="editModule('${m.id}')">Renommer</button>
-        ${m.trame?`<button class="btn" style="padding:7px 14px;font-size:13px" onclick="nouvelleTraceDe('${m.id}')">Trace de séance</button>`:''}
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="copyModuleLink('${m.id}')">Copier le lien</button>
-        ${PARTAGE_OK?`<button class="btn" style="padding:7px 14px;font-size:13px" onclick="copyModuleLink('${m.id}',true)">↗ Partager…</button>`:''}
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="openEnvoi('module','${m.id}')">✉ Envoyer par mail</button>
-        <button class="btn" style="padding:7px 14px;font-size:13px" onclick="toggleModule('${m.id}',${m.publie})">${m.publie?'Dépublier':'Publier'}</button>
-        <button class="btn" style="padding:7px 14px;font-size:13px;color:var(--danger-text)" onclick="deleteModule('${m.id}')">Supprimer</button>
-      </div>
-    </div>`).join(''):`<div class="center-msg">Aucun module dans ce thème. Créez le premier.</div>`;
+  const items=curModules.length?`<div class="k-tbw"><table class="k-tb"><tbody>${curModules.map((m,i)=>`
+    <tr class="carte-filtrable" data-q="${esc((m.titre+' '+(m.accroche||'')).toLowerCase())}" data-pub="${m.publie?'1':'0'}">
+      <td style="width:76px"><div class="k-row nw"><button class="btn k-ib" aria-label="Monter" onclick="moveModule(${i},-1)" ${i===0?'disabled':''}>↑</button><button class="btn k-ib" aria-label="Descendre" onclick="moveModule(${i},1)" ${i===curModules.length-1?'disabled':''}>↓</button></div></td>
+      <td class="t"><b><span style="color:var(--orange);margin-right:6px">${i+1}.</span>${esc(m.titre)}</b><small>${esc(m.accroche)||'<em>Aucune accroche</em>'}</small><small>${pluriel(m._b,'bloc')}</small></td>
+      <td><div class="k-row nw"><button class="k-sw ${m.publie?'on':''}" role="switch" aria-checked="${!!m.publie}" aria-label="${m.publie?'Dépublier':'Publier'} ${esc(m.titre)}" onclick="toggleModule('${m.id}',${!!m.publie})"></button><span class="k-badge k-hm ${m.publie?'g':'a'}">${m.publie?'Publié':'Brouillon'}</span></div></td>
+      <td><div class="k-acts"><button class="btn purple k-s" onclick="editContent('${m.id}')">${ic('pencil',15)} Modifier le contenu</button>
+        <button class="btn k-s k-hm" onclick="openEnvoi('module','${m.id}')" ${m.publie?'':'disabled title="Publiez le module pour pouvoir l’envoyer"'}>${ic('send',15)} Envoyer</button>
+        ${kMenu([['Renommer',`editModule('${m.id}')`,'pencil'],...(m.trame?[['Trace de séance',`nouvelleTraceDe('${m.id}')`,'list']]:[]),['Copier le lien',`copyModuleLink('${m.id}')`,'link'],...(PARTAGE_OK?[['Partager…',`copyModuleLink('${m.id}',true)`,'share']]:[]),'-',['Supprimer',`deleteModule('${m.id}')`,'trash',true]])}</div></td>
+    </tr>`).join('')}</tbody></table></div>`:`<div class="center-msg">Aucun module dans ce thème. Créez le premier.</div>`;
   app().innerHTML=`
     ${tabs('formations')}
     <button class="btn" style="margin-bottom:1rem" onclick="loadThemes()">← Tous les thèmes</button>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;gap:12px;flex-wrap:wrap">
-      <h2 style="font-size:20px;color:var(--purple)">${esc(curTheme.nom)}</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn" onclick="copyThemeLink('${curTheme.id}')">🔗 Copier le lien du parcours</button>
-        ${PARTAGE_OK?`<button class="btn" onclick="copyThemeLink('${curTheme.id}',true)">↗ Partager le parcours…</button>`:''}
-        <button class="btn" onclick="envoyerParcours()">✉ Envoyer le parcours par mail</button>
-        <button class="btn" onclick="choisirQuizTheme()">🎯 Quiz de fin${curTheme.quiz_id?' ✓':''}</button>
-        <button class="btn" onclick="importModuleJSON()">⇩ Importer (JSON IA)</button>
+      <h1 style="font-size:24px;color:var(--purple)">${esc(curTheme.nom)}</h1>
+      <div class="k-row">
+        <button class="btn" onclick="envoyerParcours()">${ic('send',16)} Envoyer le parcours</button>
+        <button class="btn" onclick="choisirQuizTheme()">Quiz de fin${curTheme.quiz_id?' ✓':''}</button>
+        ${kMenu([['Copier le lien du parcours',`copyThemeLink('${curTheme.id}')`,'link'],...(PARTAGE_OK?[['Partager le parcours…',`copyThemeLink('${curTheme.id}',true)`,'share']]:[]),['Importer (JSON IA)','importModuleJSON()','copy']])}
         <button class="btn purple" onclick="newModule()">+ Nouveau module</button>
       </div>
     </div>
@@ -3298,6 +3484,174 @@ function previewModule(){
   w.document.close();
 }
 
+
+/* ===== NAVIGATION LATÉRALE, MENUS, TIROIR, BARRE D'ACTIONS (maquette-quiz-formations.html) ===== */
+const IC={
+ home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+ list:'<path d="M4 5h16M4 12h16M4 19h16"/>',
+ route:'<path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ game:'<rect x="3" y="8" width="18" height="10" rx="4"/><path d="M8 11v4M6 13h4M16 12h.01M18 14h.01"/>',
+ send:'<path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/>',
+ dots:'<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ pencil:'<path d="M4 20l4-1L19 8l-3-3L5 16z"/>',
+ trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ alarm:'<circle cx="12" cy="13" r="7"/><path d="M12 9v4l2 2M5 4L3 6M19 4l2 2"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 6.2A9 9 0 0 1 21 12a14 14 0 0 1-3 3.6M6.5 6.6A14 14 0 0 0 3 12c2 4 5.5 6 9 6a9 9 0 0 0 3.4-.7"/>',
+ eye:'<path d="M2 12c2-4 5.5-6 10-6s8 2 10 6c-2 4-5.5 6-10 6s-8-2-10-6z"/><circle cx="12" cy="12" r="3"/>',
+ copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+ share:'<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/>',
+ bell:'<path d="M6 17h12l-1.5-2V10a4.5 4.5 0 0 0-9 0v5zM10 20a2 2 0 0 0 4 0"/>',
+ trophy:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a3 3 0 0 0 4 3M16 6h4v2a3 3 0 0 1-4 3M12 14v4M8 20h8"/>'
+};
+const ic=(n,s)=>`<svg class="k-ic" width="${s||18}" height="${s||18}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||''}</svg>`;
+
+/* Quelle entrée de la barre latérale correspond à l'écran affiché. */
+const NAV_VUE={accueil:'accueil',list:'contenus',edit:'contenus',results:'contenus',themes:'contenus',modules:'contenus',blocs:'contenus',envoi:'contenus',
+  parcours:'parcours',traces:'seances',trace:'seances',sites:'seances',echanges:'echanges',jeu:'jeu'};
+const VUES_LARGES=['accueil','list','themes','modules','parcours','results'];
+function navMaj(){
+  const sansNav=view==='login'||view==='forgot'||view==='setpwd';
+  document.getElementById('k-shell').classList.toggle('sans-nav',sansNav);
+  const g=(view==='envoi'&&ENV&&(ENV.semaine||ENV.retour))?'parcours':(NAV_VUE[view]||'');
+  document.querySelectorAll('[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===g));
+  document.getElementById('app').dataset.larg=VUES_LARGES.includes(view)?'1':'0';
+  kBarOff();
+}
+let kTodoN=0;
+function majBadges(){
+  const nb=quizzes.filter(q=>!q.publie).length;
+  const b=document.getElementById('k-nb'),n=document.getElementById('k-nn');
+  if(b)b.textContent=nb||'';if(n)n.textContent=kTodoN||'';
+}
+function tabs(active){
+  if(active!=='quiz'&&active!=='formations')return '';
+  const b=(id,lab)=>`<button class="${active===id?'on':''}" onclick="goTab('${id}')">${lab}</button>`;
+  return `<div class="k-seg" role="tablist" aria-label="Type de contenu">${b('quiz','Quiz')}${b('formations','Formations')}</div>`;
+}
+function goTab(id){
+  kFermerDrawer();
+  if(id==='accueil'){loadAccueil();}
+  else if(id==='quiz'){view='list';loadQuizzes();}
+  else if(id==='parcours'){loadParcours();}
+  else if(id==='seances'){loadTraces();}
+  else if(id==='sites'){loadSites();}
+  else if(id==='echanges'){loadEchanges();}
+  else if(id==='jeu'){view='jeu';render();}
+  else{view='themes';loadThemes();}
+}
+
+/* Menu « ⋯ » : positionné en fixe pour ne pas être rogné par les tableaux défilants. */
+function kMenu(items){
+  return `<div class="k-menuw"><button class="btn k-ib" aria-label="Plus d’actions" aria-haspopup="true" onclick="event.stopPropagation();kToggleMenu(this)">${ic('dots')}</button>
+  <div class="k-menu" onclick="event.stopPropagation()">${items.map(i=>i==='-'?'<hr>':`<button class="${i[3]?'danger':''}" onclick="kCloseMenus();${i[1]}">${ic(i[2],16)}${i[0]}</button>`).join('')}</div></div>`;
+}
+function kToggleMenu(b){
+  const m=b.nextElementSibling,on=m.classList.contains('on');kCloseMenus();if(on)return;
+  m.classList.add('on');
+  const r=b.getBoundingClientRect(),h=m.offsetHeight,w=m.offsetWidth;
+  m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';
+  m.style.top=(r.bottom+4+h>innerHeight?Math.max(8,r.top-h-4):r.bottom+4)+'px';
+}
+function kCloseMenus(){document.querySelectorAll('.k-menu.on').forEach(m=>m.classList.remove('on'));}
+document.addEventListener('click',kCloseMenus);
+window.addEventListener('scroll',kCloseMenus,true);window.addEventListener('resize',kCloseMenus);
+
+/* Tiroir latéral. */
+function kDrawer(html){
+  document.getElementById('k-dr').innerHTML=html;
+  document.getElementById('k-dr').classList.add('on');document.getElementById('k-ov').classList.add('on');
+  document.getElementById('k-dr').setAttribute('aria-hidden','false');
+}
+function kFermerDrawer(){
+  document.getElementById('k-dr').classList.remove('on');document.getElementById('k-ov').classList.remove('on');
+  document.getElementById('k-dr').setAttribute('aria-hidden','true');
+}
+const kDrEntete=(badges,titre)=>`<header><div style="flex:1"><div class="k-row" style="margin-bottom:6px">${badges}</div><h3>${esc(titre)}</h3></div><button class="btn k-ib" onclick="kFermerDrawer()" aria-label="Fermer">${ic('x')}</button></header>`;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){kFermerDrawer();kCloseMenus();}});
+
+/* Barre d'actions fixe en bas (actions groupées, relance de la sélection). */
+function kBar(texte,boutons){const b=document.getElementById('k-bar');b.innerHTML=`<span class="g">${texte}</span>${boutons}`;b.hidden=false;}
+function kBarOff(){const b=document.getElementById('k-bar');if(b)b.hidden=true;}
+const pluriel=(n,s,p)=>n+' '+(n>1?(p||s+'s'):s);
+const copierLien=(url)=>navigator.clipboard.writeText(url).then(()=>{},()=>prompt('Copiez ce lien :',url));
+
+/* « Nouvel envoi » : choisir quoi envoyer. */
+async function nouvelEnvoi(){
+  if(!quizzes.length){try{await chargerParcours();}catch(e){}}
+  const auj=parcAujourdhui();
+  const w=PLAN_PARCOURS.find(x=>auj>=x.debut&&auj<=x.fin)||PLAN_PARCOURS.find(x=>x.debut>auj);
+  const o=(titre,sous,fn)=>`<button class="btn" style="width:100%;justify-content:flex-start;text-align:left;margin-bottom:8px;padding:12px 14px" onclick="kFermerDrawer();${fn}"><span><b style="display:block">${titre}</b><span style="font-weight:500;font-size:12.5px;color:var(--text-muted)">${sous}</span></span></button>`;
+  kDrawer(kDrEntete('',"Nouvel envoi")+`<div class="bd"><p style="font-size:13px;color:var(--text-muted);margin-bottom:12px">Que voulez-vous envoyer par mail ?</p>
+    ${w?o('Les deux quiz de la semaine '+w.n,w.dates+' · un mail par personne',`envoyerSemaine(${w.n})`):''}
+    ${o('Le quiz du règlement intérieur','Semaine 9 (rattrapage)','envoyerReglement()')}
+    ${o('Un quiz','Choisir dans la liste des contenus',"goTab('quiz')")}
+    ${o('Une formation ou un parcours','Choisir un thème, puis un module',"goTab('formations')")}</div>`);
+}
+
+document.querySelectorAll('[data-ic]').forEach(e=>{e.innerHTML=ic(e.dataset.ic);});
+
+/* ===== ACCUEIL : ce qu'il reste à faire ===== */
+async function loadAccueil(){
+  view='accueil';navMaj();
+  app().innerHTML=`<div class="center-msg"><div class="spinner"></div>Chargement…</div>`;
+  await chargerParcours();
+  render();
+}
+function renderAccueil(){
+  const D=suiviDonnees(''),{semaines,qReg,brouillons,manquants,liste}=D;
+  const auj=parcAujourdhui(),wc=parcSemaineCourante(),N=liste.length;
+  const lignes=calculerRetards(liste,semaines,qReg),enRetard=lignes.filter(l=>l.retard.length);
+  const termine=w=>auj>w.fin,den=q=>parcEnvoisOk?liste.filter(p=>p.envoyes.has(q.id)||p.ids.has(q.id)).length:N;
+  const deux=w=>w.qp&&w.qr?liste.filter(p=>p.ids.has(w.qp.id)&&p.ids.has(w.qr.id)).length:0;
+  const taux=semaines.filter(termine).flatMap(w=>[w.qp,w.qr]).filter(Boolean).map(q=>{const d=den(q);return d?liste.filter(p=>p.ids.has(q.id)).length/d:0;});
+  const moyPart=taux.length?Math.round(taux.reduce((a,b)=>a+b,0)/taux.length*100):null;
+  const sw=wc&&semaines.find(x=>x.n===wc.n);
+  const regBrouillon=qReg&&!qReg.publie;
+  const nbBrou=brouillons.length+(regBrouillon?1:0);
+  const kpi=(val,lib,col,bg,ico,fn)=>`<button class="k-kpi" onclick="${fn}"><i style="background:${bg};color:${col}">${ic(ico,22)}</i><span><b>${val}</b><small>${lib}</small></span></button>`;
+  const todo=[];
+  if(enRetard.length)todo.push(['alarm','#FDF0EE','#993C1D',pluriel(enRetard.length,'personne')+' '+(enRetard.length>1?'ont':'a')+' du retard','Au moins un quiz d’une semaine terminée n’a pas été passé.','Voir',"parcMode='retard';loadParcours()"]);
+  if(brouillons.length)todo.push(['eyeoff','#FFF3DC','#B25E00',pluriel(brouillons.length,'quiz du parcours')+' en brouillon','Leur lien ne fonctionne pas tant qu’ils ne sont pas publiés.','Publier','publierParcours()']);
+  if(regBrouillon)todo.push(['eyeoff','#FFF3DC','#B25E00','Le quiz du règlement intérieur est en brouillon','À publier avant la semaine 9 (21 – 24 déc.).','Voir',"kfPub='0';goTab('quiz')"]);
+  if(manquants)todo.push(['alarm','#FDF0EE','#993C1D',pluriel(manquants,'quiz')+' du planning introuvable'+(manquants>1?'s':''),'Le titre doit commencer par « Thème N ».','Voir',"goTab('quiz')"]);
+  if(sw&&sw.qp&&sw.qr){
+    const envoye=parcEnvois.some(e=>e.item_id===sw.qp.id||e.item_id===sw.qr.id);
+    if(!envoye&&sw.qp.publie&&sw.qr.publie)todo.push(['send','#EEEDFE','#4A3F9F','La semaine '+sw.n+' n’a pas encore été envoyée',sw.dates,'Envoyer','envoyerSemaine('+sw.n+')']);
+    else if(envoye)todo.push(['check','#EAF6EE','#0F6E35',deux(sw)+' sur '+N+' ont terminé la semaine '+sw.n,'Fin de la semaine : '+sw.fin.split('-').reverse().join('/')+'.','Suivi',"loadParcours()"]);
+  }else if(!wc){
+    const pro=PLAN_PARCOURS.find(w=>w.debut>auj);
+    if(pro)todo.push(['cal','#EEEDFE','#4A3F9F','Prochaine échéance : semaine '+pro.n,pro.dates,'Préparer','envoyerSemaine('+pro.n+')']);
+    else if(qReg&&qReg.publie&&auj<=REGLEMENT_FIN)todo.push(['cal','#EEEDFE','#4A3F9F','Rattrapage : quiz du règlement intérieur','À envoyer à toute l’équipe (21 – 24 déc.).','Préparer','envoyerReglement()']);
+  }
+  kTodoN=todo.filter(t=>t[0]==='alarm'||t[0]==='eyeoff'||t[0]==='send').length;
+  const recents=[...parcRes].filter(r=>!estTest(r)).sort((a,b)=>String(b.passe_le).localeCompare(String(a.passe_le))).slice(0,6);
+  const titreQ=id=>{const q=quizzes.find(x=>x.id===id);return q?themeCourt(q.titre):'Quiz';};
+  app().innerHTML=`
+    <div class="k-head"><div><h1>Parcours de formation</h1><p>${auj.split('-').reverse().join('/')} · ${wc?'semaine '+wc.n+' sur 9':(auj>REGLEMENT_FIN?'parcours terminé':'hors des semaines du parcours')}</p></div>
+      <div class="k-row"><button class="btn" onclick="loadParcours()">${ic('route',16)} Voir le suivi</button><button class="btn purple" onclick="nouvelEnvoi()">${ic('send',16)} Nouvel envoi</button></div></div>
+    ${parcErr?`<div class="k-card" style="color:var(--danger-text);font-size:13px">⚠ ${esc(parcErr)}</div>`:''}
+    <div class="k-kpis">
+      ${kpi(wc&&N?Math.round(deux(sw)/N*100)+' %':'—',wc?'ont terminé la semaine '+wc.n:'semaine en cours : aucune','#0F6E35','#EAF6EE','check','loadParcours()')}
+      ${kpi(enRetard.length,'personne'+(enRetard.length>1?'s':'')+' en retard','#993C1D','#FDF0EE','alarm',"parcMode='retard';loadParcours()")}
+      ${kpi(nbBrou,'quiz en brouillon','#B25E00','#FFF3DC','eyeoff',"kfPub='0';goTab('quiz')")}
+      ${kpi(moyPart===null?'—':moyPart+' %','participation moyenne (semaines terminées)','#4A3F9F','#EEEDFE','trophy','loadParcours()')}
+    </div>
+    <div class="k-cols">
+      <div class="k-card"><h2>À faire maintenant</h2>${todo.length?todo.map(t=>`<div class="k-todo"><i style="background:${t[1]};color:${t[2]}">${ic(t[0],18)}</i><p><b>${esc(t[3])}</b>${esc(t[4])}</p><button class="btn k-s" onclick="${t[6]}">${t[5]}</button></div>`).join(''):'<p style="font-size:13px;color:var(--text-muted)">Rien d’urgent : tout est à jour.</p>'}</div>
+      <div class="k-card"><h2>Derniers résultats</h2>${recents.length?recents.map(r=>`<div class="k-act"><span class="k-av">${esc(((r.prenom||'?')[0]+((r.nom||'')[0]||'')).toUpperCase())}</span><div style="flex:1;min-width:0"><b>${esc(r.prenom)} ${esc(r.nom)}</b><span style="display:block;font-size:12px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(titreQ(r.quiz_id))}</span></div><span class="k-badge g">${r.total>0?r.pourcentage+' %':resumeProfil(r)}</span><span style="font-size:12px;color:var(--text-muted)">${esc(dfrCourt(r.passe_le))}</span></div>`).join(''):'<p style="font-size:13px;color:var(--text-muted)">Aucun résultat pour l’instant.</p>'}</div>
+    </div>
+    <div class="k-card"><h2>Le parcours, semaine par semaine</h2><div class="k-tl">${semaines.map(w=>{const st=termine(w)?'d':(wc&&wc.n===w.n?'c':'');const t=N&&auj>=w.debut?Math.round(deux(w)/N*100)+' %':'à venir';
+      return `<button class="k-st ${st}" onclick="loadParcours()"><div class="p">${st==='d'?'✓':w.n}</div><b>Semaine ${w.n}</b><small>${esc(w.dates)}</small><small>${t}</small></button>`;}).join('')}
+      <button class="k-st ${auj>REGLEMENT_FIN?'d':''}" onclick="loadParcours()"><div class="p">+</div><b>Rattrapage</b><small>21 – 24 déc.</small><small>${qReg&&N&&auj>=REGLEMENT_DEBUT?Math.round(liste.filter(p=>p.ids.has(qReg.id)).length/N*100)+' %':'à venir'}</small></button></div>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-top:8px">Le taux est celui des personnes ayant passé les deux quiz de la semaine.</p></div>`;
+  majBadges();
+}
 
 boot();
 </script>
