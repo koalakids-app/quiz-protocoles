@@ -539,14 +539,16 @@ function envRevenir(){ENV.resultats=null;ENV.sel=new Set();renderEnvoi();}
 /* 8 semaines (26 oct. → 18 déc. 2026) : un quiz de pédagogie (thèmes 1 à 8) et un quiz
    de protocoles (thèmes 9 à 16) par semaine. La semaine 9 est le rattrapage. */
 const PLAN_PARCOURS=[
- {n:1,dates:'26 – 30 oct.',ped:1,pro:9},
- {n:2,dates:'2 – 6 nov.',ped:2,pro:13},
- {n:3,dates:'9 – 13 nov.',note:'mer. 11 nov. férié',ped:3,pro:11},
- {n:4,dates:'16 – 20 nov.',ped:4,pro:10},
- {n:5,dates:'23 – 27 nov.',ped:5,pro:16},
- {n:6,dates:'30 nov. – 4 déc.',ped:6,pro:14},
- {n:7,dates:'7 – 11 déc.',ped:7,pro:15},
- {n:8,dates:'14 – 18 déc.',ped:8,pro:12}];
+ {n:1,dates:'26 – 30 oct.',debut:'2026-10-26',fin:'2026-10-30',ped:1,pro:9},
+ {n:2,dates:'2 – 6 nov.',debut:'2026-11-02',fin:'2026-11-06',ped:2,pro:13},
+ {n:3,dates:'9 – 13 nov.',debut:'2026-11-09',fin:'2026-11-13',note:'mer. 11 nov. férié',ped:3,pro:11},
+ {n:4,dates:'16 – 20 nov.',debut:'2026-11-16',fin:'2026-11-20',ped:4,pro:10},
+ {n:5,dates:'23 – 27 nov.',debut:'2026-11-23',fin:'2026-11-27',ped:5,pro:16},
+ {n:6,dates:'30 nov. – 4 déc.',debut:'2026-11-30',fin:'2026-12-04',ped:6,pro:14},
+ {n:7,dates:'7 – 11 déc.',debut:'2026-12-07',fin:'2026-12-11',ped:7,pro:15},
+ {n:8,dates:'14 – 18 déc.',debut:'2026-12-14',fin:'2026-12-18',ped:8,pro:12}];
+/* Semaine 9 (rattrapage) : le quiz du règlement intérieur, à rendre pour le 24 déc. */
+const REGLEMENT_DEBUT='2026-12-21',REGLEMENT_FIN='2026-12-24';
 let parcRes=[],parcErr='',parcCreche='';
 function modeleSemaine(n,dates){
   return `Bonjour {prenom},\n\nSemaine ${n} du parcours quiz (${dates}) : voici le lien du quiz « {quiz} ». Comptez environ 10 minutes. Il n'y a pas de bonne ou de mauvaise réponse : le quiz donne un repère par axe. Un quiz commencé se reprend là où vous l'avez laissé.\n\n{lien}\n\nMerci de le faire cette semaine, loin des enfants, lors d'un temps de détachement vu avec {referent}.\n\nCordialement,\nL'équipe Koalakids`;
@@ -653,7 +655,63 @@ function renderParcours(){
         <option value="">Toutes les crèches</option>${creches.map(c=>`<option value="${esc(c)}" ${c===parcCreche?'selected':''}>${esc(c)}</option>`).join('')}
       </select>
     </div>
-    ${suivi}`;
+    ${suivi}
+    ${blocRetardataires(liste,semaines,qReg)}`;
+}
+/* Retardataires : par personne, les quiz dont la semaine est terminée et qu'elle n'a pas passés
+   (« à rattraper »), puis ceux de la semaine en cours (« en cours »). Un quiz en brouillon ou
+   introuvable n'est jamais réclamé. Les semaines pas encore commencées sont ignorées. */
+const parcAujourdhui=()=>window.__AUJOURDHUI||new Date().toISOString().slice(0,10);
+const themeCourt=t=>String(t||'').replace(/^Th[èe]me\s+(\d+)\s*[—–\-·:]\s*/i,(m,n)=>'Th. '+n+' · ');
+function calculerRetards(liste,semaines,qReg){
+  const auj=parcAujourdhui();
+  return liste.map(p=>{
+    const retard=[],cours=[];let dus=0;
+    const voir=(q,sem,debut,fin)=>{
+      if(!q||!q.publie||auj<debut)return;
+      const fait=p.ids.has(q.id);
+      if(auj>fin){dus++;if(!fait)retard.push({sem,titre:q.titre});}
+      else if(!fait)cours.push({sem,titre:q.titre});
+    };
+    semaines.forEach(w=>{voir(w.qp,w.n,w.debut,w.fin);voir(w.qr,w.n,w.debut,w.fin);});
+    voir(qReg,9,REGLEMENT_DEBUT,REGLEMENT_FIN);
+    return {p,retard,cours,dus};
+  });
+}
+let parcRetardTexte='';
+function blocRetardataires(liste,semaines,qReg){
+  const toutes=calculerRetards(liste,semaines,qReg);
+  const enRetard=toutes.filter(l=>l.retard.length);
+  const aJour=toutes.length-enRetard.length;
+  const parCreche={};
+  enRetard.forEach(l=>{const c=l.p.creche||'Crèche non renseignée';(parCreche[c]=parCreche[c]||[]).push(l);});
+  const noms=Object.keys(parCreche).sort((a,b)=>a.localeCompare(b,'fr'));
+  noms.forEach(c=>parCreche[c].sort((a,b)=>b.retard.length-a.retard.length||(a.p.nom||'').localeCompare(b.p.nom||'','fr')));
+  const court=r=>themeCourt(r.titre).split(' · ')[0];
+  parcRetardTexte=noms.map(c=>c+'\n'+parCreche[c].map(l=>'- '+l.p.prenom+' '+l.p.nom+' : '+l.retard.map(court).join(', ')).join('\n')).join('\n\n');
+  const puces=(arr,couleur)=>arr.map(r=>`<span title="Semaine ${r.sem} · ${esc(r.titre)}" style="display:inline-block;margin:2px 4px 2px 0;padding:2px 8px;border-radius:10px;font-size:12px;font-weight:700;border:1px solid ${couleur};color:${couleur}">${esc(court(r))}</span>`).join('');
+  const carte=c=>{
+    const ls=parCreche[c];
+    return `<div class="question-card" style="padding:0;overflow:auto;margin-bottom:12px">
+      <div style="padding:10px 12px;border-bottom:2px solid var(--border);font-weight:700">${esc(c)} <span style="font-weight:500;font-size:13px;color:var(--text-muted)">· ${ls.length} personne${ls.length>1?'s':''} en retard</span></div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+      <tr style="border-bottom:1px solid var(--border);color:var(--text-muted)"><th style="padding:6px 12px;text-align:left">Personne</th><th style="padding:6px 6px">Faits</th><th style="padding:6px 6px;text-align:left">À rattraper</th><th style="padding:6px 6px;text-align:left">Semaine en cours</th></tr>
+      ${ls.map(l=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px"><b>${esc(l.p.prenom)} ${esc(l.p.nom)}</b></td>
+        <td style="padding:7px 6px;text-align:center;white-space:nowrap">${l.dus-l.retard.length}/${l.dus}</td>
+        <td style="padding:7px 6px">${puces(l.retard,'var(--danger-text)')}</td>
+        <td style="padding:7px 6px">${l.cours.length?puces(l.cours,'var(--orange)'):'<span style="color:var(--text-light)">·</span>'}</td></tr>`).join('')}
+      </table></div>`;
+  };
+  return `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:1.5rem 0 .5rem">
+      <h3 style="font-size:16px;color:var(--purple)">Retardataires par crèche <span style="font-weight:500;font-size:13px;color:var(--text-muted)">· ${enRetard.length} en retard, ${aJour} à jour</span></h3>
+      ${enRetard.length?'<button class="btn" style="padding:7px 14px;font-size:13px" onclick="copierRetardataires()">Copier la liste</button>':''}
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:.75rem">« À rattraper » : quiz des semaines terminées. « Semaine en cours » : quiz à faire avant la fin de la semaine. Seules les personnes qui ont déjà passé au moins un quiz du parcours apparaissent. Une personne enregistrée sous deux orthographes de son nom compte deux fois : à vérifier avant de relancer.</p>
+    ${noms.length?noms.map(carte).join(''):'<div class="question-card"><p style="font-size:13px;color:var(--text-muted)">Personne n\'est en retard sur les semaines terminées.</p></div>'}`;
+}
+function copierRetardataires(){
+  const t=parcRetardTexte;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Liste copiée.'),()=>prompt('Copiez la liste :',t));
 }
 async function publierParcours(){
   const tous=PLAN_PARCOURS.flatMap(w=>[quizDuTheme('pedagogie',w.ped),quizDuTheme('protocoles',w.pro)]).filter(q=>q&&!q.publie);
