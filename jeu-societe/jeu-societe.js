@@ -539,17 +539,17 @@
       });
     });
   }
-  /* Tableau de suivi du défi : seules les crèches au complet sont classées (% de bonnes réponses, puis case) */
+  /* Tableau de suivi du défi : la première crèche arrivée à la case 41 gagne, les autres sont classées par case atteinte */
+  function heureFr(iso) { try { return new Date(iso).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { return ''; } }
   function defiSuiviHtml(rows) {
     var medailles = ['🥇', '🥈', '🥉'], rang = 0;
-    return '<table class="classement"><thead><tr><th scope="col">Rang</th><th scope="col">Crèche</th><th scope="col">Plateau</th><th scope="col">Réponses justes</th><th scope="col">A joué</th></tr></thead><tbody>' +
+    return '<table class="classement"><thead><tr><th scope="col">Rang</th><th scope="col">Crèche</th><th scope="col">Plateau</th><th scope="col">Réponses justes</th><th scope="col">Tours joués</th></tr></thead><tbody>' +
       rows.map(function (r) {
-        var part = r.nb_tours + (r.effectif ? '/' + r.effectif : '');
         if (!r.nb_tours) return '<tr><td>—</td><td>' + esc(r.creche) + '</td><td colspan="3" style="color:var(--muted)">n\'a pas encore commencé</td></tr>';
         var pct = r.total ? r.ok + '/' + r.total : '—';
-        if (!r.complet) return '<tr><td>…</td><td>' + esc(r.creche) + '</td><td>' + r.pos + '/' + FIN + '</td><td>' + pct + '</td><td>' + part + ' · en cours</td></tr>';
+        if (!r.arrivee) return '<tr><td>…</td><td>' + esc(r.creche) + '</td><td>' + r.pos + '/' + FIN + '</td><td>' + pct + '</td><td>' + r.nb_tours + ' · tour de table ' + r.manche + '</td></tr>';
         rang++;
-        return '<tr' + (rang === 1 ? ' class="premier"' : '') + '><td>' + (medailles[rang - 1] || rang) + '</td><td>' + esc(r.creche) + '</td><td>' + r.pos + '/' + FIN + '</td><td>' + pct + '</td><td>' + part + ' ✓</td></tr>';
+        return '<tr' + (rang === 1 ? ' class="premier"' : '') + '><td>' + (medailles[rang - 1] || rang) + '</td><td>' + esc(r.creche) + '</td><td>🏁 ' + FIN + '/' + FIN + ' · ' + esc(heureFr(r.arrivee_le)) + '</td><td>' + pct + '</td><td>' + r.nb_tours + '</td></tr>';
       }).join('') + '</tbody></table>';
   }
   /* Écran « Mon tour » : état du plateau de la crèche, qui a déjà joué, prénom puis lancement du tour */
@@ -568,18 +568,28 @@
       on('btnTourQuitter', function () { config.defi = null; config.coop = false; ecranAccueil(); });
       return;
     }
-    var eff = d.effectif, caseNow = tours.length ? tours[tours.length - 1].case_apres : 0;
-    var complet = !!eff && tours.length >= eff;
+    var eff = d.effectif || 8, caseNow = tours.length ? tours[tours.length - 1].case_apres : 0;
+    var arrivee = caseNow >= FIN, manche = Math.floor(tours.length / eff);   // tours de table déjà terminés
+    var nbJoue = {}, noms = [];
+    tours.forEach(function (t) { var k = t.joueur.toLowerCase(); if (!nbJoue[k]) { nbJoue[k] = 0; noms.push(t.joueur); } nbJoue[k]++; });
+    var attendus = manche ? noms.filter(function (n) { return nbJoue[n.toLowerCase()] === manche; }) : [];   // reste à jouer ce tour de table
+    var dejaCeTour = tours.length - manche * eff;
     var h = '<section class="accueil"><div class="big" aria-hidden="true">🏆</div><h2>' + esc(d.titre) + '</h2>' +
       (erreur ? '<div class="bloc erreur" role="alert">⚠ ' + esc(erreur) + '</div>' : '') +
       '<div class="bloc"><h3>🏠 ' + esc(d.creche) + '</h3><p>Plateau de l\'équipe : <b>case ' + caseNow + '/' + FIN + '</b>. ' +
-      '<b>' + tours.length + (eff ? '/' + eff : '') + '</b> collègue' + (tours.length > 1 ? 's ont' : ' a') + ' déjà joué' +
-      (tours.length ? ' (' + tours.map(function (t) { return esc(t.joueur); }).join(', ') + ')' : '') + '.</p>' +
-      '<p style="font-size:13px;color:var(--muted);margin-top:6px">Chacun·e joue <b>une seule fois</b> : un lancer de dé et une question (1 min), quand vos horaires le permettent, jusqu\'au ' + esc(dateFr(d.fin)) + '. ' +
-      'Les bonnes réponses seront communiquées à la fin du défi.</p></div>';
-    if (complet) h += '<div class="bloc"><h3>✅ L\'équipe est au complet</h3><p>Tout le monde a joué : merci ! Voici le classement du défi.</p></div>';
-    else h += '<div class="bloc"><h3>À vous de jouer</h3><div class="noms"><label>Votre prénom <input id="prenomDefi" type="text" maxlength="24" autocomplete="given-name"></label></div></div>' +
-      '<div class="actions"><button class="bt bt-gros" id="btnTourJouer" type="button">🎲 <span>Jouer mon tour</span></button></div>';
+      (arrivee ? '' : 'Tour de table <b>' + (manche + 1) + '</b> : <b>' + dejaCeTour + '/' + eff + '</b> collègue' + (dejaCeTour > 1 ? 's ont' : ' a') + ' déjà joué.') + '</p>' +
+      '<p style="font-size:13px;color:var(--muted);margin-top:6px">But : <b>arriver à la case ' + FIN + ' avant les autres crèches</b>. Chacun·e joue un lancer de dé et une question (1 min) quand ses horaires le permettent, jusqu\'au ' + esc(dateFr(d.fin)) + '. ' +
+      'On ne rejoue que lorsque <b>toute l\'équipe</b> a joué le tour de table en cours. Les bonnes réponses seront communiquées à la fin du défi.</p></div>';
+    if (arrivee) h += '<div class="bloc"><h3>🏁 Votre crèche a atteint l\'arrivée !</h3><p>Bravo à toute l\'équipe. Voici le classement du défi.</p></div>';
+    else if (manche && dejaCeTour >= eff) h += '<div class="bloc"><h3>Tour de table terminé</h3><p>Toute l\'équipe a joué : le prochain tour de table peut commencer.</p></div>';
+    if (!arrivee) {
+      var libres = manche ? attendus : null;
+      h += '<div class="bloc"><h3>À vous de jouer</h3><div class="noms">' + (libres
+        ? (libres.length ? '<label>Votre prénom <select id="prenomDefi">' + libres.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</select></label>'
+          : '<p>Tout le monde a déjà joué ce tour de table.</p>')
+        : '<label>Votre prénom <input id="prenomDefi" type="text" maxlength="24" autocomplete="given-name"></label>') + '</div></div>' +
+        ((libres && !libres.length) ? '' : '<div class="actions"><button class="bt bt-gros" id="btnTourJouer" type="button">🎲 <span>Jouer mon tour</span></button></div>');
+    }
     h += '<div class="bloc"><h3>Suivi du défi</h3>' + defiSuiviHtml(suivi) + '</div>' +
       '<div class="actions"><button class="bt bt-second" id="btnTourQuitter" type="button">Quitter le défi</button></div></section>';
     app.innerHTML = h;
@@ -587,7 +597,8 @@
     on('btnTourJouer', function () {
       var nom = (document.getElementById('prenomDefi').value || '').trim();
       if (!nom) { ecranTourDefi('Saisissez votre prénom.'); return; }
-      if (tours.some(function (t) { return t.joueur.toLowerCase() === nom.toLowerCase(); })) { ecranTourDefi(nom + ' a déjà joué pour ce défi.'); return; }
+      if ((nbJoue[nom.toLowerCase()] || 0) > manche) { ecranTourDefi(nom + ' a déjà joué ce tour de table : attendez que toute l\'équipe ait joué.'); return; }
+      if (manche && (nbJoue[nom.toLowerCase()] || 0) < manche) { ecranTourDefi('Ce prénom n\'a pas joué les tours de table précédents.'); return; }
       demarrerTourDefi(nom, tours);
     });
   }
@@ -605,8 +616,9 @@
   var MSG_TOUR = { ok: 'Votre réponse est enregistrée. Merci ! Les bonnes réponses seront communiquées à la fin du défi.',
     rang_pris: 'Un·e collègue a joué en même temps que vous : votre tour n\'a pas été retenu. Revenez au défi et relancez votre tour.',
     etat_perime: 'Le plateau a changé pendant votre tour : votre tour n\'a pas été retenu. Revenez au défi et relancez-le.',
-    deja_joue: 'Ce prénom a déjà joué pour ce défi : votre tour n\'a pas été retenu.',
-    equipe_complete: 'L\'équipe est déjà au complet : votre tour n\'a pas été retenu.',
+    deja_joue: 'Ce prénom a déjà joué ce tour de table : attendez que toute l\'équipe ait joué. Votre tour n\'a pas été retenu.',
+    prenom_inconnu: 'Ce prénom n\'a pas joué les tours de table précédents : votre tour n\'a pas été retenu.',
+    arrivee_atteinte: 'Votre crèche a déjà atteint l\'arrivée : votre tour n\'a pas été retenu.',
     hors_periode: 'Le défi est terminé (ou pas encore ouvert) : votre tour n\'a pas été retenu.',
     code_inconnu: 'Code de défi inconnu.', creche_inconnue: 'Crèche inconnue pour ce défi.',
     nom_invalide: 'Prénom invalide.', valeurs_invalides: 'Résultat refusé (valeurs invalides).' };
@@ -630,6 +642,7 @@
         var rep = await rpcDefi('kk_jeu_defi_jouer', { p_code: d.code, p_creche: d.creche, p_joueur: t.joueur, p_rang: t.rang, p_case_avant: t.caseAvant,
           p_de: etat.defiDe || 1, p_case_apres: Math.min(FIN, etat.joueurs[0].pos), p_cat: r.cat, p_carte_id: r.id, p_ok: r.ok, p_temps: r.temps });
         msg.textContent = MSG_TOUR[rep] || ('Réponse inattendue : ' + rep);
+        if (rep === 'ok' && etat.joueurs[0].pos >= FIN) msg.textContent = '🏁 Votre crèche a atteint l\'arrivée ! ' + msg.textContent;
         if (rep === 'ok') {
           essayer(function () { localStorage.removeItem(CLE); });
           var suivi = await rpcDefi('kk_jeu_defi_suivi', { p_code: d.code }) || [];
