@@ -574,8 +574,10 @@ const cleP=r=>normNom(r.prenom)+'|'+normNom(r.nom);
    on retombe sur les personnes qui ont déjà un résultat. */
 let parcEnvois=[],parcEnvoisOk=false,parcIgnores=[];
 /* Comptes de test : le mot « test » entier dans le nom (« Compte de test », « test alternant »).
-   « Teste » (nom de famille possible) n'est pas touché. Ils n'entrent jamais dans le suivi. */
-const estTest=r=>/\btest\b/.test(normNom((r.prenom||'')+' '+(r.nom||'')));
+   Les personnes de EXCLUS_PARCOURS sont écartées de la même façon. Ils n'entrent jamais dans le suivi. */
+/* Personnes à exclure à la main du suivi (prénom|nom sans accents ni majuscules). */
+const EXCLUS_PARCOURS=['david|teste'];
+const estTest=r=>/\btest\b/.test(normNom((r.prenom||'')+' '+(r.nom||'')))||EXCLUS_PARCOURS.includes(cleP(r));
 async function loadParcours(){
   view='parcours';
   app().innerHTML=`${tabs('parcours')}<div class="center-msg"><div class="spinner"></div>Chargement du parcours…</div>`;
