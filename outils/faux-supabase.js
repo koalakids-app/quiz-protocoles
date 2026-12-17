@@ -80,7 +80,7 @@ function scriptFauxSupabase(donnees, options = {}) {
     }},
     auth:{
       onAuthStateChange(){},
-      getSession(){return Promise.resolve({data:{session:OPTS.session?{user:{id:'test-admin'}}:null}})},
+      getSession(){return Promise.resolve({data:{session:OPTS.session?{user:{id:'d1d86385-9b4f-45e0-8feb-9a790da79ef7'}}:null}})},
       signOut(){return Promise.resolve({})}
     }};}};
 })();`;
