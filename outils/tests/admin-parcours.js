@@ -20,6 +20,16 @@ const donnees = {
     { quiz_id: 'r9', prenom: 'Amina', nom: 'Diallo', creche: 'Toulon', passe_le: '2026-10-28' },
     { quiz_id: 'p4', prenom: 'amina', nom: 'diallo ', creche: 'Toulon', passe_le: '2026-11-17' },
     { quiz_id: 'p1', prenom: 'Max', nom: 'Roux', creche: 'Hyères', passe_le: '2026-10-27' },
+    // Même personne (ref a) enregistrée avec une faute de nom : rattachée par la référence.
+    { quiz_id: 'p5', prenom: 'Amina', nom: 'Dialo', creche: 'Toulon', passe_le: '2026-11-24', ref: 'a' },
+    // Compte de test, sans envoi du parcours : ignoré.
+    { quiz_id: 'p1', prenom: 'Compte', nom: 'de test', creche: 'Toulon', passe_le: '2026-10-27' },
+  ],
+  // Envois du parcours : Amina (thèmes 1, 9, 4), Max (1, 9), Sophie (1, 9, rien fait).
+  envois_quiz: [
+    ...['p1', 'r9', 'p4'].map(i => ({ kind: 'quiz', item_id: i, ref: 'a', prenom: 'Amina', nom: 'Diallo', creche: 'Toulon', statut: 'Salarié(e) en poste', envoye_le: '2026-10-26' })),
+    ...['p1', 'r9'].map(i => ({ kind: 'quiz', item_id: i, ref: 'b', prenom: 'Max', nom: 'Roux', creche: 'Hyères', statut: 'Stagiaire', envoye_le: '2026-10-26' })),
+    ...['p1', 'r9'].map(i => ({ kind: 'quiz', item_id: i, ref: 'c', prenom: 'Sophie', nom: 'Martin', creche: 'Toulon', statut: 'Salarié(e) en poste', envoye_le: '2026-10-26' })),
   ],
 };
 const fonctions = {
@@ -64,16 +74,24 @@ const fonctions = {
   // Bilan (au 18 nov. : semaine 1 terminée, semaine 4 en cours) : 2 personnes, Amina a passé thème 1, 9 et 4, Max thème 1.
   await p.evaluate(() => { window.__AUJOURDHUI = '2026-11-18'; renderParcours(); }); await p.waitForTimeout(300);
   const bilanTxt = await p.locator('#app').innerText();
-  ok(bilanTxt.includes('Bilan') && bilanTxt.includes('personnes ayant participé'), 'bilan affiché en tête');
-  ok(/2\s*\n?\s*personnes ayant participé/.test(bilanTxt) && bilanTxt.includes('2 · 100 %') && bilanTxt.includes('1 · 50 %'), 'bilan : thème 1 fait par 2 sur 2, thème 9 par 1 sur 2');
-  ok(bilanTxt.includes('75 %'), 'bilan : 3 quiz faits sur 4 dus (thèmes 1 et 9 pour 2 personnes) = 75 %');
+  ok(bilanTxt.includes('Bilan') && bilanTxt.includes('ont fait au moins un quiz'), 'bilan affiché en tête');
+  ok(/3\s*\n?\s*personnes à qui le parcours a été envoyé/.test(bilanTxt) && bilanTxt.includes('2/3 · 67 %') && bilanTxt.includes('1/3 · 33 %'), 'bilan : 3 personnes dans le parcours, thème 1 fait par 2 sur 3, thème 9 par 1 sur 3');
+  ok(bilanTxt.includes('50 %'), 'bilan : 3 quiz faits sur 6 dus = 50 %');
+  // Le suivi part des envois : Sophie (aucun résultat) y figure, le compte de test est ignoré, la faute de nom est rattachée par la référence.
+  ok((await suiviTable.locator('tr', { hasText: 'Sophie Martin' }).count()) === 1, 'suivi : Sophie (parcours envoyé, aucun résultat) figure dans le tableau');
+  ok((await suiviTable.locator('tr', { hasText: 'Compte' }).count()) === 0 && (await p.locator('#app').innerText()).includes('1 résultat ignoré'), 'suivi : le compte de test sans envoi est ignoré et signalé');
+  ok((await suiviTable.locator('tr', { hasText: 'Dialo' }).count()) === 0 && (await ligneAmina.locator('td').allInnerTexts())[5] === '½', 'suivi : « Amina Dialo » (même référence) rattachée à Amina');
+  ok((await suiviTable.locator('tr', { hasText: 'Max Roux' }).innerText()).includes('Stagiaire'), 'suivi : le statut Stagiaire est affiché');
+
   // Retardataires : au 18 nov. 2026, seule la semaine 1 est terminée (thèmes 1 et 9, les seuls publiés avec 4 et 10).
   await p.evaluate(() => { window.__AUJOURDHUI = '2026-11-18'; renderParcours(); }); await p.waitForTimeout(300);
   const retard = await p.locator('#app').innerText();
-  ok(retard.includes('Retardataires par crèche') && retard.includes('1 en retard, 1 à jour'), 'retardataires : 1 en retard (Max), 1 à jour (Amina)');
+  ok(retard.includes('Retardataires par crèche') && retard.includes('2 en retard, 1 à jour'), 'retardataires : 2 en retard (Max, Sophie), 1 à jour (Amina)');
   const carteHyeres = p.locator('.question-card', { hasText: 'Hyères · 1 personne en retard' });
   ok((await carteHyeres.count()) === 1 && (await carteHyeres.innerText()).includes('Max Roux') && (await carteHyeres.innerText()).includes('Th. 9'), 'Max Roux : thème 9 à rattraper, dans la carte de sa crèche');
-  ok((await carteHyeres.innerText()).includes('Th. 4') && (await carteHyeres.innerText()).includes('0/2') === false && (await carteHyeres.innerText()).includes('1/2'), 'Max : 1/2 fait, thème 4 en cours');
+  ok((await carteHyeres.innerText()).includes('1/2') && !(await carteHyeres.innerText()).includes('Th. 4'), 'Max : 1/2 fait ; le thème 4 ne lui a pas été envoyé, donc pas réclamé');
+  const carteToulon = p.locator('.question-card', { hasText: 'Toulon · 1 personne en retard' });
+  ok((await carteToulon.count()) === 1 && (await carteToulon.innerText()).includes('Sophie Martin') && (await carteToulon.innerText()).includes('0/2'), 'Sophie : 0/2, jamais commencé mais en retard');
   ok(!(await p.locator('.question-card', { hasText: 'en retard' }).allInnerTexts()).some(t => t.includes('Amina')), 'Amina (à jour) absente des retardataires');
   await p.evaluate(() => { window.__AUJOURDHUI = '2026-10-20'; renderParcours(); }); await p.waitForTimeout(300);
   ok((await p.locator('#app').innerText()).includes("Personne n'est en retard"), 'avant la fin de la semaine 1 : personne en retard');

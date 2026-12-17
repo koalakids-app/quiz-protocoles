@@ -567,7 +567,12 @@ function quizDuTheme(bloc,t){
   const re=new RegExp('^Th[èe]me\\s+'+t+'\\b','i');
   return quizzes.find(q=>re.test(q.titre||''))||null;
 }
-const cleP=r=>(String(r.prenom||'').trim()+'|'+String(r.nom||'').trim()).toLowerCase();
+const normNom=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().replace(/\s+/g,' ').toLowerCase();
+const cleP=r=>normNom(r.prenom)+'|'+normNom(r.nom);
+/* Envois du parcours (table envois_quiz, lisible par le compte admin) : la liste des personnes du suivi
+   est celle des personnes à qui un quiz du parcours a été envoyé. Sans envois (table illisible ou vide),
+   on retombe sur les personnes qui ont déjà un résultat. */
+let parcEnvois=[],parcEnvoisOk=false,parcIgnores=[];
 async function loadParcours(){
   view='parcours';
   app().innerHTML=`${tabs('parcours')}<div class="center-msg"><div class="spinner"></div>Chargement du parcours…</div>`;
@@ -577,6 +582,9 @@ async function loadParcours(){
   parcRes=[];
   const r=await db.from('resultats').select('quiz_id,prenom,nom,creche,passe_le,ref,score,total,pourcentage,detail').limit(10000);
   if(r.error)parcErr=parcErr||r.error.message;else parcRes=r.data||[];
+  parcEnvois=[];
+  const en=await db.from('envois_quiz').select('ref,prenom,nom,creche,statut,item_id,envoye_le').eq('kind','quiz').order('envoye_le',{ascending:true}).limit(10000);
+  if(!en.error)parcEnvois=en.data||[];
   render();
 }
 function renderParcours(){
@@ -605,9 +613,21 @@ function renderParcours(){
       <button class="btn primary" style="padding:7px 14px;font-size:13px" onclick="envoyerReglement()" ${qReg.publie?'':'disabled title="Le quiz doit être publié."'}>✉ Envoyer le quiz</button></div>`:'<p style="font-size:13px;color:var(--danger-text);font-weight:700;margin-top:8px">⚠ Quiz du règlement intérieur introuvable.</p>'}</div>`;
   // Suivi : une ligne par personne, une case par semaine (✔ = les deux quiz passés, ½ = un seul).
   const parQuiz={};tousSuivi.forEach(q=>{parQuiz[q.id]=true;});
-  const pers={};
+  const pers={},parRef={},parNom={},ign={};
+  const base=parcEnvois.filter(e=>parQuiz[e.item_id]);
+  parcEnvoisOk=base.length>0;
+  const nouvelle=r=>({prenom:r.prenom,nom:r.nom,creche:r.creche||'',statut:r.statut||'',ids:new Set(),envoyes:new Set(),ref:r.ref||'',pcts:[]});
+  base.forEach(e=>{
+    const k=e.ref||cleP(e);let p=pers[k];
+    if(!p)p=pers[k]=nouvelle(e);else{if(e.creche)p.creche=e.creche;if(e.statut)p.statut=e.statut;}
+    p.envoyes.add(e.item_id);if(e.ref)parRef[e.ref]=p;if(!parNom[cleP(e)])parNom[cleP(e)]=p;
+  });
   parcRes.filter(r=>parQuiz[r.quiz_id]).forEach(r=>{
-    const k=cleP(r);const p=pers[k]=pers[k]||{prenom:r.prenom,nom:r.nom,creche:r.creche||'',ids:new Set(),ref:'',pcts:[]};
+    let p;
+    if(parcEnvoisOk){
+      p=(r.ref&&parRef[r.ref])||parNom[cleP(r)];
+      if(!p){const k=cleP(r);const o=ign[k]=ign[k]||{prenom:r.prenom,nom:r.nom,creche:r.creche||'',n:0};o.n++;return;}
+    }else{const k=cleP(r);p=pers[k]=pers[k]||nouvelle(r);}
     p.ids.add(r.quiz_id);if(r.creche&&!p.creche)p.creche=r.creche;
     if(r.ref&&!p.ref)p.ref=r.ref;
     const qz=quizzes.find(x=>x.id===r.quiz_id);
@@ -616,6 +636,7 @@ function renderParcours(){
       if(ax.length)p.pcts.push(Math.round(ax.filter(a=>a.niveau==='appui').length/ax.length*100));
     }else if(r.total>0)p.pcts.push(r.pourcentage);
   });
+  parcIgnores=Object.values(ign);
   const creches=[...new Set([...SITES,...Object.values(pers).map(p=>p.creche).filter(Boolean)])].sort();
   const liste=Object.values(pers).filter(p=>!parcCreche||p.creche===parcCreche)
     .sort((a,b)=>(a.nom||'').localeCompare(b.nom||'','fr')||(a.prenom||'').localeCompare(b.prenom||'','fr'));
@@ -635,9 +656,10 @@ function renderParcours(){
   };
   const suivi=liste.length?`<div class="question-card" style="padding:0;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
     <tr style="border-bottom:2px solid var(--border)"><th style="padding:8px 12px;text-align:left">Personne</th>${semaines.map(w=>`<th style="padding:8px 6px">S${w.n}</th>`).join('')}<th style="padding:8px 6px" title="Quiz du règlement intérieur (rattrapage)">S9</th><th style="padding:8px 10px;white-space:nowrap" title="Quiz notés : moyenne des notes. Quiz « profil » (sans note) : part des axes en « point d'appui »">Taux de réussite</th></tr>
-    ${liste.map(p=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px">${p.ref?`<a href="https://koalakids-app.github.io/gestion-stock/employes.html?employe=${encodeURIComponent(p.ref)}" target="_blank" rel="noopener" style="color:var(--purple);font-weight:700" title="Ouvrir la fiche">${esc(p.prenom)} ${esc(p.nom)}</a>`:`<b>${esc(p.prenom)} ${esc(p.nom)}</b>`}${p.creche?'<br><span style="font-size:12px;color:var(--text-muted)">'+esc(p.creche)+'</span>':''}</td>${semaines.map(w=>case_(p,w)).join('')}${caseReglement(p,qReg)}${tauxCase(p)}</tr>`).join('')}
+    ${liste.map(p=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px">${p.ref?`<a href="https://koalakids-app.github.io/gestion-stock/employes.html?employe=${encodeURIComponent(p.ref)}" target="_blank" rel="noopener" style="color:var(--purple);font-weight:700" title="Ouvrir la fiche">${esc(p.prenom)} ${esc(p.nom)}</a>`:`<b>${esc(p.prenom)} ${esc(p.nom)}</b>`}${(p.creche||(p.statut&&p.statut!=='Salarié(e) en poste'))?'<br><span style="font-size:12px;color:var(--text-muted)">'+esc([p.creche,p.statut&&p.statut!=='Salarié(e) en poste'?p.statut:''].filter(Boolean).join(' · '))+'</span>':''}</td>${semaines.map(w=>case_(p,w)).join('')}${caseReglement(p,qReg)}${tauxCase(p)}</tr>`).join('')}
     </table></div>`
-    :'<div class="question-card"><p style="font-size:13px;color:var(--text-muted)">Aucun résultat pour l\'instant sur les quiz du parcours.</p></div>';
+    :'<div class="question-card"><p style="font-size:13px;color:var(--text-muted)">Aucune personne dans le parcours pour l\'instant (aucun envoi ni résultat).</p></div>';
+  const ignores=parcIgnores.length?`<details class="question-card" style="margin-top:10px;font-size:13px"><summary style="cursor:pointer"><b>${parcIgnores.reduce((a,o)=>a+o.n,0)} résultat${parcIgnores.reduce((a,o)=>a+o.n,0)>1?'s':''} ignoré${parcIgnores.reduce((a,o)=>a+o.n,0)>1?'s':''}</b> : ${parcIgnores.length} nom${parcIgnores.length>1?'s':''} sans envoi du parcours (comptes de test, liens partagés…)</summary><ul style="margin:8px 0 0 18px">${parcIgnores.map(o=>'<li>'+esc(o.prenom+' '+o.nom)+(o.creche?' · '+esc(o.creche):'')+' ('+o.n+')</li>').join('')}</ul></details>`:'';
   app().innerHTML=`
     ${tabs('parcours')}
     <h2 style="font-size:20px;color:var(--purple);margin-bottom:.25rem">Parcours quiz</h2>
@@ -651,12 +673,13 @@ function renderParcours(){
     <h3 style="font-size:16px;color:var(--purple);margin:1.25rem 0 .75rem">Semaine par semaine</h3>
     ${cartes}${rattrapage}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:1.5rem 0 .75rem">
-      <h3 style="font-size:16px;color:var(--purple)">Suivi <span style="font-weight:500;font-size:13px;color:var(--text-muted)">· ✔ les deux quiz passés · ½ un seul</span></h3>
+      <h3 style="font-size:16px;color:var(--purple)">Suivi <span style="font-weight:500;font-size:13px;color:var(--text-muted)">· ✔ les deux quiz passés · ½ un seul${parcEnvoisOk?' · personnes à qui le parcours a été envoyé':''}</span></h3>
       <select class="form-select" style="max-width:240px" onchange="parcCreche=this.value;renderParcours()">
         <option value="">Toutes les crèches</option>${creches.map(c=>`<option value="${esc(c)}" ${c===parcCreche?'selected':''}>${esc(c)}</option>`).join('')}
       </select>
     </div>
     ${suivi}
+    ${ignores}
     ${blocRetardataires(liste,semaines,qReg)}`;
 }
 /* Bilan : chiffres agrégés (aucun nom) sur les personnes affichées par le filtre de crèche.
@@ -666,31 +689,33 @@ function blocBilan(liste,semaines,qReg){
   const auj=parcAujourdhui(),N=liste.length;
   if(!N)return '';
   const nb=q=>q?liste.filter(p=>p.ids.has(q.id)).length:0;
-  const pct=n=>Math.round(n/N*100)+' %';
-  const couleur=n=>{const v=n/N;return v>=.8?'var(--success-text)':v>=.6?'var(--purple)':'var(--danger-text)';};
+  const pct=(n,d)=>d?Math.round(n/d*100)+' %':'—';
+  const den=q=>parcEnvoisOk?liste.filter(p=>p.envoyes.has(q.id)||p.ids.has(q.id)).length:N;
+  const couleur=(n,d)=>{const v=d?n/d:0;return v>=.8?'var(--success-text)':v>=.6?'var(--purple)':'var(--danger-text)';};
   const lignes=calculerRetards(liste,semaines,qReg);
   const dusMax=lignes.reduce((m,l)=>Math.max(m,l.dus),0);
   const faitsTot=lignes.reduce((a,l)=>a+l.dus-l.retard.length,0),dusTot=lignes.reduce((a,l)=>a+l.dus,0);
   const enRetard=lignes.filter(l=>l.retard.length).length;
   const termines=semaines.filter(w=>auj>w.fin);
-  const partTermines=termines.flatMap(w=>[nb(w.qp),nb(w.qr)]);
-  const moyPart=partTermines.length?Math.round(partTermines.reduce((a,b)=>a+b,0)/partTermines.length):0;
+  const taux=termines.flatMap(w=>[w.qp,w.qr]).filter(Boolean).map(q=>{const d=den(q);return d?nb(q)/d:0;});
+  const moyPart=taux.length?Math.round(taux.reduce((a,b)=>a+b,0)/taux.length*100):0;
   const regl=qReg?parcRes.filter(r=>r.quiz_id===qReg.id&&r.total>0):[];
   const moyReg=regl.length?Math.round(regl.reduce((a,r)=>a+r.pourcentage,0)/regl.length):null;
   const tuile=(val,lib)=>`<div class="question-card" style="margin:0;text-align:center;padding:12px 8px"><div style="font-size:24px;font-weight:800;color:var(--purple)">${val}</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">${lib}</div></div>`;
-  const barre=n=>`<div style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:60px;height:8px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:${Math.round(n/N*100)}%;height:100%;background:${couleur(n)}"></div></div><b style="min-width:70px;text-align:right;color:${couleur(n)}">${n} · ${pct(n)}</b></div>`;
+  const barre=q=>{const n=nb(q),d=den(q);return `<div style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:60px;height:8px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:${d?Math.round(n/d*100):0}%;height:100%;background:${couleur(n,d)}"></div></div><b style="min-width:90px;text-align:right;color:${couleur(n,d)}">${n}/${d} · ${pct(n,d)}</b></div>`;};
   const etat=w=>auj>w.fin?'terminée':auj>=w.debut?'en cours':'à venir';
   const sem=semaines.map(w=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px;white-space:nowrap"><b>S${w.n}</b> <span style="color:var(--text-muted)">${w.dates}</span></td>
     <td style="padding:7px 6px;font-size:12px;color:var(--text-muted)">${etat(w)}</td>
-    <td style="padding:7px 10px;min-width:150px">${w.qp?barre(nb(w.qp)):'—'}</td><td style="padding:7px 10px;min-width:150px">${w.qr?barre(nb(w.qr)):'—'}</td></tr>`).join('');
+    <td style="padding:7px 10px;min-width:150px">${w.qp?barre(w.qp):'—'}</td><td style="padding:7px 10px;min-width:150px">${w.qr?barre(w.qr):'—'}</td></tr>`).join('');
   const parC={};lignes.forEach(l=>{const c=l.p.creche||'Crèche non renseignée';const o=parC[c]=parC[c]||{n:0,faits:0,dus:0,retard:0};o.n++;o.faits+=l.dus-l.retard.length;o.dus+=l.dus;if(l.retard.length)o.retard++;});
   const cr=Object.keys(parC).sort((a,b)=>a.localeCompare(b,'fr')).map(c=>{const o=parC[c];const t=o.dus?Math.round(o.faits/o.dus*100):0;
     return `<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px"><b>${esc(c)}</b></td><td style="padding:7px 6px;text-align:center">${o.n}</td><td style="padding:7px 6px;text-align:center;font-weight:700;color:${t>=80?'var(--success-text)':t>=60?'var(--purple)':'var(--danger-text)'}">${t} %</td><td style="padding:7px 6px;text-align:center">${o.retard}</td></tr>`;}).join('');
   return `<h3 style="font-size:16px;color:var(--purple);margin:1rem 0 .75rem">Bilan <span style="font-weight:500;font-size:13px;color:var(--text-muted)">· au ${esc(auj.split('-').reverse().join('/'))}</span></h3>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px">
-      ${tuile(N,'personnes ayant participé')}
+      ${tuile(N,parcEnvoisOk?'personnes à qui le parcours a été envoyé':'personnes ayant participé')}
+      ${parcEnvoisOk?tuile(liste.filter(p=>p.ids.size).length,'ont fait au moins un quiz'):''}
       ${tuile(dusTot?Math.round(faitsTot/dusTot*100)+' %':'—','quiz faits sur les quiz dus')}
-      ${tuile(moyPart+' / '+N,'participants par quiz (semaines terminées)')}
+      ${tuile(moyPart+' %','participation moyenne par quiz (semaines terminées)')}
       ${tuile(enRetard,'personnes en retard')}
       ${tuile(moyReg===null?'—':moyReg+' %','règlement intérieur (moyenne, '+regl.length+' résultat'+(regl.length>1?'s':'')+')')}
     </div>
@@ -712,6 +737,7 @@ function calculerRetards(liste,semaines,qReg){
     const voir=(q,sem,debut,fin)=>{
       if(!q||!q.publie||auj<debut)return;
       const fait=p.ids.has(q.id);
+      if(parcEnvoisOk&&!fait&&!p.envoyes.has(q.id))return;
       if(auj>fin){dus++;if(!fait)retard.push({sem,titre:q.titre});}
       else if(!fait)cours.push({sem,titre:q.titre});
     };
@@ -748,7 +774,7 @@ function blocRetardataires(liste,semaines,qReg){
       <h3 style="font-size:16px;color:var(--purple)">Retardataires par crèche <span style="font-weight:500;font-size:13px;color:var(--text-muted)">· ${enRetard.length} en retard, ${aJour} à jour</span></h3>
       ${enRetard.length?'<button class="btn" style="padding:7px 14px;font-size:13px" onclick="copierRetardataires()">Copier la liste</button>':''}
     </div>
-    <p style="font-size:12px;color:var(--text-muted);margin-bottom:.75rem">« À rattraper » : quiz des semaines terminées. « Semaine en cours » : quiz à faire avant la fin de la semaine. Seules les personnes qui ont déjà passé au moins un quiz du parcours apparaissent. Une personne enregistrée sous deux orthographes de son nom compte deux fois : à vérifier avant de relancer.</p>
+    <p style="font-size:12px;color:var(--text-muted);margin-bottom:.75rem">« À rattraper » : quiz des semaines terminées. « Semaine en cours » : quiz à faire avant la fin de la semaine. ${parcEnvoisOk?'Les personnes sont celles à qui le parcours a été envoyé ; un quiz n\'est réclamé que s\'il leur a été envoyé.':'Seules les personnes qui ont déjà passé au moins un quiz du parcours apparaissent.'} Une personne enregistrée sous deux orthographes de son nom compte deux fois : à vérifier avant de relancer.</p>
     ${noms.length?noms.map(carte).join(''):'<div class="question-card"><p style="font-size:13px;color:var(--text-muted)">Personne n\'est en retard sur les semaines terminées.</p></div>'}`;
 }
 function copierRetardataires(){
