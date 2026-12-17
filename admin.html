@@ -573,6 +573,9 @@ const cleP=r=>normNom(r.prenom)+'|'+normNom(r.nom);
    est celle des personnes à qui un quiz du parcours a été envoyé. Sans envois (table illisible ou vide),
    on retombe sur les personnes qui ont déjà un résultat. */
 let parcEnvois=[],parcEnvoisOk=false,parcIgnores=[];
+/* Comptes de test : le mot « test » entier dans le nom (« Compte de test », « test alternant »).
+   « Teste » (nom de famille possible) n'est pas touché. Ils n'entrent jamais dans le suivi. */
+const estTest=r=>/\btest\b/.test(normNom((r.prenom||'')+' '+(r.nom||'')));
 async function loadParcours(){
   view='parcours';
   app().innerHTML=`${tabs('parcours')}<div class="center-msg"><div class="spinner"></div>Chargement du parcours…</div>`;
@@ -614,7 +617,7 @@ function renderParcours(){
   // Suivi : une ligne par personne, une case par semaine (✔ = les deux quiz passés, ½ = un seul).
   const parQuiz={};tousSuivi.forEach(q=>{parQuiz[q.id]=true;});
   const pers={},parRef={},parNom={},ign={};
-  const base=parcEnvois.filter(e=>parQuiz[e.item_id]);
+  const base=parcEnvois.filter(e=>parQuiz[e.item_id]&&!estTest(e));
   parcEnvoisOk=base.length>0;
   const nouvelle=r=>({prenom:r.prenom,nom:r.nom,creche:r.creche||'',statut:r.statut||'',ids:new Set(),envoyes:new Set(),ref:r.ref||'',pcts:[]});
   base.forEach(e=>{
@@ -624,6 +627,7 @@ function renderParcours(){
   });
   parcRes.filter(r=>parQuiz[r.quiz_id]).forEach(r=>{
     let p;
+    if(estTest(r)){const k=cleP(r);const o=ign[k]=ign[k]||{prenom:r.prenom,nom:r.nom,creche:r.creche||'',n:0};o.n++;return;}
     if(parcEnvoisOk){
       p=(r.ref&&parRef[r.ref])||parNom[cleP(r)];
       if(!p){const k=cleP(r);const o=ign[k]=ign[k]||{prenom:r.prenom,nom:r.nom,creche:r.creche||'',n:0};o.n++;return;}
@@ -659,7 +663,7 @@ function renderParcours(){
     ${liste.map(p=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px">${p.ref?`<a href="https://koalakids-app.github.io/gestion-stock/employes.html?employe=${encodeURIComponent(p.ref)}" target="_blank" rel="noopener" style="color:var(--purple);font-weight:700" title="Ouvrir la fiche">${esc(p.prenom)} ${esc(p.nom)}</a>`:`<b>${esc(p.prenom)} ${esc(p.nom)}</b>`}${(p.creche||(p.statut&&p.statut!=='Salarié(e) en poste'))?'<br><span style="font-size:12px;color:var(--text-muted)">'+esc([p.creche,p.statut&&p.statut!=='Salarié(e) en poste'?p.statut:''].filter(Boolean).join(' · '))+'</span>':''}</td>${semaines.map(w=>case_(p,w)).join('')}${caseReglement(p,qReg)}${tauxCase(p)}</tr>`).join('')}
     </table></div>`
     :'<div class="question-card"><p style="font-size:13px;color:var(--text-muted)">Aucune personne dans le parcours pour l\'instant (aucun envoi ni résultat).</p></div>';
-  const ignores=parcIgnores.length?`<details class="question-card" style="margin-top:10px;font-size:13px"><summary style="cursor:pointer"><b>${parcIgnores.reduce((a,o)=>a+o.n,0)} résultat${parcIgnores.reduce((a,o)=>a+o.n,0)>1?'s':''} ignoré${parcIgnores.reduce((a,o)=>a+o.n,0)>1?'s':''}</b> : ${parcIgnores.length} nom${parcIgnores.length>1?'s':''} sans envoi du parcours (comptes de test, liens partagés…)</summary><ul style="margin:8px 0 0 18px">${parcIgnores.map(o=>'<li>'+esc(o.prenom+' '+o.nom)+(o.creche?' · '+esc(o.creche):'')+' ('+o.n+')</li>').join('')}</ul></details>`:'';
+  const ignores=parcIgnores.length?`<details class="question-card" style="margin-top:10px;font-size:13px"><summary style="cursor:pointer"><b>${parcIgnores.reduce((a,o)=>a+o.n,0)} résultat${parcIgnores.reduce((a,o)=>a+o.n,0)>1?'s':''} ignoré${parcIgnores.reduce((a,o)=>a+o.n,0)>1?'s':''}</b> : ${parcIgnores.length} nom${parcIgnores.length>1?'s':''} non rattaché${parcIgnores.length>1?'s':''} à un envoi du parcours (comptes de test, liens partagés…)</summary><ul style="margin:8px 0 0 18px">${parcIgnores.map(o=>'<li>'+esc(o.prenom+' '+o.nom)+(o.creche?' · '+esc(o.creche):'')+' ('+o.n+')</li>').join('')}</ul></details>`:'';
   app().innerHTML=`
     ${tabs('parcours')}
     <h2 style="font-size:20px;color:var(--purple);margin-bottom:.25rem">Parcours quiz</h2>
