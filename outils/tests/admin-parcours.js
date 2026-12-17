@@ -55,10 +55,23 @@ const fonctions = {
   const sondes = () => p.evaluate(() => window.__appels.filter(a => a.corps.sonde).length);
 
   // Suivi : « amina diallo » (casse, espace) est la même personne ; S1 complète, S4 à moitié.
-  const ligneAmina = p.locator('tr', { hasText: 'Amina Diallo' });
-  ok((await p.locator('tr', { hasText: 'Diallo' }).count()) === 1, 'une seule ligne pour Amina malgré la casse et les espaces');
+  const suiviTable = p.locator('table').first();
+  const ligneAmina = suiviTable.locator('tr', { hasText: 'Amina Diallo' });
+  ok((await suiviTable.locator('tr', { hasText: 'Diallo' }).count()) === 1, 'une seule ligne pour Amina malgré la casse et les espaces');
   const cases = await ligneAmina.locator('td').allInnerTexts();
   ok(cases[1] === '✔' && cases[4] === '½' && cases[2] === '·', 'suivi : S1 ✔, S4 ½, S2 vide');
+
+  // Retardataires : au 18 nov. 2026, seule la semaine 1 est terminée (thèmes 1 et 9, les seuls publiés avec 4 et 10).
+  await p.evaluate(() => { window.__AUJOURDHUI = '2026-11-18'; renderParcours(); }); await p.waitForTimeout(300);
+  const retard = await p.locator('#app').innerText();
+  ok(retard.includes('Retardataires par crèche') && retard.includes('1 en retard, 1 à jour'), 'retardataires : 1 en retard (Max), 1 à jour (Amina)');
+  const carteHyeres = p.locator('.question-card', { hasText: 'Hyères · 1 personne en retard' });
+  ok((await carteHyeres.count()) === 1 && (await carteHyeres.innerText()).includes('Max Roux') && (await carteHyeres.innerText()).includes('Th. 9'), 'Max Roux : thème 9 à rattraper, dans la carte de sa crèche');
+  ok((await carteHyeres.innerText()).includes('Th. 4') && (await carteHyeres.innerText()).includes('0/2') === false && (await carteHyeres.innerText()).includes('1/2'), 'Max : 1/2 fait, thème 4 en cours');
+  ok(!(await p.locator('.question-card', { hasText: 'en retard' }).allInnerTexts()).some(t => t.includes('Amina')), 'Amina (à jour) absente des retardataires');
+  await p.evaluate(() => { window.__AUJOURDHUI = '2026-10-20'; renderParcours(); }); await p.waitForTimeout(300);
+  ok((await p.locator('#app').innerText()).includes("Personne n'est en retard"), 'avant la fin de la semaine 1 : personne en retard');
+  await p.evaluate(() => { delete window.__AUJOURDHUI; renderParcours(); }); await p.waitForTimeout(300);
 
   // Envoi de la semaine 1.
   await bouton(1).click(); await p.waitForTimeout(600);
