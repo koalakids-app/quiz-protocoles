@@ -56,7 +56,7 @@
   Q('dev', 'x', "Le doudou ou la tétine d'un enfant, c'est…",
     "Un objet transitionnel qui le rassure quand ses parents sont absents", "Une mauvaise habitude à supprimer vite pour que l'enfant devienne autonome", "Un jouet comme un autre, qu'on peut remplacer sans que l'enfant s'en aperçoive",
     "L'enfant doit pouvoir se coucher avec son objet transitionnel, et certains n'en ont pas besoin. Proposé systématiquement à tout chagrin, il devient fétiche et prend la place de l'adulte, qui reste la figure d'attachement : par ses bras, ses mots et son empathie, il aide l'enfant à reconnaître et à apaiser sa peine.");
-  Q('dev', 'x', "Propreté : quand l'enfant est-il prêt ?",
+  Q('dev', 'x', "Acquisition de la continence : quand l'enfant est-il prêt ?",
     "Quand il en montre les signes (reste sec, curieux, dit « pipi »), souvent entre 2 et 3 ans", "Dès 12 mois : il suffit de l'asseoir régulièrement sur le pot après chaque repas pour qu'il apprenne", "Seulement après 4 ans, quand il entre à l'école, pas avant",
     "La continence ne s'enseigne pas : l'enfant l'acquiert par lui-même, avec la maturation de son système nerveux. L'équipe l'accompagne, en partenariat avec les parents, en lui proposant régulièrement le pot ou les toilettes, sans pression ni comparaison.");
   Q('dev', 'x', "Vers quel âge un bébé commence-t-il à se retourner du dos sur le ventre ?",
@@ -446,7 +446,7 @@
     "Les choix portent sur la façon dont se déroule le soin. Un enfant qui marche peut être changé debout : c'est plus rapide et il est plus acteur.");
   Q('ped', 'e', "Quelle formule respecte le mieux l'enfant pendant un change ?",
     "« Je vais changer ta couche »", "« Je vais changer tes fesses »", "« Tu es tout sale, je te change »",
-    "Nos mots reflètent la façon dont l'enfant et le soin sont considérés : c'est la couche qui est changée, et le langage doit permettre d'envisager le soin, pas juger un état de non-propreté.");
+    "Nos mots reflètent la façon dont l'enfant et le soin sont considérés : c'est la couche qui est changée, et le langage doit permettre d'envisager le soin, pas juger l'enfant qui n'a pas encore acquis la continence.");
   Q('pro', 'e', "Avant de commencer un soin, l'adulte…",
     "Annonce à l'enfant ce qui va se passer et lui laisse la possibilité d'accepter", "Le prend et le change rapidement sans rien dire, pour ne pas l'inquiéter ni le retarder", "Le déshabille entièrement dès le début pour gagner du temps pendant le soin",
     "Pas de déshabillage inutile, une main toujours sur l'enfant, une température agréable, des gestes doux (le rouler sur le côté, sans le soulever par les pieds) : le soin est un moment de relation individuelle.");
