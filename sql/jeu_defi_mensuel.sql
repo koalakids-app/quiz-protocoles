@@ -17,7 +17,8 @@
 -- la table `jeu_defis_resultats` de la partie 1 sur la base actuelle : elles recréeraient
 -- l'ancien enregistrement, devenu inutile. Pour une base neuve, appliquer dans l'ordre :
 -- partie 1 (table `jeu_defis` seulement), partie 2, `sql/jeu_defi_effectifs.sql`
--- (parties 1 et 2), puis `sql/jeu_defi_tours.sql`.
+-- (parties 1 et 2), puis `sql/jeu_defi_tours.sql`. Enfin `sql/jeu_defi_rejouer.sql` (règle actuelle : arriver à la case 41,
+-- tours de table, droits de l'admin).
 -- ============================================================================
 
 
