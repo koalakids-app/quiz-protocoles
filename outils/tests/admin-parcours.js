@@ -55,12 +55,18 @@ const fonctions = {
   const sondes = () => p.evaluate(() => window.__appels.filter(a => a.corps.sonde).length);
 
   // Suivi : « amina diallo » (casse, espace) est la même personne ; S1 complète, S4 à moitié.
-  const suiviTable = p.locator('table').first();
+  const suiviTable = p.locator('table', { hasText: 'Taux de réussite' });
   const ligneAmina = suiviTable.locator('tr', { hasText: 'Amina Diallo' });
   ok((await suiviTable.locator('tr', { hasText: 'Diallo' }).count()) === 1, 'une seule ligne pour Amina malgré la casse et les espaces');
   const cases = await ligneAmina.locator('td').allInnerTexts();
   ok(cases[1] === '✔' && cases[4] === '½' && cases[2] === '·', 'suivi : S1 ✔, S4 ½, S2 vide');
 
+  // Bilan (au 18 nov. : semaine 1 terminée, semaine 4 en cours) : 2 personnes, Amina a passé thème 1, 9 et 4, Max thème 1.
+  await p.evaluate(() => { window.__AUJOURDHUI = '2026-11-18'; renderParcours(); }); await p.waitForTimeout(300);
+  const bilanTxt = await p.locator('#app').innerText();
+  ok(bilanTxt.includes('Bilan') && bilanTxt.includes('personnes ayant participé'), 'bilan affiché en tête');
+  ok(/2\s*\n?\s*personnes ayant participé/.test(bilanTxt) && bilanTxt.includes('2 · 100 %') && bilanTxt.includes('1 · 50 %'), 'bilan : thème 1 fait par 2 sur 2, thème 9 par 1 sur 2');
+  ok(bilanTxt.includes('75 %'), 'bilan : 3 quiz faits sur 4 dus (thèmes 1 et 9 pour 2 personnes) = 75 %');
   // Retardataires : au 18 nov. 2026, seule la semaine 1 est terminée (thèmes 1 et 9, les seuls publiés avec 4 et 10).
   await p.evaluate(() => { window.__AUJOURDHUI = '2026-11-18'; renderParcours(); }); await p.waitForTimeout(300);
   const retard = await p.locator('#app').innerText();

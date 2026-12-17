@@ -647,6 +647,7 @@ function renderParcours(){
     ${brouillons.length?`<div class="question-card" style="font-size:13px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">
       <span><b>${brouillons.length} quiz du parcours sont encore en brouillon</b> : leur lien ne fonctionne pas tant qu'ils ne sont pas publiés.</span>
       <button class="btn purple" style="padding:7px 14px;font-size:13px" onclick="publierParcours()">Publier les ${brouillons.length} quiz</button></div>`:''}
+    ${blocBilan(liste,semaines,qReg)}
     <h3 style="font-size:16px;color:var(--purple);margin:1.25rem 0 .75rem">Semaine par semaine</h3>
     ${cartes}${rattrapage}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:1.5rem 0 .75rem">
@@ -657,6 +658,47 @@ function renderParcours(){
     </div>
     ${suivi}
     ${blocRetardataires(liste,semaines,qReg)}`;
+}
+/* Bilan : chiffres agrégés (aucun nom) sur les personnes affichées par le filtre de crèche.
+   Le taux de participation d'une semaine = personnes ayant passé le quiz / personnes ayant
+   passé au moins un quiz du parcours (l'effectif attendu n'est pas connu de cette page). */
+function blocBilan(liste,semaines,qReg){
+  const auj=parcAujourdhui(),N=liste.length;
+  if(!N)return '';
+  const nb=q=>q?liste.filter(p=>p.ids.has(q.id)).length:0;
+  const pct=n=>Math.round(n/N*100)+' %';
+  const couleur=n=>{const v=n/N;return v>=.8?'var(--success-text)':v>=.6?'var(--purple)':'var(--danger-text)';};
+  const lignes=calculerRetards(liste,semaines,qReg);
+  const dusMax=lignes.reduce((m,l)=>Math.max(m,l.dus),0);
+  const faitsTot=lignes.reduce((a,l)=>a+l.dus-l.retard.length,0),dusTot=lignes.reduce((a,l)=>a+l.dus,0);
+  const enRetard=lignes.filter(l=>l.retard.length).length;
+  const termines=semaines.filter(w=>auj>w.fin);
+  const partTermines=termines.flatMap(w=>[nb(w.qp),nb(w.qr)]);
+  const moyPart=partTermines.length?Math.round(partTermines.reduce((a,b)=>a+b,0)/partTermines.length):0;
+  const regl=qReg?parcRes.filter(r=>r.quiz_id===qReg.id&&r.total>0):[];
+  const moyReg=regl.length?Math.round(regl.reduce((a,r)=>a+r.pourcentage,0)/regl.length):null;
+  const tuile=(val,lib)=>`<div class="question-card" style="margin:0;text-align:center;padding:12px 8px"><div style="font-size:24px;font-weight:800;color:var(--purple)">${val}</div><div style="font-size:12px;color:var(--text-muted);margin-top:2px">${lib}</div></div>`;
+  const barre=n=>`<div style="display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:60px;height:8px;background:var(--border);border-radius:4px;overflow:hidden"><div style="width:${Math.round(n/N*100)}%;height:100%;background:${couleur(n)}"></div></div><b style="min-width:70px;text-align:right;color:${couleur(n)}">${n} · ${pct(n)}</b></div>`;
+  const etat=w=>auj>w.fin?'terminée':auj>=w.debut?'en cours':'à venir';
+  const sem=semaines.map(w=>`<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px;white-space:nowrap"><b>S${w.n}</b> <span style="color:var(--text-muted)">${w.dates}</span></td>
+    <td style="padding:7px 6px;font-size:12px;color:var(--text-muted)">${etat(w)}</td>
+    <td style="padding:7px 10px;min-width:150px">${w.qp?barre(nb(w.qp)):'—'}</td><td style="padding:7px 10px;min-width:150px">${w.qr?barre(nb(w.qr)):'—'}</td></tr>`).join('');
+  const parC={};lignes.forEach(l=>{const c=l.p.creche||'Crèche non renseignée';const o=parC[c]=parC[c]||{n:0,faits:0,dus:0,retard:0};o.n++;o.faits+=l.dus-l.retard.length;o.dus+=l.dus;if(l.retard.length)o.retard++;});
+  const cr=Object.keys(parC).sort((a,b)=>a.localeCompare(b,'fr')).map(c=>{const o=parC[c];const t=o.dus?Math.round(o.faits/o.dus*100):0;
+    return `<tr style="border-bottom:1px solid var(--border)"><td style="padding:7px 12px"><b>${esc(c)}</b></td><td style="padding:7px 6px;text-align:center">${o.n}</td><td style="padding:7px 6px;text-align:center;font-weight:700;color:${t>=80?'var(--success-text)':t>=60?'var(--purple)':'var(--danger-text)'}">${t} %</td><td style="padding:7px 6px;text-align:center">${o.retard}</td></tr>`;}).join('');
+  return `<h3 style="font-size:16px;color:var(--purple);margin:1rem 0 .75rem">Bilan <span style="font-weight:500;font-size:13px;color:var(--text-muted)">· au ${esc(auj.split('-').reverse().join('/'))}</span></h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px">
+      ${tuile(N,'personnes ayant participé')}
+      ${tuile(dusTot?Math.round(faitsTot/dusTot*100)+' %':'—','quiz faits sur les quiz dus')}
+      ${tuile(moyPart+' / '+N,'participants par quiz (semaines terminées)')}
+      ${tuile(enRetard,'personnes en retard')}
+      ${tuile(moyReg===null?'—':moyReg+' %','règlement intérieur (moyenne, '+regl.length+' résultat'+(regl.length>1?'s':'')+')')}
+    </div>
+    <div class="question-card" style="padding:0;overflow:auto;margin-bottom:12px"><table style="width:100%;border-collapse:collapse;font-size:13px">
+      <tr style="border-bottom:2px solid var(--border)"><th style="padding:8px 12px;text-align:left">Semaine</th><th></th><th style="padding:8px 10px;text-align:left">Pédagogie</th><th style="padding:8px 10px;text-align:left">Protocoles</th></tr>${sem}</table></div>
+    <div class="question-card" style="padding:0;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13px">
+      <tr style="border-bottom:2px solid var(--border)"><th style="padding:8px 12px;text-align:left">Crèche</th><th style="padding:8px 6px">Personnes</th><th style="padding:8px 6px" title="Quiz faits parmi les quiz des semaines terminées">Quiz faits</th><th style="padding:8px 6px">En retard</th></tr>${cr}</table></div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:6px">Les quiz « profil » n'ont pas de note : on mesure la participation, pas la réussite. Le quiz du règlement intérieur est noté.</p>`;
 }
 /* Retardataires : par personne, les quiz dont la semaine est terminée et qu'elle n'a pas passés
    (« à rattraper »), puis ceux de la semaine en cours (« en cours »). Un quiz en brouillon ou
