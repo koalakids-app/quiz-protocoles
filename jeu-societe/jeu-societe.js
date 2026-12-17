@@ -256,11 +256,11 @@
     if (etat.fini) return;
     await resoudre(j);
   }
-  async function deplacer(j, delta) {
+  async function deplacer(j, delta, bonus) {
     var sens = delta >= 0 ? 1 : -1;
     for (var n = Math.abs(delta); n > 0; n--) {
       var suivante = j.pos + sens;
-      if (suivante < 0 || suivante > (enDefi() ? FIN - 1 : FIN)) break;   // en défi, personne n'arrive avant la fin : chacun·e a sa question
+      if (suivante < 0 || suivante > (enDefi() && !bonus ? FIN - 1 : FIN)) break;   // en défi, le dé n'amène jamais sur l'arrivée : il faut une bonne réponse sur la case 40 (ou avant) pour franchir la dernière case
       j.pos = suivante;
       if (etat.coop) etat.joueurs.forEach(function (x) { x.pos = j.pos; });   // le groupe avance ensemble
       maj();
@@ -279,7 +279,7 @@
       if (etat.fini) return;
       if (ok) {
         j.feuilles++;
-        if (j.pos < FIN) { if (!enDefi()) ajouterToast('Bonne réponse : +1 🌿 et 1 case de bonus'); await deplacer(j, 1); }
+        if (j.pos < FIN) { if (!enDefi()) ajouterToast('Bonne réponse : +1 🌿 et 1 case de bonus'); await deplacer(j, 1, true); }
       } else if (ok === false && etat.origine < j.pos) {
         if (!enDefi()) ajouterToast('Mauvaise réponse : retour ' + libelleCase(etat.origine));
         await pause(600);
