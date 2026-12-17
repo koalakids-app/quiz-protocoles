@@ -4,6 +4,8 @@ Application créée par David Bucari — © 2026 Koala Kids.
 
 ## Jeu de société
 
+`admin.html` : administration en une page avec menu latéral (Accueil, Contenus, Parcours & suivi, Séances, Échanges, Jeu), bouton « Nouvel envoi », contenus en tableau (publication par interrupteur, actions groupées, tiroir de détail), matrice de parcours avec relance de la sélection. Les écrans de modification, d'envoi et de séance gardent leur fonctionnement d'origine.
+
 `jeu-societe.html` (+ dossier `jeu-societe/`) : jeu « Le Sentier du Koala », copie autonome de celui du dépôt gestion-stock. Affiché dans l’onglet **Jeu** de `admin.html` (iframe `?integre=1`) et partageable par lien. Les cartes sont dans `jeu-societe/jeu-societe-cartes.js`.
 
 ### Jeu en ligne (chacun sur son téléphone)
