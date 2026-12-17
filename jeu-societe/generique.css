@@ -44,3 +44,6 @@ button,a{font-family:'Nunito',sans-serif}
 @keyframes sway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
 @keyframes fall{from{transform:translateY(-60px) rotate(0)}to{transform:translateY(800px) rotate(540deg)}}
 @media (prefers-reduced-motion: reduce){.up,.pop,.hopin,.walk,.peek,.bob,.hop,.step,.tilt,.twinkle,.float,.sway{animation:none}.conf{display:none}}
+#gMusique.invite{animation:invite 1.6s ease-in-out infinite}
+@keyframes invite{0%,100%{box-shadow:0 0 0 0 rgba(242,212,92,.7)}50%{box-shadow:0 0 0 10px rgba(242,212,92,0)}}
+@media (prefers-reduced-motion: reduce){#gMusique.invite{animation:none}}
