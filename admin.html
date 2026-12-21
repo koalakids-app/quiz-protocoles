@@ -285,10 +285,10 @@ let recoveryMode=/type=recovery/.test(location.hash);
 db.auth.onAuthStateChange((ev)=>{
   if(ev==='PASSWORD_RECOVERY'){recoveryMode=true;view='setpwd';render();}
 });
-const ADMIN_UID='d1d86385-9b4f-45e0-8feb-9a790da79ef7';
+const ADMIN_UIDS=['d1d86385-9b4f-45e0-8feb-9a790da79ef7','a62a59ff-0c23-42a5-8ce8-502399162b1c'];
 async function boot(){
   const{data}=await db.auth.getSession();
-  if(data.session&&data.session.user.id!==ADMIN_UID&&!recoveryMode){await db.auth.signOut();view='login';render();return;}
+  if(data.session&&!ADMIN_UIDS.includes(data.session.user.id)&&!recoveryMode){await db.auth.signOut();view='login';render();return;}
   if(data.session&&recoveryMode){view='setpwd';render();}
   else if(data.session){await loadAccueil();}
   else{view='login';render();}
@@ -1231,7 +1231,7 @@ async function login(){
   const{error}=await db.auth.signInWithPassword({email,password});
   if(error){err.textContent='⚠ '+error.message;return;}
   const{data:ss}=await db.auth.getSession();
-  if(!ss.session||ss.session.user.id!==ADMIN_UID){await db.auth.signOut();err.textContent='⚠ Accès réservé à l’administration.';return;}
+  if(!ss.session||!ADMIN_UIDS.includes(ss.session.user.id)){await db.auth.signOut();err.textContent='⚠ Accès réservé à l’administration.';return;}
   view='list';await loadQuizzes();
 }
 async function logout(){await db.auth.signOut();view='login';render();}
